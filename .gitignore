@@ -1,0 +1,8 @@
+# 公開的儲存庫只放網頁本身。
+# 「光碟分光鏡.html」和 index.html 內容相同，留在本機點兩下就能開；網站用的是 index.html。
+*
+!.gitignore
+!.nojekyll
+!README.md
+!index.html
+!preview.png

@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>光碟分光鏡</title>
+<meta name="claude:search" content="互動式 3D 教學網頁：用光碟片當反射式繞射光柵做分光鏡，看光譜怎麼產生。光碟上刻的是真正編碼過的資料，可以換成音樂、無聲、文字檔、圖片、空白片或自己的檔案，比較不同刻痕讓光譜和霧光有什麼變化，也能換成 DVD 和藍光光碟、換太陽光、省電燈泡、LED、鈉燈、雷射等光源。畫面是黑色實驗台上的 3D 紙盒分光鏡，附原理互動圖和自製分光鏡的尺寸。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用光碟片當反射式繞射光柵的 3D 分光鏡。光碟上刻的是真正編碼過的音樂、文字和圖片，換不同的資料，看彩虹和兩側的霧光怎麼變。免登入，離線也能用。">
+<meta property="og:title" content="光碟分光鏡">
+<meta property="og:description" content="把音樂、文字或圖片刻成光碟上的刻痕，再拿它當光柵，看光譜會不會跟著變。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hmjvaliney.github.io/cd-spectroscope/">
+<meta property="og:image" content="https://hmjvaliney.github.io/cd-spectroscope/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23c6c9ce'/%3E%3Cpath d='M16 16 23.5 3 26.6 5.4zM16 16 8.5 29 5.4 26.6z' fill='%23d9211c'/%3E%3Cpath d='M16 16 26.6 5.4 29 8.5zM16 16 5.4 26.6 3 23.5z' fill='%23ffd21f'/%3E%3Cpath d='M16 16 29 8.5 30.5 12.1zM16 16 3 23.5 1.5 19.9z' fill='%2325b35a'/%3E%3Cpath d='M16 16 30.5 12.1 31 16zM16 16 1.5 19.9 1 16z' fill='%235a45d6'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f4f4f2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%230c0c0e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<style>
+/* ---------- 顏色與字級 ---------- */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --ink: #161618; --ink2: #56565c; --line: #d8d8dc; --card: #f1f1f3; --book: #ffffff; --solid: #161618; --onsolid: #ffffff;
+  --tray: #0c0c0e; --tray2: #1a1a1d; --tray3: #2b2b30; --tline: #3a3a40; --tink: #f4f4f2; --tink2: #b4b4ba;
+  --font: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Heiti TC', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --bg: #131315; --ink: #ededeb; --ink2: #a8a8ae; --line: #36363b; --card: #1e1e21; --book: #212125; --solid: #ededeb; --onsolid: #131315; } }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; --bg: #131315; --ink: #ededeb; --ink2: #a8a8ae; --line: #36363b; --card: #1e1e21; --book: #212125; --solid: #ededeb; --onsolid: #131315; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 17px/1.75 var(--font); font-variant-numeric: tabular-nums; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+canvas, svg { display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.tray :focus-visible { outline-color: #fff; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- 實驗區：黑色托盤 ---------- */
+.tray { background: var(--tray); color: var(--tink); }
+.top { display: flex; align-items: baseline; gap: 4px 22px; flex-wrap: wrap; padding: 14px 18px 12px; }
+.top h1 { font-size: clamp(32px, 2.5vw, 42px); font-weight: 900; line-height: 1.1; }
+.top p { flex: 1 1 340px; color: var(--tink2); font-size: 16px; line-height: 1.5; }
+.top nav { display: flex; gap: 4px 20px; flex-wrap: wrap; }
+.top nav a { color: var(--tink); font-size: 16px; text-underline-offset: 5px; text-decoration-color: var(--tink2); padding: 6px 0; }
+.top nav a:hover { text-decoration-color: currentColor; }
+
+.lab { display: grid; grid-template: "rack stage book" minmax(330px, 1fr) "rack lamps book" auto "rack strip book" auto / 226px minmax(0, 1fr) 332px; gap: 10px 14px; padding: 0 18px 18px; min-height: calc(100svh - 72px); }
+.rack { grid-area: rack; } .stage { grid-area: stage; } .lamps { grid-area: lamps; } .strip { grid-area: strip; } .book { grid-area: book; }
+.cap { font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--tink2); }
+
+/* 光碟架：一片片 CD 盒的側標 */
+.rack { display: flex; flex-direction: column; min-width: 0; }
+.rack .cap { margin: 2px 0 6px; }
+.spines { display: grid; gap: 3px; }
+.spine { position: relative; display: flex; align-items: center; min-height: 40px; margin-right: 16px; padding: 0 10px 0 20px; background: var(--c); color: var(--i); font-weight: 700; font-size: 16px; line-height: 1.2; cursor: pointer; border-radius: 1px; transition: margin .16s; }
+.spine::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 9px; background: rgb(0 0 0 / .26); }
+.spine .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spine .k { font-size: 13px; font-weight: 500; }
+.spine input, .seg input, .lamp input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer; }
+.spine:hover { margin-right: 9px; }
+.spine.on { margin-right: 0; }
+.spine.on::after { content: ''; position: absolute; inset: 0; border: 3px solid #fff; border-radius: 1px; pointer-events: none; }
+.spine:has(:focus-visible), .seg:has(:focus-visible), .lamp:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; z-index: 1; }
+.own { min-height: 44px; margin: 8px 16px 0 0; background: none; border: 1px solid var(--tink2); border-radius: 1px; font-weight: 500; font-size: 16px; }
+.own:hover { background: var(--tray2); }
+.formats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--tline); border: 1px solid var(--tline); }
+.rack .cap#fmt-t { margin-top: 18px; }
+.seg { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 44px; padding: 7px 4px 6px; background: var(--tray); font-size: 15px; font-weight: 500; line-height: 1.25; cursor: pointer; text-align: center; }
+.seg small { font-size: 13px; font-weight: 400; color: var(--tink2); }
+.seg svg { width: 44px; height: 16px; }
+.seg:hover { background: var(--tray2); }
+.seg.on { background: #f4f4f2; color: #111; } .seg.on small { color: #444; }
+
+/* 3D 舞台 */
+.stage { position: relative; min-width: 0; min-height: 300px; background: #09090b; overflow: hidden; }
+.stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.stage canvas:focus-visible { outline-offset: -4px; }
+.stage canvas.grab { cursor: grabbing; } .stage canvas.point { cursor: pointer; }
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lines line, .lines path { fill: none; stroke: rgb(255 255 255 / .62); stroke-width: 1; }
+.tags { position: absolute; inset: 0; pointer-events: none; }
+.tags span { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 15px; font-weight: 500; line-height: 1.3; color: #fff; background: rgb(9 9 11 / .74); padding: 1px 7px 2px; will-change: transform; }
+.views { position: absolute; left: 10px; top: 10px; display: flex; gap: 1px; background: var(--tline); border: 1px solid var(--tline); }
+.views .seg { padding: 0 16px; font-size: 16px; background: rgb(12 12 14 / .82); }
+.views .seg:hover { background: var(--tray3); } .views .seg.on { background: #f4f4f2; }
+.zoom { position: absolute; right: 10px; top: 10px; display: flex; gap: 1px; background: var(--tline); border: 1px solid var(--tline); }
+.zoom button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; padding: 0; background: rgb(12 12 14 / .82); }
+.zoom button:hover { background: var(--tray3); }
+.zoom svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.inset { position: absolute; padding: 0; border: 2px solid rgb(255 255 255 / .8); border-radius: 50%; background: none; }
+.inset:hover { border-color: #fff; }
+.inset span { position: absolute; left: 50%; bottom: calc(100% + 5px); transform: translateX(-50%); white-space: nowrap; font-size: 14px; font-weight: 500; line-height: 1.3; color: #fff; background: rgb(9 9 11 / .74); padding: 1px 7px 2px; }
+.hint { position: absolute; left: 238px; top: 21px; font-size: 14px; line-height: 1.4; color: var(--tink2); pointer-events: none; transition: opacity .4s; text-shadow: 0 0 4px #000; }
+.nogl { position: absolute; inset: 0; display: grid; place-content: center; padding: 60px 32px 24px; text-align: center; color: var(--tink2); }
+.reader { position: absolute; right: 12px; bottom: 12px; width: min(300px, calc(100% - 24px)); background: rgb(18 18 21 / .93); border: 1px solid var(--tline); padding: 10px; font-size: 15px; line-height: 1.55; }
+.reader .go { width: 100%; }
+.reader.idle { width: auto; padding: 0; border: 0; background: none; }
+.reader canvas { width: 100%; margin-top: 8px; image-rendering: pixelated; }
+.reader canvas.pix { width: 128px; height: 128px; margin-inline: auto; }
+.reader p { margin-top: 8px; } .reader .txt { max-height: 118px; overflow: auto; }
+.go { min-height: 44px; padding: 6px 16px; border: 0; border-radius: 1px; background: #f4f4f2; color: #111; font-weight: 700; font-size: 16px; }
+.go:hover { background: #fff; } .go:disabled { background: var(--tray3); color: var(--tink2); cursor: default; }
+
+/* 光源 */
+.lamps { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1px; background: var(--tline); border: 1px solid var(--tline); }
+.lamp { position: relative; display: grid; gap: 6px; align-content: center; min-height: 58px; padding: 8px 8px 9px; background: var(--tray); font-size: 15px; font-weight: 500; line-height: 1.2; text-align: center; cursor: pointer; }
+.lamp canvas { width: 100%; height: 10px; }
+.lamp:hover { background: var(--tray2); }
+.lamp.on { background: var(--tray3); box-shadow: inset 0 0 0 2px #fff; }
+
+/* 光譜條 */
+.strip { min-width: 0; min-height: 142px; }
+.strip .cap { display: flex; justify-content: space-between; gap: 12px; }
+.strip .cap b { font-weight: 500; color: var(--tink); }
+.chart { position: relative; touch-action: pan-y; cursor: crosshair; margin-top: 2px; }
+.chart svg { width: 100%; overflow: visible; }
+.chart text { font: 400 13px var(--font); fill: var(--tink2); font-variant-numeric: tabular-nums; }
+.chart text.hi { fill: var(--tink); }
+.chart .tick { stroke: var(--tline); stroke-width: 1; }
+.chart .mark { stroke: rgb(255 255 255 / .55); stroke-width: 1; }
+.tip { position: absolute; top: 0; left: 0; pointer-events: none; background: #f4f4f2; color: #111; font-size: 14px; line-height: 1.4; padding: 3px 9px; white-space: nowrap; }
+.tip b { font-weight: 700; margin-right: 8px; }
+.key { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 16px; height: 2px; background: currentColor; }
+
+/* 刻痕翻譯 */
+.chain { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 0 10px; align-items: stretch; margin-top: 4px; }
+.chain .step { border: 1px solid var(--tline); background: none; display: grid; place-items: center; padding: 0; min-height: 44px; }
+.chain .step:hover { background: var(--tray2); } .chain .step svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.chain ol { list-style: none; padding: 0; display: flex; gap: 0; min-width: 0; }
+.chain li { position: relative; flex: 1 1 0; min-width: 0; padding: 2px 20px 2px 0; font-size: 15px; line-height: 1.45; }
+.chain li + li { padding-left: 14px; border-left: 1px solid var(--tline); }
+.chain li:first-child { flex-grow: 1.8; } .chain li.wide { flex: 0 0 280px; padding-right: 0; }
+.chain li > b { display: block; font-size: 13px; font-weight: 500; color: var(--tink2); }
+.chain li code { display: block; font: 500 15px/1.5 Consolas, ui-monospace, monospace; }
+.chain li .sw { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; border: 1px solid #fff; }
+.chain svg.wave { width: 100%; max-width: 300px; }
+
+/* 說明小冊 */
+.book { background: var(--book); color: var(--ink); display: flex; flex-direction: column; padding: 20px 20px 18px; min-width: 0; }
+.book :focus-visible { outline-color: var(--ink); }
+.say h2 { font-size: 24px; font-weight: 900; line-height: 1.32; }
+.say h2, .part > h2, .fig h3 { word-break: keep-all; overflow-wrap: anywhere; }
+.say p { margin-top: 10px; font-size: 16px; line-height: 1.75; }
+.say .warnline { color: var(--ink2); font-size: 15px; }
+.try { margin-top: 16px; display: grid; gap: 6px; justify-items: start; }
+.try h3 { font-size: 14px; font-weight: 500; color: var(--ink2); line-height: 1.4; }
+.try button { text-align: left; min-height: 40px; padding: 6px 0; background: none; border: 0; font-size: 16px; font-weight: 500; line-height: 1.45; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; text-decoration-color: var(--ink2); }
+.try button:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
+.ctl { margin-top: auto; padding-top: 18px; display: grid; gap: 14px; }
+.sl { display: grid; gap: 2px; }
+.sl .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 15px; line-height: 1.4; }
+.sl label { font-weight: 500; } .sl output { color: var(--ink2); text-align: right; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; margin: 0; background: none; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 8px; background: var(--trk, var(--line)); }
+input[type=range]::-moz-range-track { height: 8px; background: var(--trk, var(--line)); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: var(--solid); border: 3px solid var(--book); box-shadow: 0 0 0 1px var(--solid); }
+input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--solid); border: 3px solid var(--book); box-shadow: 0 0 0 1px var(--solid); }
+.ck { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 16px; font-weight: 500; line-height: 1.4; cursor: pointer; }
+.ck input { width: 20px; height: 20px; margin: 0; accent-color: var(--solid); flex: none; }
+.hist h3 { font-size: 15px; font-weight: 500; line-height: 1.4; }
+.hist { position: relative; } .hist svg { width: 100%; overflow: visible; } .hist text { font: 400 13px var(--font); fill: var(--ink2); }
+.hist .tip { background: var(--solid); color: var(--onsolid); }
+
+/* ---------- 下半部 ---------- */
+.part { max-width: 1240px; margin: 0 auto; padding: 72px 24px 0; }
+.part:last-of-type { padding-bottom: 88px; }
+.part > h2 { font-size: clamp(30px, 3.2vw, 44px); font-weight: 900; line-height: 1.15; text-wrap: balance; }
+.lead { margin-top: 14px; max-width: 46em; }
+.top p, .lead, .say p, .words p, .cd p, .res, .warn, .diy li, .two li { text-wrap: pretty; }
+.fine { font-size: 15px; line-height: 1.7; color: var(--ink2); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 30px 24px; margin-top: 30px; }
+.cd { font-size: 16px; line-height: 1.65; }
+.cd .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 100%; padding: 0; background: #000; border: 3px solid #000; }
+.cd .pics canvas { width: 100%; }
+.cd .pits { grid-column: 1 / -1; aspect-ratio: 3.4; } .cd .map { aspect-ratio: 1; }
+.cd .pics:hover { border-color: var(--ink2); }
+.cd h3 { margin-top: 10px; display: flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 700; line-height: 1.4; }
+.cd h3 i { width: 26px; height: 14px; background: var(--c); box-shadow: 0 0 0 1px rgb(128 128 128 / .5); }
+
+.fig { display: grid; grid-template-columns: minmax(280px, 5fr) minmax(0, 7fr); gap: 20px 52px; align-items: start; padding-top: 44px; }
+.fig + .fig { margin-top: 48px; border-top: 1px solid var(--line); }
+.fig h3 { font-size: 24px; font-weight: 700; line-height: 1.35; }
+.words p { margin-top: 12px; }
+.eq { font-size: 19px; font-weight: 700; } .eq span { display: inline-block; }
+.draw svg.night { background: #0c0c0e; overflow: hidden; }
+.draw { min-width: 0; } .draw svg { width: 100%; height: auto; overflow: visible; }
+.draw svg text { font-family: var(--font); fill: var(--ink); }
+.draw .row2 { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: end; margin-bottom: 14px; }
+.draw .sl { flex: 1 1 240px; }
+.pick { display: flex; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.pick .seg { background: var(--bg); padding: 0 16px; font-size: 16px; } .pick .seg:hover { background: var(--card); } .pick .seg.on { background: var(--solid); color: var(--onsolid); }
+.pick .seg:has(:focus-visible) { outline-color: var(--ink); }
+.res { margin-top: 12px; font-weight: 500; min-height: 3.5em; }
+.mixpics { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: #000; border: 3px solid #000; } .mixpics canvas { width: 100%; } .mixpics .pits { grid-column: 1 / -1; aspect-ratio: 5; } .mixpics .map { aspect-ratio: 1; }
+.ends { display: flex; justify-content: space-between; font-size: 15px; color: var(--ink2); line-height: 1.4; }
+
+.diy { display: grid; grid-template-columns: minmax(0, 7fr) minmax(280px, 5fr); gap: 24px 52px; align-items: center; margin-top: 26px; }
+.diy ol { padding-left: 1.4em; display: grid; gap: 10px; } .diy li::marker { font-weight: 700; }
+.warn { margin-top: 26px; padding: 16px 20px; background: var(--card); max-width: 60em; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 52px; margin-top: 22px; }
+.two h3 { font-size: 19px; font-weight: 700; } .two ul { margin-top: 8px; padding-left: 1.2em; display: grid; gap: 8px; font-size: 16px; }
+
+.dlg { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 24px; border: 0; background: var(--book); color: var(--ink); }
+.dlg::backdrop { background: rgb(0 0 0 / .6); }
+.dlg > div { display: grid; gap: 10px; } .dlg h2 { font-size: 24px; font-weight: 900; line-height: 1.3; }
+.dlg label { font-weight: 500; font-size: 16px; line-height: 1.5; margin-top: 6px; }
+.dlg textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--ink2); background: var(--bg); line-height: 1.6; resize: vertical; border-radius: 1px; }
+.dlg input[type=file] { width: 100%; min-height: 44px; font-size: 16px; }
+.dlg .go { background: var(--solid); color: var(--onsolid); } .dlg .no { min-height: 44px; background: none; border: 1px solid var(--ink2); border-radius: 1px; }
+.drop { outline: 3px dashed #fff; outline-offset: -8px; }
+
+/* ---------- 尺寸 ---------- */
+@media (min-width: 1101px) and (max-height: 800px) { .spine { min-height: 34px; } .top { padding-block: 10px 9px; } .lab { min-height: calc(100svh - 64px); } .lamp { min-height: 50px; padding-block: 6px 7px; } .rack .cap#fmt-t { margin-top: 12px; } .book { padding: 14px 18px 12px; } .say h2 { font-size: 22px; } .say p { margin-top: 8px; font-size: 15px; line-height: 1.65; } .try { margin-top: 10px; gap: 0; } .try button { min-height: 36px; padding: 3px 0; } .ctl { padding-top: 10px; gap: 8px; } }
+@media (min-width: 1700px) { .lab { grid-template-columns: 252px minmax(0, 1fr) 392px; } .say h2 { font-size: 27px; } .say p { font-size: 17px; } }
+@media (max-width: 1100px) {
+  .lab { grid-template: "stage stage" auto "lamps lamps" auto "strip strip" auto "rack book" auto / minmax(230px, 2fr) minmax(0, 3fr); min-height: 0; }
+  .stage { height: min(62vw, 62svh); position: sticky; top: 0; z-index: 3; }
+  .fig, .diy, .two { grid-template-columns: minmax(0, 1fr); }
+  .fig { gap: 20px; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .top { padding: 12px 16px 10px; } .top p { font-size: 15px; flex-basis: 100%; }
+  .lab { grid-template: "stage" auto "rack" auto "lamps" auto "strip" auto "book" auto / minmax(0, 1fr); padding: 0 0 16px; gap: 12px 0; }
+  .stage { height: clamp(270px, 42svh, 420px); min-height: 0; }
+  .rack, .strip { padding: 0 16px; } .lamps { margin: 0 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .spines { grid-template-columns: 1fr 1fr; gap: 4px; } .spine { margin-right: 0; min-height: 44px; padding: 0 8px 0 17px; } .spine:hover { margin-right: 0; } .own { margin-right: 0; }
+  .views .seg { padding: 0 12px; } .zoom button:nth-child(-n+2) { display: none; }
+  .tags span { font-size: 14px; } .hint { display: none; }
+  .chain { grid-template-columns: 1fr 1fr; gap: 10px; } .chain .step { order: 2; } .chain ol { grid-column: 1 / -1; flex-direction: column; gap: 8px; }
+  .chain li, .chain li:first-child, .chain li + li { padding: 0; border: 0; flex: none; }
+  .part { padding: 52px 16px 0; } .cards { grid-template-columns: minmax(0, 1fr); gap: 24px; } .cd .pics { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cd .pits { grid-column: auto; aspect-ratio: 1; object-fit: cover; object-position: 0 50%; }
+  .reader { width: min(210px, calc(100% - 24px)); font-size: 14px; right: 8px; bottom: 8px; padding: 8px; } .reader.idle { width: auto; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="tray">
+  <header class="top">
+    <h1>光碟分光鏡</h1>
+    <p>把音樂、文字或圖片刻成光碟上的刻痕，再拿它當光柵，看光譜會不會跟著變。</p>
+    <nav aria-label="本頁內容"><a href="#compare">比較九片光碟</a><a href="#why">原理</a><a href="#make">自己做一個</a></nav>
+  </header>
+
+  <main class="lab" id="lab">
+    <section class="rack" aria-labelledby="rack-t">
+      <h2 class="cap" id="rack-t">選一片光碟</h2>
+      <div class="spines" id="spines" role="radiogroup" aria-labelledby="rack-t"></div>
+      <button type="button" class="own" id="own">放自己的資料</button>
+      <h2 class="cap" id="fmt-t">光碟規格</h2>
+      <div class="formats" id="formats" role="radiogroup" aria-labelledby="fmt-t"></div>
+    </section>
+
+    <section class="stage" id="stage" aria-label="3D 模型">
+      <canvas id="gl" tabindex="0" role="img" aria-label="可以轉動的 3D 模型。方向鍵轉動，加減號縮放，0 回到原位。"></canvas>
+      <svg class="lines" id="lines" aria-hidden="true"></svg>
+      <div class="tags" id="tags" aria-hidden="true"></div>
+      <div class="views" id="views" role="radiogroup" aria-label="觀看方式"></div>
+      <div class="zoom">
+        <button type="button" id="zin" aria-label="拉近" title="拉近"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button>
+        <button type="button" id="zout" aria-label="拉遠" title="拉遠"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
+        <button type="button" id="zfit" aria-label="回到原位" title="回到原位"><svg viewBox="0 0 20 20"><path d="M4.5 8.5a6 6 0 1 1-.4 3.6M4 4v4.6h4.6"/></svg></button>
+      </div>
+      <button type="button" class="inset" id="inset" aria-pressed="false"><span id="inset-t"></span></button>
+      <div class="reader idle" id="reader" hidden></div>
+      <p class="hint" id="hint">按住拖曳可以轉動</p>
+      <p class="nogl" id="nogl" hidden>這個瀏覽器沒有開啟 WebGL2，3D 模型顯示不出來。換用新版的 Chrome、Edge、Safari 或 Firefox 就看得到；下面的光譜、比較圖和原理圖仍然可以使用。</p>
+    </section>
+
+    <section class="lamps" id="lamps" role="radiogroup" aria-label="光源"></section>
+
+    <section class="strip" id="strip">
+      <div id="s-scope"><h2 class="cap" id="spec-t">從觀察孔看到的光譜</h2><div class="chart" id="spec"></div></div>
+      <div id="s-pits" hidden><h2 class="cap" id="chain-t">這 14 格刻痕記了什麼</h2><div class="chain" id="chain"></div></div>
+      <div id="s-dome" hidden><h2 class="cap" id="haze-t">從中間往軌道方向走，光有多亮</h2><div class="chart" id="haze"></div></div>
+    </section>
+
+    <aside class="book" id="book" aria-label="說明與調整">
+      <div class="say" id="say" aria-live="polite"></div>
+      <div class="try" id="try"></div>
+      <div class="ctl" id="ctl"></div>
+    </aside>
+  </main>
+</div>
+
+<section class="part" id="compare">
+  <h2>九片光碟，從最整齊排到最亂</h2>
+  <p class="lead">每片有三張圖：放大的刻痕、綠色雷射照出的圖案、白光照出的圖案。中間那排彩虹在九片裡都落在同一個位置，差別全在上下兩側。按圖片，就把那片光碟放進上面的模型。</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="part" id="why">
+  <h2>為什麼會這樣</h2>
+
+  <article class="fig" id="fig-path">
+    <div class="words">
+      <h3>彩虹的位置由軌道間隔決定</h3>
+      <p>光碟表面是一圈一圈的軌道，相鄰兩圈反射出來的光，走的路不一樣長。當這個差距剛好是某種光波長的整數倍，那種光就會互相加強，那個方向就看得到它的顏色。</p>
+      <p>波長越長，要偏越大的角度才對得上，所以紅光總是偏得比藍光多，白光就這樣分成彩虹。這和三稜鏡相反：三稜鏡是藍紫光偏得比較多。</p>
+      <p class="eq"><span>軌道間隔 × sin 角度</span> ＝ <span>整數 × 波長</span></p>
+      <p class="fine">這是光正對光碟照射的情形。斜著照的時候，左邊改成「軌道間隔 ×（sin 射出角 − sin 入射角）」。</p>
+    </div>
+    <div class="draw" id="path"></div>
+  </article>
+
+  <article class="fig" id="fig-mix">
+    <div class="words">
+      <h3>兩側的光由刻痕長短決定</h3>
+      <p>沿著軌道看過去，一個接一個的刻痕也是一道光柵。每個刻痕一樣長時，光集中到幾個固定方向，兩側多出一組一組的彩虹。</p>
+      <p>刻痕長短不一時，沒有哪個方向特別占便宜，光就平均散開，變成一片霧光。拉動滑桿，看細線怎麼慢慢化成霧。</p>
+    </div>
+    <div class="draw" id="mix"></div>
+  </article>
+
+  <article class="fig" id="fig-nine">
+    <div class="words">
+      <h3>資料怎麼變成刻痕</h3>
+      <p>電腦裡的聲音、文字和圖片都是一串位元組，每個位元組是 0 到 255 的數字。光碟規格替每個數字準備了 14 格的代號，兩個 1 之間一定隔 2 到 10 個 0。刻的時候，遇到 1 就在平面和刻痕之間切換一次，所以刻痕只會有九種長度。</p>
+      <p>資料光碟在這之前多一個步驟：先和一串固定的亂碼混合。太規律的花紋會讓讀取訊號偏掉、讀取頭跟不準軌道，攪亂就能避免。音樂光碟沒有這個步驟，所以無聲的音樂片反而看得到整齊的花紋。</p>
+    </div>
+    <div class="draw" id="nine"></div>
+  </article>
+</section>
+
+<section class="part" id="make">
+  <h2>自己做一個</h2>
+  <p class="lead">下面的尺寸和上面的模型相同，角度是用 1.6 微米的軌道間隔算出來的。</p>
+  <div class="diy"><div class="draw" id="plan"></div>
+    <ol>
+      <li>找一個內部約 24 × 13 × 10 公分的紙盒，裡面塗黑或貼黑紙，減少雜光。</li>
+      <li>在短邊離盒底 4 公分的高度開一道橫縫，寬約 0.3 公釐、長 3 公分。用兩片鋁箔膠帶的直邊對出來最平整，也不必碰刀片。</li>
+      <li>在上蓋離狹縫 21 公分處割一道 11 公分長的開口，把光碟斜插進去：亮面朝狹縫，和盒底夾 62 度，下緣離盒底約 2 公分。換成 DVD 時，開口改在 19 公分處，夾 78 度。</li>
+      <li>在上蓋離狹縫 17 公分處挖一個直徑 2 公分的圓孔，黏上一小段黑紙筒擋光。</li>
+      <li>狹縫對著光源，從圓孔往下看。看不到彩虹就慢慢改變光碟的角度，手機鏡頭貼著圓孔就能拍照。</li>
+    </ol>
+  </div>
+  <p class="warn"><strong>眼睛安全：</strong>不要把狹縫對準太陽，看日光時對著藍天或白牆就夠亮。雷射光和它的反射光都不能進到眼睛，要看雷射的圖案，讓它落在白紙上再看。</p>
+</section>
+
+<section class="part" id="about">
+  <h2>這個模型算了什麼，省略了什麼</h2>
+  <div class="two">
+    <div><h3>照規格算出來的</h3>
+      <ul>
+        <li>音樂片和資料片的刻痕，是把真正的聲音、文字、圖片照光碟規格書（ECMA-130）編碼得到的，包含糾錯碼、攪亂和 14 格編碼。「從刻痕讀回資料」是倒過來解碼，不是播放原檔。</li>
+        <li>彩虹和霧光都由軌道間隔、刻痕寬度、深度和那一串刻痕的排列計算出來，沒有另外畫圖案。</li>
+        <li>CD 的軌道間隔取 1.6 微米，DVD 取 0.74 微米，藍光光碟取 0.32 微米。</li>
+      </ul></div>
+    <div><h3>簡化的地方</h3>
+      <ul>
+        <li>DVD 和藍光光碟實際用另外兩種編碼。這裡沿用 CD 的刻痕順序，只換成它們的尺寸，用來比較大小和彩虹位置。</li>
+        <li>軌道其實是一條由內往外繞的長螺旋，這裡當作一圈一圈。刻痕畫成凹洞；從光碟亮面看它們其實是凸起，對光的效果相同。</li>
+        <li>空白片的溝，寬度和深度設成和刻痕一樣；真正的空白片每家略有不同。</li>
+        <li>各圈軌道的刻痕當作彼此無關，也沒有計算光的偏振，所以亮度是近似值。</li>
+        <li>光源和葉綠素的光譜是照典型數值畫出的近似曲線，不是實測。螢幕也顯示不出純光譜色，實際看到的顏色會更鮮豔。</li>
+        <li>3D 模型裡的光束加了一點「灰塵」才看得見，明暗也調整過。</li>
+      </ul></div>
+  </div>
+</section>
+
+<dialog class="dlg" id="dlg" aria-labelledby="dlg-t">
+  <div>
+    <h2 id="dlg-t">放自己的資料</h2>
+    <label for="dlg-x">打一段文字</label>
+    <textarea id="dlg-x" rows="4" maxlength="4000" placeholder="例如：你的名字、一首詩"></textarea>
+    <button type="button" class="go" id="dlg-go">把文字寫成光碟</button>
+    <label for="dlg-file">或選一個檔案（聲音檔會寫成音樂光碟，其他檔案寫成資料光碟）</label>
+    <input type="file" id="dlg-file">
+    <p class="fine" id="dlg-m" role="status">檔案只在這個瀏覽器裡處理，不會上傳。聲音取前 8 秒，其他檔案最大 4 MB。</p>
+    <button type="button" class="no" id="dlg-no">關閉</button>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+{
+/* =====================================================================
+   一、CD 編碼器與解碼器
+   依照 ECMA-130（CD-ROM 規格，等同 ISO/IEC 10149）與音樂光碟共用的編碼：
+   資料 →（資料光碟才有：磁區、EDC/ECC、攪亂）→ CIRC 交錯糾錯 → EFM → 刻痕
+   ===================================================================== */
+const CD = (() => {
+  // EFM：每個位元組（0–255）對應的 14 個通道位元，取自 ECMA-130 附錄 D
+  const EFM = Uint16Array.from((
+    '1220 2100 2420 2220 1100 0110 0420 0900 1240 2040 2440 2240 1040 0040 0440 0840 ' +
+    '2020 2080 2480 0820 1080 0080 0480 0880 1210 2010 2410 2210 1010 0210 0410 0810 ' +
+    '0020 2108 0220 0920 1108 0108 1020 0908 1248 2048 2448 2248 1048 0048 0448 0848 ' +
+    '0100 2088 2488 2110 1088 0088 0488 0888 1208 2008 2408 2208 1008 0208 0408 0808 ' +
+    '1224 2124 2424 2224 1124 0024 0424 0924 1244 2044 2444 2244 1044 0044 0444 0844 ' +
+    '2024 2084 2484 0824 1084 0084 0484 0884 1204 2004 2404 2204 1004 0204 0404 0804 ' +
+    '1222 2122 2422 2222 1122 0022 1024 0922 1242 2042 2442 2242 1042 0042 0442 0842 ' +
+    '2022 2082 2482 0822 1082 0082 0482 0882 1202 0248 2402 2202 1002 0202 0402 0802 ' +
+    '1221 2121 2421 2221 1121 0021 0421 0921 1241 2041 2441 2241 1041 0041 0441 0841 ' +
+    '2021 2081 2481 0821 1081 0081 0481 0881 1201 2090 2401 2201 1090 0201 0401 0890 ' +
+    '0221 2109 1110 0121 1109 0109 1021 0909 1249 2049 2449 2249 1049 0049 0449 0849 ' +
+    '0120 2089 2489 0910 1089 0089 0489 0889 1209 2009 2409 2209 1009 0209 0409 0809 ' +
+    '1120 2111 2490 0224 1111 0111 0490 0911 0241 2101 0244 0240 1101 0101 0090 0901 ' +
+    '0124 2091 2491 2120 1091 0091 0491 0891 1211 2011 2411 2211 1011 0211 0411 0811 ' +
+    '1102 0102 2112 0902 1112 0112 1022 0912 2102 2104 0249 0242 1104 0104 0422 0904 ' +
+    '0122 2092 2492 0222 1092 0092 0492 0892 1212 2012 2412 2212 1012 0212 0412 0812'
+  ).split(' ').map(h => parseInt(h, 16)));
+  const EFM_INV = new Int16Array(1 << 14).fill(-1);
+  EFM.forEach((w, i) => { EFM_INV[w] = i; });
+
+  const SYNC = 0b100000000001000000000010;          // 每段開頭的同步圖樣（24 個通道位元）
+  const SUB0 = 0b00100000000001, SUB1 = 0b00000000010010;  // 子碼同步
+  const FRAME_BITS = 588;                            // 一個 F3 段落的通道位元數
+  const SECTION = 98;                                // 98 段 = 1 個磁區 = 1/75 秒
+
+  /* ---------- GF(256) 與 Reed–Solomon 同位元組 ---------- */
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  for (let i = 0, x = 1; i < 255; i++) { EXP[i] = EXP[i + 255] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
+  const mul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+  const inv = a => EXP[255 - LOG[a]];
+
+  // 長度 n 的碼字，同位元組放在 pos..pos+3；解 H·V = 0 得到「資料 → 同位」的係數
+  function rsMatrix(n, pos) {
+    const A = [], data = [];
+    for (let j = 0; j < n; j++) if (j < pos || j >= pos + 4) data.push(j);
+    for (let i = 0; i < 4; i++) {
+      const row = [];
+      for (let p = 0; p < 4; p++) row.push(EXP[((n - 1 - (pos + p)) * i) % 255]);
+      for (const j of data) row.push(EXP[((n - 1 - j) * i) % 255]);
+      A.push(row);
+    }
+    for (let c = 0; c < 4; c++) {
+      let r = c; while (!A[r][c]) r++;
+      [A[c], A[r]] = [A[r], A[c]];
+      const k = inv(A[c][c]);
+      A[c] = A[c].map(v => mul(v, k));
+      for (let i = 0; i < 4; i++) if (i !== c && A[i][c]) {
+        const f = A[i][c];
+        A[i] = A[i].map((v, q) => v ^ mul(f, A[c][q]));
+      }
+    }
+    const M = new Uint8Array(4 * data.length);
+    for (let i = 0; i < 4; i++) for (let q = 0; q < data.length; q++) M[i * data.length + q] = LOG[A[i][4 + q]];
+    return M;                                        // 存對數，乘法只要查表相加
+  }
+  const M2 = rsMatrix(28, 12), M1 = rsMatrix(32, 28);
+
+  function parity(M, src, n, skip, out, at) {
+    for (let i = 0; i < 4; i++) {
+      let s = 0;
+      for (let q = 0; q < n; q++) {
+        const v = src[q < skip ? q : q + 4];
+        if (v) s ^= EXP[LOG[v] + M[i * n + q]];
+      }
+      out[at + i] = s;
+    }
+  }
+
+  // 第一段延遲後的排列：偶數樣本先放（延遲 2 段），奇數樣本後放
+  const ORDER_A = [0, 4, 8, 1, 5, 9], ORDER_B = [2, 6, 10, 3, 7, 11];
+
+  /* ---------- CIRC：給 F1 段落，產生 count 個 32 位元組的 F2 段落 ---------- */
+  function circ(source, n0, count) {
+    const first = n0 - 109, rows = count + 109 + 1;
+    const f1 = new Uint8Array((rows + 2) * 24);
+    const row = new Uint8Array(24);
+    for (let r = 0; r < rows + 2; r++) { source.frame(first - 2 + r, row); f1.set(row, r * 24); }
+    const c2 = new Uint8Array(rows * 28), w = new Uint8Array(28);
+    for (let r = 0; r < rows; r++) {
+      const late = r * 24, now = (r + 2) * 24;
+      for (let j = 0; j < 12; j++) {
+        w[j] = f1[late + 2 * ORDER_A[j >> 1] + (j & 1)];
+        w[16 + j] = f1[now + 2 * ORDER_B[j >> 1] + (j & 1)];
+      }
+      parity(M2, w, 24, 12, w, 12);
+      c2.set(w, r * 28);
+    }
+    const c1 = new Uint8Array((count + 1) * 32), v = new Uint8Array(32);
+    for (let r = 0; r <= count; r++) {
+      const n = r + 108;                             // 對應段落 n0 - 1 + r
+      for (let j = 0; j < 28; j++) v[j] = c2[(n - 4 * j) * 28 + j];
+      parity(M1, v, 28, 28, v, 28);
+      c1.set(v, r * 32);
+    }
+    const f2 = new Uint8Array(count * 32);
+    for (let r = 0; r < count; r++) for (let j = 0; j < 32; j++) {
+      let s = c1[(j & 1 ? r + 1 : r) * 32 + j];      // 偶數位置再延遲 1 段
+      if ((j >= 12 && j < 16) || j >= 28) s ^= 0xff; // 同位元組反相
+      f2[r * 32 + j] = s;
+    }
+    return f2;
+  }
+
+  /* ---------- 子碼 Q 頻道：曲目、時間與 CRC ---------- */
+  const bcd = n => ((n / 10 | 0) << 4) | (n % 10);
+  function qBits(section, isData) {
+    const abs = section, rel = Math.max(0, section - 150);
+    const msf = t => [bcd((t / 4500 | 0) % 100), bcd((t / 75 | 0) % 60), bcd(t % 75)];
+    const b = [(isData ? 0x40 : 0x00) | 1, 0x01, 0x01, ...msf(rel), 0, ...msf(abs)];
+    let crc = 0;
+    for (const x of b) { crc ^= x << 8; for (let k = 0; k < 8; k++) crc = (crc & 0x8000 ? (crc << 1) ^ 0x1021 : crc << 1) & 0xffff; }
+    crc ^= 0xffff;
+    b.push(crc >> 8, crc & 255);
+    return b;
+  }
+
+  /* ---------- EFM 調變：選合併位元（附錄 E），輸出 1 = 刻痕、0 = 平面 ---------- */
+  // 每個樣式預先算好：前導 0、尾端 0、從 +1 準位開始的 DSV、轉換次數奇偶、內部間隔
+  function info(word, len) {
+    let lead = 0, trail = 0, seen = false, lev = 1, dsv = 0, odd = 0, gap = 0, prev10 = false, bad = false, firstGap = -1, lastGap = -1;
+    for (let i = len - 1; i >= 0; i--) {
+      if (word >> i & 1) {
+        if (seen) { if (firstGap < 0) firstGap = gap; if (gap === 10 && prev10) bad = true; prev10 = gap === 10; lastGap = gap; }
+        seen = true; lev = -lev; odd ^= 1; gap = 0;
+      } else { gap++; if (!seen) lead++; }
+      dsv += lev;
+    }
+    trail = gap;
+    return { word, len, lead, trail, dsv, odd, firstGap, lastGap, bad };
+  }
+  const WORDS = Array.from(EFM, w => info(w, 14));
+  const SYNC_I = info(SYNC, 24), SUB_I = [info(SUB0, 14), info(SUB1, 14)];
+  const MERGE = [[0b000, -1], [0b100, 0], [0b010, 1], [0b001, 2]];
+
+  function modulate(f2, n0, count, source) {
+    const out = new Uint8Array(count * FRAME_BITS);
+    let pos = 0, lev = 1, dsv = 0, tail = 5, last = 0;  // tail：最後一個 1 之後的 0；last：最近一次間隔
+    const emit = (word, len) => {
+      for (let i = len - 1; i >= 0; i--) { if (word >> i & 1) lev = -lev; out[pos++] = lev > 0 ? 1 : 0; }
+    };
+    const put = (p, isSync) => {
+      let best = null, bestScore = Infinity;
+      for (const [bits, at] of MERGE) {
+        if (isSync && at > 0) continue;               // 同步圖樣前只能用 000 或 100
+        let g1, g2 = -1;
+        if (at < 0) { g1 = tail + 3 + p.lead; if (g1 < 2 || g1 > 10) continue; }
+        else { g1 = tail + at; g2 = 2 - at + p.lead; if (g1 < 2 || g1 > 10 || g2 < 2 || g2 > 10) continue; }
+        // 連續兩個 11T 只准出現在同步圖樣
+        if (!isSync) {
+          if (g1 === 10 && last === 10) continue;
+          if (at >= 0 && g1 === 10 && g2 === 10) continue;
+          if ((at < 0 ? g1 : g2) === 10 && p.firstGap === 10) continue;
+        }
+        let l = 1, d = 0;
+        for (let i = 2; i >= 0; i--) { if (bits >> i & 1) l = -l; d += l; }
+        const total = Math.abs(dsv + lev * (d + l * p.dsv));
+        const score = total * 2 + (at < 0 ? 1 : 0);   // 同分時選有轉換的
+        if (score < bestScore) { bestScore = score; best = [bits, at, g1, g2, lev * (d + l * p.dsv)]; }
+      }
+      const [bits, at, g1, g2, d] = best;
+      emit(bits, 3); emit(p.word, p.len);
+      dsv += d;
+      last = p.lastGap >= 0 ? p.lastGap : (at < 0 ? g1 : g2);
+      tail = p.trail;
+    };
+    let q = null, qSec = NaN;
+    for (let r = 0; r < count; r++) {
+      const n = n0 + r, sec = Math.floor(n / SECTION), idx = n - sec * SECTION;
+      if (sec !== qSec) { q = qBits(sec + source.section0, source.isData); qSec = sec; }
+      // 段落在 out 中的排列：合併(3)＋同步(24)＋33 ×（合併(3)＋14）
+      put(SYNC_I, true);
+      if (idx < 2) put(SUB_I[idx], false);
+      else { const k = idx - 2; put(WORDS[(q[k >> 3] >> (7 - (k & 7)) & 1) << 6], false); }
+      for (let j = 0; j < 32; j++) put(WORDS[f2[r * 32 + j]], false);
+    }
+    return out;
+  }
+
+  // 對外：取得連續 count 段的刻痕（多算兩段讓 DSV 穩定）
+  function pits(source, n0, count) {
+    const lead = 2;
+    const all = modulate(circ(source, n0 - lead, count + lead), n0 - lead, count + lead, source);
+    return all.subarray(lead * FRAME_BITS);
+  }
+
+  /* ---------- 解碼：刻痕 → 位元組 ---------- */
+  // 傳回 { n: 收到的段落數, f1: 還原的 F1 位元組, errors: 檢查不符的段落數 }
+  function decode(levels) {
+    const frames = [];
+    let reg = 0, i = 1;
+    const bit = k => levels[k] ^ levels[k - 1];
+    const word = (at, len) => { let w = 0; for (let k = 0; k < len; k++) w = w << 1 | bit(at + k); return w; };
+    while (i < levels.length) {
+      reg = (reg << 1 | bit(i)) & 0xffffff; i++;
+      if (reg !== SYNC) continue;
+      if (i + 33 * 17 > levels.length) break;
+      const f = new Uint8Array(33);
+      for (let s = 0; s < 33; s++) {
+        const w = word(i + 17 * s + 3, 14), b = EFM_INV[w];
+        f[s] = b < 0 ? 0 : b;
+      }
+      frames.push(f); i += 33 * 17; reg = 0;
+    }
+    const N = frames.length, usable = N - 1 - 108 - 2;
+    const f1 = new Uint8Array(Math.max(0, usable) * 24);
+    let errors = 0;
+    // 還原順序：反相 → 取消 1 段延遲 → 取消 4j 段延遲 → 取消 2 段延遲
+    const vp = (m, j) => { let s = frames[m + (j & 1 ? 0 : 1)][j + 1]; if ((j >= 12 && j < 16) || j >= 28) s ^= 0xff; return s; };
+    const chk = new Uint8Array(32), par = new Uint8Array(4);
+    for (let m = 0; m < N - 1; m++) {                 // 用 C1 同位檢查有沒有讀錯
+      for (let j = 0; j < 32; j++) chk[j] = vp(m, j);
+      parity(M1, chk, 28, 28, par, 0);
+      if (par[0] !== chk[28] || par[1] !== chk[29] || par[2] !== chk[30] || par[3] !== chk[31]) errors++;
+    }
+    for (let m = 0; m < usable; m++) for (let j = 0; j < 12; j++) {
+      f1[m * 24 + 2 * ORDER_A[j >> 1] + (j & 1)] = vp(m + 2 + 4 * j, j);
+      f1[m * 24 + 2 * ORDER_B[j >> 1] + (j & 1)] = vp(m + 4 * (16 + j), 16 + j);
+    }
+    return { n: N, f1, errors };
+  }
+
+  // 第 n 段、第 slot 個符號（0 = 子碼，1–32）來自哪裡
+  function origin(n, slot) {
+    if (slot === 0) return { kind: 'sub' };
+    const j = slot - 1;
+    if (j >= 12 && j < 16) return { kind: 'parity' };
+    if (j >= 28) return { kind: 'parity' };
+    const m = n - (j & 1 ? 0 : 1) - 4 * j;
+    return j < 12
+      ? { kind: 'byte', frame: m - 2, byte: 2 * ORDER_A[j >> 1] + (j & 1) }
+      : { kind: 'byte', frame: m, byte: 2 * ORDER_B[(j - 16) >> 1] + (j & 1) };
+  }
+
+  /* ---------- 資料光碟磁區（Mode 1）---------- */
+  const EDC = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) { let e = i; for (let k = 0; k < 8; k++) e = (e >>> 1) ^ (e & 1 ? 0xd8018001 : 0); EDC[i] = e >>> 0; }
+  const SCRAMBLE = new Uint8Array(2352);
+  for (let i = 12, r = 1; i < 2352; i++) {
+    let b = 0;
+    for (let k = 0; k < 8; k++) { b |= (r & 1) << k; const c = (r ^ r >> 1) & 1; r = r >> 1 | c << 14; }
+    SCRAMBLE[i] = b;
+  }
+  function eccBlock(s, major, minor, step, inc, dest) {
+    const size = major * minor;
+    for (let a = 0; a < major; a++) {
+      let k = (a >> 1) * step + (a & 1), x = 0, y = 0;
+      for (let b = 0; b < minor; b++) { const t = s[12 + k]; k += inc; if (k >= size) k -= size; x ^= t; y ^= t; x = mul(x, 2); }
+      x = mul(mul(x, 2) ^ y, inv(3));
+      s[dest + a] = x; s[dest + a + major] = x ^ y;
+    }
+  }
+  function sector(user, address) {
+    const s = new Uint8Array(2352);
+    s.fill(0xff, 1, 11);
+    s[12] = bcd((address / 4500 | 0) % 100); s[13] = bcd((address / 75 | 0) % 60); s[14] = bcd(address % 75); s[15] = 1;
+    s.set(user, 16);
+    let e = 0;
+    for (let i = 0; i < 2064; i++) e = (e >>> 8) ^ EDC[(e ^ s[i]) & 255];
+    for (let k = 0; k < 4; k++) s[2064 + k] = e >>> (8 * k) & 255;
+    eccBlock(s, 86, 24, 2, 86, 2076);
+    eccBlock(s, 52, 43, 86, 88, 2248);
+    return s;
+  }
+
+  /* ---------- 兩種資料來源 ---------- */
+  const START = 1595 * 75;                           // 半徑 40 mm 處大約是第 26 分 35 秒
+
+  function audioSource(L, R) {
+    const frames = Math.floor(L.length / 6);
+    return {
+      isData: false, section0: START, L, R, frames,
+      frame(n, out) {
+        const s0 = (((n % frames) + frames) % frames) * 6;
+        for (let k = 0; k < 6; k++) {
+          const l = L[s0 + k], r = R[s0 + k];
+          out[4 * k] = l >> 8 & 255; out[4 * k + 1] = l & 255;
+          out[4 * k + 2] = r >> 8 & 255; out[4 * k + 3] = r & 255;
+        }
+      },
+      describe(o) {
+        const w = o.byte >> 1, s = (((o.frame % frames) + frames) % frames) * 6 + (w >> 1), right = w & 1;
+        const v = (right ? R : L)[s];
+        return { type: 'audio', sample: s, right: !!right, value: v, high: !(o.byte & 1), raw: o.byte & 1 ? v & 255 : v >> 8 & 255 };
+      }
+    };
+  }
+
+  function dataSource(bytes, scramble = true) {
+    const cache = new Map(), len = bytes.length;
+    const get = k => {
+      if (cache.has(k)) return cache.get(k);
+      const user = new Uint8Array(2048), at = ((k * 2048) % len + len) % len;
+      for (let i = 0; i < 2048; i++) user[i] = bytes[(at + i) % len];
+      const raw = sector(user, START + 150 + k), sc = raw.slice();
+      if (scramble) for (let i = 12; i < 2352; i++) sc[i] ^= SCRAMBLE[i];
+      if (cache.size > 64) cache.delete(cache.keys().next().value);
+      const s = { raw, sc }; cache.set(k, s); return s;
+    };
+    return {
+      isData: true, section0: START, bytes,
+      frame(n, out) {
+        const k = Math.floor(n / SECTION), s = get(k).sc, at = (n - k * SECTION) * 24;
+        for (let i = 0; i < 24; i++) out[i ^ 1] = s[at + i];
+      },
+      describe(o) {
+        const pos = o.frame * 24 + (o.byte ^ 1), k = Math.floor(pos / 2352), off = pos - k * 2352, s = get(k);
+        const role = off < 12 ? 'sync' : off < 16 ? 'header' : off < 2064 ? 'user' : off < 2068 ? 'edc' : off < 2076 ? 'zero' : 'ecc';
+        const at = role === 'user' ? (((k * 2048 + off - 16) % len) + len) % len : -1;
+        return { type: 'data', role, at, raw: s.raw[off], mask: scramble ? SCRAMBLE[off] : 0, coded: s.sc[off] };
+      }
+    };
+  }
+
+  // 還原：F1 位元組 → 聲音樣本，或 → 使用者資料
+  function toAudio(f1) {
+    const n = f1.length >> 2, L = new Int16Array(n), R = new Int16Array(n);
+    for (let i = 0; i < n; i++) { L[i] = f1[4 * i] << 8 | f1[4 * i + 1]; R[i] = f1[4 * i + 2] << 8 | f1[4 * i + 3]; }
+    return { L, R };
+  }
+  function toUserData(f1) {
+    const s = new Uint8Array(f1.length);
+    for (let i = 0; i < f1.length; i++) s[i ^ 1] = f1[i];
+    const out = []; let bad = 0;
+    for (let i = 0; i + 2352 <= s.length;) {
+      let hit = s[i] === 0 && s[i + 11] === 0;
+      for (let k = 1; hit && k < 11; k++) hit = s[i + k] === 0xff;
+      if (!hit) { i++; continue; }
+      const sec = s.slice(i, i + 2352);
+      for (let k = 12; k < 2352; k++) sec[k] ^= SCRAMBLE[k];
+      let e = 0; for (let k = 0; k < 2064; k++) e = (e >>> 8) ^ EDC[(e ^ sec[k]) & 255];
+      if (((sec[2064] | sec[2065] << 8 | sec[2066] << 16 | sec[2067] << 24) >>> 0) !== e >>> 0) bad++;
+      out.push(sec.slice(16, 2064)); i += 2352;
+    }
+    return { sectors: out, bad };
+  }
+
+  return { EFM, FRAME_BITS, SECTION, SCRAMBLE, pits, decode, origin, audioSource, dataSource, toAudio, toUserData, sector, circ, modulate };
+})();
+
+/* =====================================================================
+   二、光學計算
+   純量繞射模型：反射振幅 r = 1 + (e^{iφ} − 1)·P，P = 1 在刻痕、0 在平面，φ = 4π n h / λ
+   ・刻痕排列的「平均」部分每隔一個軌距重複 → 銳利的繞射級（彩虹）
+   ・刻痕長短的「起伏」部分 → 沿軌道方向散開的光，分布由刻痕序列的功率頻譜決定
+   ===================================================================== */
+const OPT = (() => {
+  const L0 = 360, L1 = 760, STEP = 0.5, NL = (L1 - L0) / STEP + 1;
+  const N_PC = 1.58;                                 // 聚碳酸酯折射率
+  const lamOf = i => L0 + i * STEP;
+
+  // 光碟規格（微米）：軌距、最短刻痕、刻痕寬、刻痕深
+  const FORMATS = {
+    cd:  { name: 'CD',       pitch: 1.60, min: 0.833, w: 0.50, h: 0.110 },
+    dvd: { name: 'DVD',      pitch: 0.74, min: 0.400, w: 0.32, h: 0.105 },
+    bd:  { name: '藍光光碟', pitch: 0.32, min: 0.149, w: 0.13, h: 0.063 },
+  };
+  for (const f of Object.values(FORMATS)) f.T = f.min / 3;   // 一個通道位元的長度
+
+  /* ---------- 色彩：CIE 1931 標準觀察者（2 度視野）→ 線性 sRGB ---------- */
+  const bell = (l, m, fwhm) => Math.exp(-2.7726 * ((l - m) / fwhm) ** 2);
+  // 360 奈米起，每 10 奈米一組 x、y、z；中間在對數尺度上用平滑曲線內插
+  const CIE = [
+    .00013, .000004, .000606, .000415, .000012, .001946, .001368, .000039, .00645, .004243, .00012, .02005, .01431, .000396, .06785, .04351, .00121, .2074,
+    .13438, .004, .6456, .2839, .0116, 1.3856, .34828, .023, 1.74706, .3362, .038, 1.77211, .2908, .06, 1.6692, .19536, .09098, 1.28764,
+    .09564, .13902, .81295, .03201, .20802, .46518, .0049, .323, .272, .0093, .503, .1582, .06327, .71, .07825, .1655, .862, .04216,
+    .2904, .954, .0203, .43345, .99495, .00875, .5945, .995, .0039, .7621, .952, .0021, .9163, .87, .00165, 1.0263, .757, .0011,
+    1.0622, .631, .0008, 1.0026, .503, .00034, .85445, .381, .00019, .6424, .265, .00005, .4479, .175, .00002, .2835, .107, 0,
+    .1649, .061, 0, .0874, .032, 0, .04677, .017, 0, .0227, .00821, 0, .011359, .004102, 0, .00579, .002091, 0,
+    .002899, .001047, 0, .00144, .00052, 0, .00069, .000249, 0, .000332, .00012, 0, .000166, .00006, 0, .000083, .00003, 0];
+  const cie = (l, q) => {
+    const t = (l - 360) / 10, i = Math.min(Math.floor(t), 40), f = t - i, n = CIE.length / 3, at = k => Math.log(Math.max(CIE[Math.min(Math.max(k, 0), n - 1) * 3 + q], 1e-7)), a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2);
+    return Math.exp(b + .5 * f * (c - a + f * (2 * a - 5 * b + 4 * c - d + f * (3 * (b - c) + d - a))));
+  };
+  const RAW = new Float32Array(NL * 3), MAP = new Float32Array(NL * 3), YBAR = new Float32Array(NL);
+  for (let i = 0; i < NL; i++) {
+    const l = lamOf(i);
+    const X = cie(l, 0), Y = cie(l, 1), Z = cie(l, 2);
+    const c = [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.2040 * Y + 1.0570 * Z];
+    YBAR[i] = Y;
+    // 螢幕顯示不出純光譜色：短波段往白色拉一點，再把負值平滑地收到 0（避免出現生硬的色塊邊界）
+    const k = l < 540 ? 1 : l > 590 ? 0 : (590 - l) / 50, top = Math.max(...c, 1e-6), lift = Math.max(0, -Math.min(...c)) * 0.30 * k;
+    for (let q = 0; q < 3; q++) {
+      const v = c[q] + lift + (q === 1 ? .17 * top * bell(l, 588, 30) : 0), e = top * (q === 2 ? .14 * k : .14 * k + .05);
+      RAW[3 * i + q] = c[q]; MAP[3 * i + q] = q === 2 && k === 0 ? Math.max(0, v) : (v + Math.sqrt(v * v + e * e)) / 2;
+    }
+  }
+
+  /* ---------- 光源光譜（近似曲線，不是實測值）---------- */
+  const planck = (l, T) => { const x = l * 1e-9; return 1 / (x ** 5 * (Math.exp(0.014387769 / (x * T)) - 1)); };
+  const peaks = list => l => { let s = 0; for (const [m, w, a] of list) if (Math.abs(l - m) < 4 * w + 2) s += a * bell(l, m, w); return s; };
+  // 夫朗和斐線：波長、寬度、深度
+  const DARK = [[393.4, 2.0, .75], [396.8, 1.8, .72], [410.2, 1.0, .35], [430.8, 2.0, .5], [434.0, 1.0, .35], [438.4, .8, .3], [466.8, .7, .2], [486.1, 1.2, .55],
+    [495.8, .8, .22], [516.7, .9, .4], [517.3, .9, .45], [518.4, 1.0, .5], [527.0, 1.2, .4], [589.0, .8, .55], [589.6, .8, .5], [628.0, 1.6, .16], [656.3, 1.3, .6], [686.9, 2.4, .6], [718.5, 7, .3], [759.6, 5, .75]];
+  const CFL = peaks([[404.7, 1.2, .16], [435.8, 1.3, .62], [450, 26, .10], [487.7, 7, .26], [493, 7, .12], [542.4, 3.2, .80], [546.1, 1.6, .95], [577.7, 2, .15], [580.2, 1.6, .12],
+    [584, 2, .17], [587.6, 2.2, .26], [593.4, 2.4, .20], [599.7, 2.4, .17], [611.6, 2.6, 1.0], [625.7, 2.5, .12], [631.1, 2.6, .24], [650.8, 2.5, .09], [662.6, 2.5, .07], [687.7, 2.5, .06], [693.7, 2.5, .07], [707.5, 3, .14], [712.3, 2, .07]]);
+  const LIGHTS = {
+    sun:   { fn: l => { let v = planck(l, 5800); for (const [m, w, a] of DARK) v *= 1 - a * bell(l, m, w); return v; } },
+    bulb:  { fn: l => planck(l, 2800) },
+    cfl:   { fn: CFL },
+    led:   { fn: l => 1.0 * bell(l, 452, 21) + 0.52 * Math.exp(-0.5 * ((l - 558) / (l < 558 ? 38 : 58)) ** 2) },
+    na:    { fn: peaks([[589.0, .8, 1], [589.6, .8, .5]]), look: [1, .50, .03] },   // look：螢幕色域外的顏色，改用接近肉眼感覺的金黃色
+    h2:    { fn: peaks([[656.3, 1, 1], [486.1, 1, .42], [434.0, 1, .17], [410.2, 1, .08]]) },
+    red:   { fn: peaks([[650, 1.2, 1]]), laser: 650 },
+    green: { fn: peaks([[532, 1.2, 1]]), laser: 532 },
+    white: { fn: l => planck(l, 6200) },
+  };
+  // 葉綠素萃取液的穿透率：葉綠素 a、b 與類胡蘿蔔素的吸收峰近似
+  const ABSORB = [[382, 34, .42], [412, 26, .52], [431, 24, 1.0], [456, 26, .52], [480, 26, .22], [580, 36, .07], [617, 24, .13], [645, 22, .24], [663, 19, .80]];
+  const leaf = l => { let a = 0.01; for (const [m, w, h] of ABSORB) a += h * bell(l, m, w); return 10 ** (-1.9 * a); };
+
+  const spectra = new Map();
+  function spectrum(id, sample) {                    // 總亮度（對人眼）歸一化的光譜
+    const key = id + (sample ? '+leaf' : '');
+    if (spectra.has(key)) return spectra.get(key);
+    const E = new Float32Array(NL); let y = 0;
+    for (let i = 0; i < NL; i++) { E[i] = LIGHTS[id].fn(lamOf(i)); y += E[i] * YBAR[i] * STEP; }
+    for (let i = 0; i < NL; i++) E[i] = E[i] / y * (sample ? leaf(lamOf(i)) : 1);
+    // 4 nm 一組的精簡版，算霧光時用
+    const bins = [], per = 8;
+    for (let i = 0; i < NL; i += per) {
+      let e = 0, m = 0, mm = 0; const c = [0, 0, 0];
+      for (let k = i; k < Math.min(NL, i + per); k++) { const l = lamOf(k); e += E[k]; m += E[k] * l; mm += E[k] * l * l; for (let q = 0; q < 3; q++) c[q] += E[k] * RAW[3 * k + q] * STEP; }
+      if (e > 1e-9) { const l = m / e; bins.push({ l, half: Math.sqrt(3 * (Math.max(0, mm / e - l * l) + STEP * STEP / 12)), c }); }
+    }
+    const sum = [0, 0, 0]; for (const b of bins) for (let q = 0; q < 3; q++) sum[q] += b.c[q];
+    const s = { E, bins, sum }; spectra.set(key, s); return s;
+  }
+
+  /* ---------- 繞射效率 ---------- */
+  const sinc = x => (Math.abs(x) < 1e-6 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x));
+  const step2 = (l, f) => 4 * Math.sin(2 * Math.PI * N_PC * f.h * 1000 / l) ** 2;      // |e^{iφ} − 1|²
+  const order = (m, l, f, duty) => m === 0
+    ? 1 - step2(l, f) * (duty * f.w / f.pitch) * (1 - duty * f.w / f.pitch)
+    : step2(l, f) * (duty * f.w / f.pitch * sinc(m * f.w / f.pitch)) ** 2;
+
+  /* ---------- 刻痕序列的功率頻譜 ---------- */
+  const fftCache = new Map();
+  function fft(re, im) {
+    const n = re.length;
+    if (!fftCache.has(n)) {
+      const cos = new Float64Array(n / 2), sin = new Float64Array(n / 2), rev = new Uint32Array(n), b = Math.log2(n);
+      for (let i = 0; i < n / 2; i++) { cos[i] = Math.cos(2 * Math.PI * i / n); sin[i] = Math.sin(2 * Math.PI * i / n); }
+      for (let i = 0; i < n; i++) { let r = 0; for (let k = 0; k < b; k++) r = r << 1 | (i >> k & 1); rev[i] = r; }
+      fftCache.set(n, { cos, sin, rev });
+    }
+    const { cos, sin, rev } = fftCache.get(n);
+    for (let i = 0; i < n; i++) { const j = rev[i]; if (j > i) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (let s = 2; s <= n; s <<= 1) {
+      const h = s >> 1, k = n / s;
+      for (let i = 0; i < n; i += s) for (let j = 0, t = 0; j < h; j++, t += k) {
+        const a = i + j, b = a + h, x = re[b] * cos[t] + im[b] * sin[t], y = im[b] * cos[t] - re[b] * sin[t];
+        re[b] = re[a] - x; im[b] = im[a] - y; re[a] += x; im[a] += y;
+      }
+    }
+  }
+  // 回傳累積頻譜 C(f)，f 以「每通道位元幾週」計，0..FMAX；霧光密度 = 區間平均
+  const FMAX = 4;
+  function psd(input, N = 2048) {
+    const parts = Array.isArray(input) ? input : [input]; let mean = 0, len = 0;
+    for (const p of parts) { for (let i = 0; i < p.length; i++) mean += p[i]; len += p.length; }
+    mean /= len;
+    const acc = new Float64Array(N);
+    if (mean > 1e-6 && mean < 1 - 1e-6) {
+      const win = new Float64Array(N); let U = 0;
+      for (let i = 0; i < N; i++) { win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * (i + .5) / N); U += win[i] ** 2; }
+      const re = new Float64Array(N), im = new Float64Array(N); let segs = 0;
+      const hop = N;
+      for (const levels of parts) for (let s = 0; s + hop + N <= levels.length; s += 2 * hop) {   // 兩段一起算，省一半時間
+        for (let i = 0; i < N; i++) { re[i] = win[i] * (levels[s + i] - mean); im[i] = win[i] * (levels[s + hop + i] - mean); }
+        fft(re, im);
+        for (let k = 0; k < N; k++) {
+          const q = (N - k) % N;
+          acc[k] += (re[k] ** 2 + im[k] ** 2 + re[q] ** 2 + im[q] ** 2) / 2;   // |A|² + |B|²
+        }
+        segs += 2;
+      }
+      for (let k = 0; k < N; k++) acc[k] /= segs * U;
+    }
+    const M = FMAX * N, cum = new Float64Array(M + 1), cum2 = new Float64Array(M + 1);
+    for (let i = 0; i < M; i++) { const f = (i + .5) / N; cum[i + 1] = cum[i] + .5 * (acc[i % N] + acc[(i + 1) % N]) * sinc(f) ** 2 / N; }
+    for (let i = 0; i < M; i++) cum2[i + 1] = cum2[i] + .5 * (cum[i] + cum[i + 1]) / N;
+    return { mean, cum, cum2, N, density: acc };
+  }
+  // 規律程度（0–1）：起伏能量中，集中在尖峰的比例
+  function regularity(S) {
+    const d = S.density, n = d.length / 2, W = 48; let line = 0, all = 0;
+    for (let i = 1; i < n; i++) {
+      const near = Array.from(d.subarray(Math.max(1, i - W), Math.min(n, i + W))).sort((a, b) => a - b), base = near[near.length >> 1];
+      const w = sinc(i / d.length) ** 2; all += d[i] * w; if (d[i] > 3.5 * base) line += (d[i] - base) * w;
+    }
+    return all > 1e-9 ? line / all : NaN;
+  }
+  const cumAt = (S, f) => { const x = Math.min(Math.max(f, 0), FMAX - 1e-6) * S.N, i = x | 0; return S.cum[i] + (S.cum[i + 1] - S.cum[i]) * (x - i); };
+  const between = (S, a, b) => (cumAt(S, b) - cumAt(S, a)) / Math.max(b - a, 1e-9);      // 區間平均密度
+  const cum2At = (S, f) => { const M = S.cum.length - 1, x = Math.max(f, 0) * S.N; if (x >= M) return S.cum2[M] + S.cum[M] * (x - M) / S.N; const i = x | 0, t = x - i; return S.cum2[i] + (S.cum[i] * t + (S.cum[i + 1] - S.cum[i]) * t * t / 2) / S.N; };
+  // v 在 a..b、波長在 lo..hi（微米）這一格的平均密度；用兩次積分，相鄰的格子才會剛好接上、沒有假條紋
+  const band = (S, a, b, lo, hi, T) => ((cum2At(S, b * T / lo) - cum2At(S, a * T / lo)) * lo - (cum2At(S, b * T / hi) - cum2At(S, a * T / hi)) * hi) / (T * (b - a) * (a + b) / 2 * T * (1 / lo - 1 / hi));
+
+  /* ---------- 查表：彩虹（隨 u）與霧光（隨 u、v）---------- */
+  const NX = 1024, ORDERS = 4;
+  // 三次方框模糊 ≈ 狹縫寬度加一點光學模糊；box 以取樣點數計
+  function soften(cur, box) {
+    const pre = new Float64Array(NL + 1), soft = Math.max(1, box * .22);
+    for (const w of [box, soft, soft]) {
+      for (let i = 0; i < NL; i++) pre[i + 1] = pre[i] + cur[i];
+      const at = x => { const c = Math.min(Math.max(x, 0), NL), i = Math.min(c | 0, NL - 1); return pre[i] + (pre[i + 1] - pre[i]) * (c - i); };
+      const nx = new Float64Array(NL); for (let i = 0; i < NL; i++) nx[i] = (at(i + .5 + w / 2) - at(i + .5 - w / 2)) / w;
+      cur = nx;
+    }
+    return cur;
+  }
+  const boxOf = (du, d, m, extra) => Math.max(du * d / m + extra, STEP) / STEP;
+  // 第 m 級在 u = mλ/d 處的顏色；du 是光束角寬度造成的模糊
+  function specTable(sp, f, duty, du, extra = 0) {
+    const out = new Float32Array(NX * ORDERS * 4), d = f.pitch * 1000;
+    for (let m = 1; m <= ORDERS; m++) {
+      const k = Float64Array.from({ length: NL }, (_, i) => sp.E[i] * order(m, lamOf(i), f, duty) * d / m);
+      for (let q = 0; q < 3; q++) {
+        const cur = soften(k.map((v, i) => v * MAP[3 * i + q]), boxOf(du, d, m, extra));
+        for (let x = 0; x < NX; x++) { const p = x / (NX - 1) * (NL - 1), i = Math.min(p | 0, NL - 2); out[((m - 1) * NX + x) * 4 + q] = cur[i] + (cur[i + 1] - cur[i]) * (p - i); }
+      }
+    }
+    return out;
+  }
+  // 第一級光譜裡各波長的強度（不含眼睛對顏色的感受），畫曲線用
+  const curve = (sp, f, duty, du, extra = 0) => soften(Float64Array.from({ length: NL }, (_, i) => sp.E[i] * order(1, lamOf(i), f, duty)), boxOf(du, f.pitch * 1000, 1, extra));
+  const HU = 48, HV = 1024, UMAX = 2, VMAX = 1.6;
+  function hazeTable(sp, f, S) {
+    const out = new Float32Array(HU * HV * 4), bins = sp.bins, nb = bins.length;
+    if (S.mean > 1 - 1e-6 || S.mean < 1e-6) return out;
+    const A = new Float32Array(HU * nb), B = new Float32Array(HV * nb);
+    for (let b = 0; b < nb; b++) {
+      const l = bins[b].l / 1000, k = step2(bins[b].l, f) * f.w ** 2 / (f.pitch * l * l) * f.T;
+      for (let i = 0; i < HU; i++) A[i * nb + b] = k * sinc(f.w * (i / (HU - 1) * UMAX) / l) ** 2;
+      const dv = VMAX / (HV - 1), lo = l - bins[b].half / 1000, hi = l + bins[b].half / 1000;
+      for (let j = 0; j < HV; j++) { const v = j * dv; B[j * nb + b] = band(S, Math.max(0, v - dv / 2), v + dv / 2, lo, hi, f.T); }
+    }
+    for (let j = 0; j < HV; j++) for (let i = 0; i < HU; i++) {
+      let r = 0, g = 0, bl = 0;
+      for (let b = 0; b < nb; b++) { const k = A[i * nb + b] * B[j * nb + b], c = bins[b].c; r += k * c[0]; g += k * c[1]; bl += k * c[2]; }
+      const o = (j * HU + i) * 4; out[o] = r; out[o + 1] = g; out[o + 2] = bl;
+    }
+    return out;
+  }
+  function zeroOrder(sp, f, duty) { const c = [0, 0, 0]; for (const b of sp.bins) { const k = order(0, b.l, f, duty); for (let q = 0; q < 3; q++) c[q] += k * b.c[q]; } return c; }
+
+  /* ---------- 從正上方看的繞射圖（正向入射）：u = x，v = y ---------- */
+  const gamma = x => 255 * (x <= .0031308 ? 12.92 * x : 1.055 * Math.min(x, 1) ** (1 / 2.4) - .055);
+  // 色調映射：先整體壓縮亮度（保住色相），再逐色飽和（橘黃光變亮時偏黃，像眼睛看到的），嚴重過曝才偏白
+  // 著色器裡有同一條公式
+  function tone(r, g, b, out, o) {
+    r = Math.max(r, 0); g = Math.max(g, 0); b = Math.max(b, 0);
+    const m = Math.max(r, g, b, 1e-9), k = 3 * (1 - Math.exp(-m / 2.4)) / m, w = .5 * (1 - Math.exp(-Math.max(m - 5, 0) / 40));
+    out[o] = gamma(1 - Math.exp(-r * k) * (1 - w)); out[o + 1] = gamma(1 - Math.exp(-g * k) * (1 - w)); out[o + 2] = gamma(1 - Math.exp(-b * k) * (1 - w));
+  }
+  function farfield(size, sp, f, S, o = {}) {
+    const { gain = 6, du = .012, sv = .009, range = 1 } = o;
+    const spec = specTable(sp, f, S.mean, du), haze = hazeTable(sp, f, S), z = zeroOrder(sp, f, S.mean), d = f.pitch * 1000;
+    const px = new Uint8ClampedArray(size * size * 4), g0 = 1 / (Math.sqrt(2 * Math.PI) * sv), s0 = du * .6;
+    // 沿 v 累加：每個像素取它那一段高度的平均，比像素還細的線才不會漏掉
+    const sum = new Float64Array(HU * (HV + 1) * 3); for (let j = 0; j < HV; j++) for (let i = 0; i < HU; i++) for (let q = 0; q < 3; q++) sum[((j + 1) * HU + i) * 3 + q] = sum[(j * HU + i) * 3 + q] + haze[(j * HU + i) * 4 + q];
+    const till = (v, i, q) => { const x = Math.min(Math.abs(v) / VMAX * (HV - 1) + .5, HV - .001), j = x | 0, a = sum[(j * HU + i) * 3 + q]; return Math.sign(v) * (a + (sum[((j + 1) * HU + i) * 3 + q] - a) * (x - j)); };
+    const pv = range / size, cell = pv * 2 / VMAX * (HV - 1);
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const u = ((x + .5) / size * 2 - 1) * range, v = ((y + .5) / size * 2 - 1) * range, o = (y * size + x) * 4, rr = u * u + v * v;
+      px[o + 3] = 255; if (rr > 1) continue;
+      const au = Math.abs(u), av = Math.abs(v); let r = 0, g = 0, b = 0;
+      const gv = g0 * Math.exp(-(v * v) / (2 * sv * sv));
+      if (gv > 1e-4) for (let m = 1; m <= ORDERS; m++) {
+        const l = au * d / m; if (l < L0 || l > L1) continue;
+        const i = ((m - 1) * NX + ((l - L0) / (L1 - L0) * (NX - 1) | 0)) * 4;
+        r += spec[i] * gv; g += spec[i + 1] * gv; b += spec[i + 2] * gv;
+      }
+      const zz = Math.exp(-(rr) / (2 * s0 * s0)) / (2 * Math.PI * s0 * s0);
+      r += z[0] * zz; g += z[1] * zz; b += z[2] * zz;
+      const hu = Math.min(au / UMAX * (HU - 1), HU - 1.001), iu = hu | 0, fu = hu - iu;
+      for (let q = 0; q < 3; q++) {
+        const h = ((till(av + pv, iu, q) - till(av - pv, iu, q)) * (1 - fu) + (till(av + pv, iu + 1, q) - till(av - pv, iu + 1, q)) * fu) / cell; if (q === 0) r += h; else if (q === 1) g += h; else b += h;
+      }
+      tone(r * gain, g * gain, b * gain, px, o);
+    }
+    return px;
+  }
+
+  return { L0, L1, STEP, NL, lamOf, RAW, MAP, YBAR, N_PC, FORMATS, LIGHTS, spectrum, leaf, step2, order, sinc, fft, psd, regularity, between, band, cumAt, NX, ORDERS, HU, HV, UMAX, VMAX, FMAX, specTable, curve, hazeTable, zeroOrder, farfield, tone, gamma };
+})();
+
+/* =====================================================================
+   三、WebGL2 小工具：向量、矩陣、網格
+   ===================================================================== */
+const G3 = (() => {
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const len = a => Math.hypot(a[0], a[1], a[2]);
+  const norm = a => mul(a, 1 / (len(a) || 1));
+  const persp = (f, asp, n, r) => { const t = 1 / Math.tan(f / 2); return [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (r + n) / (n - r), -1, 0, 0, 2 * r * n / (n - r), 0]; };
+  const ortho = (l, r, b, t, n, f) => [2 / (r - l), 0, 0, 0, 0, 2 / (t - b), 0, 0, 0, 0, -2 / (f - n), 0, -(r + l) / (r - l), -(t + b) / (t - b), -(f + n) / (f - n), 1];
+  const look = (e, c, up = [0, 1, 0]) => { const z = norm(sub(e, c)), x = norm(cross(up, z)), y = cross(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]; };
+  const mm = (a, b) => { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; };
+  const xf = (m, p) => { const w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; return [(m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w, (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w, (m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]) / w, w]; };
+  const basis = (x, y, z, o) => [...x, 0, ...y, 0, ...z, 0, ...o, 1];
+  const ID = basis([1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, 0]);
+
+  // 頂點格式：位置 3、法線 3、顏色 3、材質 4（粗糙度、金屬感、自發光、旗標）
+  class Geo {
+    constructor() { this.a = []; this.ix = []; }
+    v(p, n, c, m) { this.a.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], m[0], m[1], m[2], m[3]); return this.a.length / 13 - 1; }
+    quad(a, b, c, d, col, m) { const n = norm(cross(sub(b, a), sub(c, a))), i = this.v(a, n, col, m); this.v(b, n, col, m); this.v(c, n, col, m); this.v(d, n, col, m); this.ix.push(i, i + 1, i + 2, i, i + 2, i + 3); return this; }
+    // faces：可以替個別面指定 [顏色, 材質] 或 false（不畫）。鍵：x0 x1 y0 y1 z0 z1
+    box(p, q, col, m, faces = {}) {
+      const [x0, y0, z0] = p, [x1, y1, z1] = q;
+      const F = { x0: [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], x1: [[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]], y0: [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], y1: [[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], z0: [[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]], z1: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]] };
+      for (const k in F) { const f = faces[k]; if (f === false) continue; this.quad(...F[k], f ? f[0] : col, f ? f[1] : m); }
+      return this;
+    }
+    // 旋轉體：prof = [[半徑, 高], ...]；T 把區域座標（y 為軸）轉到世界座標
+    lathe(prof, seg, col, m, T = p => p, smooth = true) {
+      const O = T([0, 0, 0]), dir = v => sub(T(v), O), n = prof.length, ns = [];
+      for (let i = 0; i < n - 1; i++) { const dr = prof[i + 1][0] - prof[i][0], dy = prof[i + 1][1] - prof[i][1], l = Math.hypot(dr, dy) || 1; ns.push([dy / l, -dr / l]); }
+      const at = (i, s) => { if (!smooth) return ns[s]; const a = ns[Math.max(0, i - 1)], b = ns[Math.min(n - 2, i)], x = a[0] + b[0], y = a[1] + b[1], l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
+      for (let s = 0; s < n - 1; s++) {
+        const base = this.a.length / 13;
+        for (let k = 0; k <= seg; k++) { const t = k / seg * 2 * Math.PI, c = Math.cos(t), z = Math.sin(t); for (const i of [s, s + 1]) { const N = at(i, s); this.v(T([prof[i][0] * c, prof[i][1], prof[i][0] * z]), norm(dir([N[0] * c, N[1], N[0] * z])), typeof col === 'function' ? col(prof[i][1]) : col, m); } }
+        for (let k = 0; k < seg; k++) { const i = base + 2 * k; this.ix.push(i, i + 1, i + 3, i, i + 3, i + 2); }
+      }
+      return this;
+    }
+    tube(path, r, seg, col, m) {
+      let up = [0, 1, 0]; const base = this.a.length / 13, n = path.length;
+      for (let i = 0; i < n; i++) {
+        const t = norm(sub(path[Math.min(n - 1, i + 1)], path[Math.max(0, i - 1)])); let x = cross(up, t); if (len(x) < 1e-3) x = cross([1, 0, 0], t); x = norm(x); const y = cross(t, x); up = y;
+        const rr = typeof r === 'function' ? r(i / (n - 1)) : r;
+        for (let k = 0; k <= seg; k++) { const a = k / seg * 2 * Math.PI, N = add(mul(x, Math.cos(a)), mul(y, Math.sin(a))); this.v(add(path[i], mul(N, rr)), N, col, m); }
+      }
+      for (let i = 0; i < n - 1; i++) for (let k = 0; k < seg; k++) { const a = base + i * (seg + 1) + k, b = a + seg + 1; this.ix.push(a, a + 1, b + 1, a, b + 1, b); }
+      return this;
+    }
+  }
+
+  function program(gl, vs, fs) {
+    const p = gl.createProgram();
+    for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+      const h = gl.createShader(t); gl.shaderSource(h, '#version 300 es\nprecision highp float; precision highp sampler2D; precision highp sampler2DShadow;\n' + s); gl.compileShader(h);
+      if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(h));
+      gl.attachShader(p, h);
+    }
+    ['aP', 'aN', 'aC', 'aM'].forEach((n, i) => gl.bindAttribLocation(p, i, n));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('link: ' + gl.getProgramInfoLog(p));
+    const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = [gl.getUniformLocation(p, a.name), a.type]; }
+    return {
+      use(o) { gl.useProgram(p); return o ? this.set(o) : this; },
+      set(o) {
+        for (const k in o) {
+          const e = u[k], v = o[k]; if (!e) continue; const [l, t] = e;
+          if (t === gl.FLOAT) gl.uniform1f(l, v); else if (t === gl.FLOAT_VEC2) gl.uniform2fv(l, v); else if (t === gl.FLOAT_VEC3) gl.uniform3fv(l, v);
+          else if (t === gl.FLOAT_VEC4) gl.uniform4fv(l, v); else if (t === gl.FLOAT_MAT4) gl.uniformMatrix4fv(l, false, v); else gl.uniform1i(l, v);
+        }
+        return this;
+      }
+    };
+  }
+  function mesh(gl, g) {
+    const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.a), gl.STATIC_DRAW);
+    [[3, 0], [3, 12], [3, 24], [4, 36]].forEach(([n, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 52, o); });
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(g.ix), gl.STATIC_DRAW);
+    gl.bindVertexArray(null);
+    const n = g.ix.length;
+    return { draw() { gl.bindVertexArray(vao); gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_INT, 0); } };
+  }
+  return { add, sub, mul, dot, cross, len, norm, persp, ortho, look, mm, xf, basis, ID, Geo, program, mesh };
+})();
+
+/* =====================================================================
+   四、著色器
+   彩虹（uSpec：隨 u 查表）與霧光（uHaze：隨 u、v 查表）都由刻痕計算而來。
+   u、v 是「入射方向＋出射方向」在光碟半徑方向、沿軌道方向的分量；第 m 級條件：u = mλ/d
+   ===================================================================== */
+const SH = (() => {
+  const OPT_GL = `
+uniform sampler2D uSpec,uBroad,uHaze; uniform float uD;
+vec3 row(sampler2D t,float u){ float a=abs(u); vec3 c=vec3(0.); for(int m=1;m<=4;m++){ float x=(a*uD/float(m)-360.)/400.; if(x>0.&&x<1.) c+=texture(t,vec2((x*1023.+.5)/1024.,(float(m)-.5)/4.)).rgb; } return c; }
+vec3 hz(sampler2D t,float u,float v){ return texture(t,vec2((min(abs(u),2.)*23.5+.5)/48.,(min(abs(v),1.6)/1.6*1023.+.5)/1024.)).rgb; }
+// 取一個像素寬度的平均，細線才不會斷斷續續
+vec3 hzA(sampler2D t,float u,float v){ float w=fwidth(v)*.25; return (hz(t,u,v-2.*w)+hz(t,u,v-w)+hz(t,u,v)+hz(t,u,v+w)+hz(t,u,v+2.*w))*.2; }
+float gs(float x,float s){ return exp(-x*x/(2.*s*s))/(2.5066*s); }`;
+  const TONE = `
+vec3 gam(vec3 x){ return mix(12.92*x,1.055*pow(max(x,1e-6),vec3(1./2.4))-.055,step(.0031308,x)); }
+vec3 tone(vec3 c){ c=max(c,0.); float m=max(max(c.r,c.g),max(c.b,1e-9)),k=3.*(1.-exp(-m/2.4))/m,w=.5*(1.-exp(-max(m-5.,0.)/40.)); return gam(1.-exp(-c*k)*(1.-w)); }`;
+
+  const VS = `in vec3 aP,aN,aC; in vec4 aM; uniform mat4 uVP,uM; out vec3 vP,vN,vC,vL; out vec4 vM;
+void main(){ vec4 w=uM*vec4(aP,1.); vP=w.xyz; vN=mat3(uM)*aN; vC=aC; vM=aM; vL=aP; gl_Position=uVP*w; }`;
+  const QUAD = `out vec2 vUv; uniform vec2 uFlip; void main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); vUv=p*.5+.5; gl_Position=vec4(p,0.,1.); }`;
+
+  // 一般物件：紙箱、桌面、燈具、細菌
+  const STD = `in vec3 vP,vN,vC,vL; in vec4 vM; out vec4 o;
+uniform vec3 uEye,uKey,uKeyC,uLampP,uLampC,uBg,uH,uNd,uRd,uZero,uEmit; uniform mat4 uSh; uniform sampler2DShadow uShadow; uniform float uShOn,uGain,uFar,uAlpha;
+${OPT_GL}${TONE}
+float shade(vec3 p,vec3 n){ if(uShOn<.5) return 1.; vec3 s=(uSh*vec4(p+n*.09,1.)).xyz*.5+.5; if(any(lessThan(s,vec3(0.)))||any(greaterThan(s,vec3(1.)))) return 1.;
+  float a=0.; for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) a+=texture(uShadow,vec3(s.xy+vec2(i,j)*1.3/2048.,s.z-.0012)); return a/9.; }
+void main(){
+  vec3 V=normalize(uEye-vP),N=normalize(vN); if(dot(N,V)<0.) N=-N;
+  float nl=max(dot(N,uKey),0.),sh=shade(vP,N),fl=vM.w;
+  vec3 c=vC*(mix(vec3(.05,.047,.045),vec3(.13,.14,.16),N.y*.5+.5)+uKeyC*nl*sh);
+  vec3 Hv=normalize(V+uKey); float a=vM.x*vM.x+.01,nh=max(dot(N,Hv),0.),d=nh*nh*(a*a-1.)+1.;
+  vec3 F0=mix(vec3(.04),vC,vM.y); c=mix(c,c*.35,vM.y)+F0*(a*a/(3.1416*d*d))*nl*sh*.22*uKeyC;
+  if(vM.y>.5){ vec3 R=reflect(-V,N); c+=F0*mix(.03,.55,smoothstep(-.1,.95,R.y)); }
+  if(fl<.5||fl>1.5){ vec3 lv=uLampP-vP; float ld=length(lv); c+=vC*uLampC*max(dot(N,lv/ld)*.8+.2,0.)*22./(ld*ld+14.); }
+  if(vM.z>0.) c+=vC*uEmit*vM.z*(.55+.75*pow(max(dot(N,V),0.),1.4));
+  if(fl>.5&&fl<1.5){ // 箱子內壁：被光碟分開的光照到
+    vec3 h=vec3(uH.xy,clamp(vP.z,-1.5,1.5)),q=vP-h; float rho=length(q); vec3 dv=q/rho; float s=dot(dv,uNd);
+    if(s>.015){ float u=dot(vec3(-1.,0.,0.)+dv,uRd),v=dv.z; c+=(row(uSpec,u)*gs(v,.06)+uZero*gs(u,.012)*gs(v,.06)+hz(uHaze,u,v)*5.)*max(dot(N,-dv),.12)/(rho*rho+2.)*uGain; } }
+  if(fl>1.5){ float r=length(vP.xz-vec2(uFar>90.?0.:-5.,0.)); c=mix(c,vec3(0.),smoothstep(uFar*.28,uFar*.62,r)); o=vec4(max(tone(c),uBg*smoothstep(uFar*.2,uFar*.62,r)),1.); return; }
+  o=vec4(tone(c),uAlpha); }`;
+  const DEPTH = `out vec4 o; void main(){ o=vec4(1.); }`;
+
+  // 光碟片：反射面用同一套查表，隨視角與燈光出現彩虹
+  const DISC = `in vec3 vP,vN,vC,vL; in vec4 vM; out vec4 o; uniform mat4 uM;
+uniform vec3 uEye,uKey,uKeyP,uKeyC,uTintC,uSrc,uH,uRd; uniform vec2 uHit; uniform float uDim; uniform sampler2D uSpecW,uHazeW;
+${OPT_GL}${TONE}
+vec3 env(vec3 d){ return mix(vec3(.012,.012,.014),vec3(.16,.17,.19),smoothstep(-.15,.95,d.y))+vec3(1.,.97,.93)*smoothstep(.93,.99,dot(d,uKey))*1.1; }
+void main(){ float r=length(vL.xz); vec3 V=normalize(uEye-vP),N=normalize(vN);
+  if(vM.x>.5){ o=vec4(tone(vC*(.25+.6*max(dot(N,uKey),0.))),vM.x>1.5?.55:1.); return; }
+  vec3 R=normalize(mat3(uM)*vec3(vL.x/r,0.,vL.z/r)),T=cross(N,R),c; float al=1.;
+  vec3 rf=reflect(-V,N); float fr=.04+.96*pow(1.-max(dot(N,V),0.),5.);
+  if(r>2.25&&r<5.86){
+    c=env(rf)*uTintC*.8;
+    vec3 L=normalize(uKeyP-vP); float u=dot(L+V,R),v=dot(L+V,T); c+=(row(uSpecW,u)*gs(v,.075)+hz(uHazeW,u,v)*1.6)*uKeyC*.42*uDim;
+    L=normalize(vec3(34.,30.,-26.)-vP); u=dot(L+V,R); v=dot(L+V,T); c+=(row(uSpecW,u)*gs(v,.11)+hz(uHazeW,u,v)*1.6)*.30*uDim;
+    c*=smoothstep(5.86,5.83,r)*smoothstep(2.25,2.28,r)*(1.-.25*smoothstep(.03,.0,abs(r-2.36)));
+  } else { al=.34; c=env(rf)*.5+vec3(.05); float g=smoothstep(.09,.0,abs(r-1.72))+.8*smoothstep(.05,.0,abs(r-.80))+.5*smoothstep(.05,0.,abs(r-2.2)); c+=vec3(.22)*g; al+=.4*g; }
+  c+=env(rf)*fr*.5;
+  if(uHit.x>.5&&uHit.x<1.5){ float s=dot(vP-uH,uRd); c+=uSrc*exp(-s*s/(2.*uHit.y*uHit.y))*smoothstep(1.62,1.46,abs(vP.z))*1.6; }
+  if(uHit.x>1.5){ float q=dot(vP.xz,vP.xz); c+=uSrc*(exp(-q/.05)*3.+exp(-q/.6)*.12); }
+  o=vec4(tone(c),al); }`;
+
+  // 分光鏡裡的光：在「有一點灰塵的空氣」中逐步累加
+  const VOL = `in vec2 vUv; out vec4 o; uniform mat4 uIVP; uniform vec3 uEye,uNd,uRd,uSrc,uSrcF,uZero,uLampP; uniform vec4 uLamp; uniform float uSlit,uFoot,uOut,uSampleX;
+${OPT_GL}${TONE}
+const vec2 H=vec2(5.,4.); const float SX=-13.;
+float hitX(vec3 a,vec3 d,float X,vec4 b){ float t=(X-a.x)/d.x; vec3 p=a+d*t; return t>0.&&p.y>b.x&&p.y<b.y&&p.z>b.z&&p.z<b.w?t:1e6; }
+vec3 field(vec2 p,float bl){ vec3 c=vec3(0.); float y=p.y-H.y;
+  if(p.x<SX){ float k=(SX-p.x)/(SX-uLamp.x); if(k>1.) return c;
+    vec3 s=p.x>uSampleX?uSrcF:uSrc;
+    if(uLamp.z>.5){ float w=.06+bl; return s*exp(-y*y/(2.*w*w))*(.05/w)*1.5; }
+    float h=mix(.05,uLamp.y,k),e=h*.35+.05; return s*smoothstep(h+e,h-e,abs(y))*.16/(h+.35)*smoothstep(1.,.8,k); }
+  vec2 q=p-H; float s=dot(q,uNd.xy); if(s<=0.) return c;
+  float w=.05+uSlit*.05+(p.x-SX)*.0016+bl; if(p.y<9.9) c+=uSrcF*exp(-y*y/(2.*w*w))*(.05/w)*1.25;
+  float rho=length(q); vec2 V=q/rho; float vis=1.;
+  if(p.y>10.){ float xc=H.x+q.x*(10.-H.y)/max(q.y,.01); bool hole=abs(xc-4.)<1.1; vis=(hole&&p.y>11.95||xc>5.7&&p.y>10.35)?uOut*smoothstep(18.,12.,p.y):0.; }
+  if(vis<=0.) return c;
+  float u=dot(vec2(-1.,0.)+V,uRd.xy); vec3 f=mix(row(uBroad,u),row(uSpec,u),smoothstep(.4,5.5,rho))*.85/(rho+1.2);
+  vec2 Z=reflect(vec2(1.,0.),uNd.xy); float dz=q.x*Z.y-q.y*Z.x; if(dot(q,Z)>0.) f+=uZero*exp(-dz*dz/(2.*w*w))*(.05/w)*.8;
+  return c+f*vis; }
+void main(){ vec2 n=vUv*2.-1.; vec4 a=uIVP*vec4(n,-1.,1.),b=uIVP*vec4(n,1.,1.); vec3 d=normalize(b.xyz/b.w-a.xyz/a.w),e=uEye;
+  float t0=(-1.5-e.z)/d.z,t1=(1.5-e.z)/d.z; if(t0>t1){ float t=t0; t0=t1; t1=t; } t0=max(t0,0.);
+  float tm=min(hitX(e,d,-13.2,vec4(0.,10.35,-6.85,2.2)),hitX(e,d,11.1,vec4(0.,10.,-6.85,2.2)));
+  { float t=(10.2-e.y)/d.y; vec3 p=e+d*t; if(t>0.&&p.x>-13.35&&p.x<5.7&&p.z>-6.85&&p.z<2.2) tm=min(tm,t); }
+  { float t=dot(vec3(H,0.)-e,uNd)/dot(d,uNd); vec3 p=e+d*t; float s=dot(p-vec3(H,0.),uRd); if(t>0.&&s>-uFoot&&s<10.3&&abs(p.z)<6.3) tm=min(tm,t); }
+  t1=min(t1,tm); vec3 c=vec3(0.);
+  if(t1>t0){ const int NS=40; float dt=(t1-t0)/float(NS),j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),bl=abs(d.y)*dt*.45;
+    for(int i=0;i<NS;i++){ vec3 p=e+d*(t0+(float(i)+j)*dt); if(p.y>.35) c+=field(p.xy,bl); } c*=dt/3.*1.15; }
+  { vec3 L=uLampP-e; float t=dot(L,d); if(t<tm){ float r2=dot(L,L)-t*t; c+=uSrc*uLamp.w*(.30*exp(-r2/22.)+.05/(1.+r2*.03)); } }
+  for(int i=-2;i<=2;i++){ vec3 L=vec3(H,float(i)*.62)-e; float t=dot(L,d); if(t<tm+.4){ float r2=dot(L,L)-t*t; c+=uSrcF*.030*exp(-r2/.35); } L=vec3(-13.4,4.,float(i)*.62)-e; t=dot(L,d); float r2=dot(L,L)-t*t; c+=uSrcF*.035*exp(-r2/.18); }
+  o=vec4(tone(c),1.); }`;
+  const COPY = `in vec2 vUv; out vec4 o; uniform sampler2D uImg; void main(){ o=vec4(texture(uImg,vUv).rgb,1.); }`;
+
+  // 從觀察孔看進去：逐點算光碟上每個位置送進眼睛的顏色
+  const PEEP = `in vec2 vUv; out vec4 o; uniform sampler2D uGlow; uniform vec3 uE,uF,uRt,uUp,uNd,uC,uZero,uSrc; uniform float uTan,uK,uHk;
+${OPT_GL}${TONE}
+void main(){ vec2 p=vUv*2.-1.; float rr=length(p); if(rr>1.) discard;
+  vec3 d=normalize(uF+(p.x*uRt+p.y*uUp)*uTan),c=vec3(.0035); float dn=dot(d,uNd),t=dot(uC-uE,uNd)/dn;
+  if(dn<0.&&t>0.){ vec3 P=uE+d*t,q=P-uC; float r=length(q); if(r<6.){ c=vec3(.007);
+    if(r>2.28&&r<5.86){ vec3 R=q/r,T=cross(uNd,R),V=-d,s0=vec3(-13.,4.,0.)-P; float vt=dot(V,T),D=length(s0),z=0.; if(abs(T.z)>.05){ for(int i=0;i<4;i++){ z=(-vt*D-dot(s0,T))/T.z; D=length(s0+vec3(0.,0.,clamp(z,-9.,9.))); }
+        float cov=smoothstep(1.62,1.46,abs(z)); vec3 L=(s0+vec3(0.,0.,z))/D; float u=dot(L+V,R); c+=((row(uSpec,u)+row(uGlow,u)*.22)*uK+uZero*exp(-u*u/(2.*.0035*.0035))*3.)*cov; }
+      vec3 L=normalize(s0); c+=hz(uHaze,dot(L+V,R),dot(L+V,T))*uHk; c*=smoothstep(5.86,5.8,r)*smoothstep(2.28,2.34,r);
+    } else c=vec3(.012)+uSrc*.004; } }
+  o=vec4(tone(c)*smoothstep(1.,.965,rr),1.); }`;
+
+  // 半球罩：每一點收到「從光點往這個方向」的光
+  const DOME = `in vec3 vP,vN,vC,vL; in vec4 vM; out vec4 o; uniform vec3 uEye,uL,uZero; uniform float uExpo,uPart,uHaz,uSv; uniform vec2 uHov;
+${OPT_GL}${TONE}
+vec3 dirLight(vec3 V){ float u=uL.x+V.x,v=uL.z+V.z; float r2=u*u+v*v; return row(uSpec,u)*gs(v,uSv)+hzA(uHaze,u,v)*uHaz+uZero*exp(-r2/(2.*.013*.013))/(6.2832*.013*.013); }
+void main(){ vec3 V=normalize(vP);
+  float pol=acos(clamp(V.y,-1.,1.))*57.29578, w=fwidth(pol)*1.1, g=0.; for(int i=1;i<3;i++) g+=smoothstep(w,0.,abs(pol-30.*float(i)))*.12;
+  float mer=abs(V.z),wm=fwidth(V.z); g+=smoothstep(wm*1.2,0.,mer)*.10+smoothstep(.35,.0,abs(90.-pol))*.25;
+  vec3 E=normalize(uEye-vP); float rim=pow(1.-abs(dot(E,V)),3.)*.10;
+  vec3 c=dirLight(V)*uExpo; o=vec4(min(tone(c)*uPart+vec3(.75,.80,.88)*(g+rim),1.),1.); }`;
+  // 光碟半徑平面上的光束剖面
+  const FAN = `in vec3 vP,vN,vC,vL; in vec4 vM; out vec4 o; uniform vec3 uL,uZero,uSrc; uniform float uExpo;
+${OPT_GL}${TONE}
+void main(){ vec2 q=vP.xy; float rho=length(q); if(rho>13.||rho<.02) discard; vec2 V=q/rho; float u=uL.x+V.x,w=.10; vec3 c=mix(row(uBroad,u),row(uSpec,u),smoothstep(.6,7.,rho))*1.5/(rho+1.5);
+  float a=q.x*uL.y-q.y*uL.x; if(dot(q,uL.xy)>0.) c+=uSrc*exp(-a*a/(2.*w*w))*.9;
+  vec2 Z=vec2(-uL.x,uL.y); a=q.x*Z.y-q.y*Z.x; if(dot(q,Z)>0.) c+=uZero*exp(-a*a/(2.*w*w))*.7;
+  o=vec4(tone(c*uExpo),1.); }`;
+  // 繞射圖俯視：u = x、v = y（把半球罩壓平）
+  const MAP = `in vec2 vUv; out vec4 o; uniform vec3 uL,uZero; uniform float uExpo,uHaz,uSv;
+${OPT_GL}${TONE}
+void main(){ vec2 p=vUv*2.-1.; float r=length(p); if(r>1.) discard; vec3 V=vec3(p.x,sqrt(1.-r*r),-p.y); float u=uL.x+V.x,v=uL.z+V.z,r2=u*u+v*v;
+  vec3 c=row(uSpec,u)*gs(v,uSv)+hzA(uHaze,u,v)*uHaz+uZero*exp(-r2/(2.*.016*.016))/(6.2832*.016*.016); o=vec4(tone(c*uExpo),1.); }`;
+
+  // 刻痕：在薄薄一層高度裡逐步找交點。座標單位是微米，x 沿軌道、z 沿半徑
+  const PITS = `in vec3 vP,vN,vC,vL; in vec4 vM; out vec4 o; uniform vec3 uEye,uAcc,uTcA,uTcB,uMetal; uniform sampler2D uTex; uniform vec4 uG,uB,uSel,uRun,uBug,uSpot; uniform vec2 uTexN; uniform float uTint,uPxK;
+${TONE}
+float runLen,W;
+float sd(vec2 p){ float k=(p.y+uB.y)/uG.y,ki=clamp(floor(k),0.,uB.w-1.),z=(k-ki-.5)*uG.y,b=(p.x+uB.x)/uG.x,bi=clamp(floor(b),0.,uTexN.x-1.);
+  vec4 t=floor(texelFetch(uTex,ivec2(int(bi),int(ki)),0)*255.+.5); float r=uG.z*.5,xs=(bi-t.r)*uG.x-uB.x,xe=(bi+t.g+1.)*uG.x-uB.x; runLen=t.a;
+  if(t.b>127.){ float a=min(xs+r,(xs+xe)*.5),c=max(xe-r,(xs+xe)*.5); return length(vec2(p.x-clamp(p.x,a,c),z))-r; }
+  return min(length(vec2(p.x-(xs-r),z)),length(vec2(p.x-(xe+r),z)))-r; }
+float hgt(vec2 p){ return -uG.w*smoothstep(0.,1.,clamp(-sd(p)/W,0.,1.)); }
+void main(){ vec3 rd=normalize(vP-uEye),p=vP,c; float px=length(vP-uEye)*uPxK; W=max(uG.z*.2,px*1.1);
+  float h=hgt(p.xz);
+  if(p.y<h-.002||abs(vN.y)<.5&&p.y<h+.001){ float dep=h-p.y; vec3 pc=mix(vec3(.095,.105,.12),vec3(.012),smoothstep(0.,uB.z,dep)); c=mix(vec3(.72,.73,.75)*(vN.z>.5?1.:.6),pc,smoothstep(.055,.055+px*1.2,dep)); o=vec4(tone(c),1.); return; }
+  float tmax=(p.y+uG.w+.001)/max(-rd.y,.03),dt=tmax/26.,t=0.; for(int i=0;i<26;i++){ t+=dt; vec3 q=p+rd*t; if(q.y<=hgt(q.xz)) break; }
+  float a=t-dt,b=t; for(int i=0;i<5;i++){ float m=.5*(a+b); vec3 q=p+rd*m; if(q.y<=hgt(q.xz)) b=m; else a=m; }
+  vec3 q=p+rd*b; float e=max(uG.z*.03,px*.5),hx=hgt(q.xz+vec2(e,0.))-hgt(q.xz-vec2(e,0.)),hy=hgt(q.xz+vec2(0.,e))-hgt(q.xz-vec2(0.,e));
+  vec3 N=normalize(vec3(-hx,2.*e,-hy)),R=reflect(rd,N); float s=sd(q.xz),in0=clamp(-q.y/uG.w,0.,1.);
+  vec2 pp=q.xz+R.xz*(40./max(R.y,.06))-vec2(-6.,-46.); float panel=exp(-dot(pp,pp)/(2.*38.*38.));
+  float env=mix(.03,.20,clamp(R.y,0.,1.))+.80*panel+.10*max(dot(N,normalize(vec3(-.5,.6,.6))),0.);
+  c=uMetal*env*mix(1.,.34,in0);
+  float ins=smoothstep(px*.6,-px*.6,s);
+  if(uTint>.01){ float k=clamp((runLen-3.)/8.,0.,1.); c=mix(c,mix(uTcA,uTcB,k)*(.35+env*.9),ins*uTint*.9); }
+  if(uBug.w>.5){ vec2 bp=q.xz-uBug.xy-vec2(.25,-.12),ax=vec2(cos(uBug.z),sin(uBug.z)); float l=clamp(dot(bp,ax),-.7,.7); c*=1.-.72*exp(-pow(length(bp-ax*l)/.52,2.)*1.1); }
+  if(uSel.w>.5){ float zz=abs(q.z-uSel.z),hw=uG.y*.43; if(zz<hw+px&&q.x>uSel.x-px&&q.x<uSel.y+px){ float ed=max(max(zz-hw,uSel.x-q.x),q.x-uSel.y); c=mix(c,uAcc*(.30+env*.9),.42*smoothstep(px,-px,ed)); c=mix(c,uAcc*1.4,smoothstep(px*2.2,px*1.,abs(ed+px))); } }
+  if(uRun.w>.5&&abs(q.z-uRun.z)<uG.y*.5&&q.x>uRun.x&&q.x<uRun.y) c=mix(c,uAcc*1.2,.55*ins);
+  if(uSpot.w>0.){ vec2 k=q.xz-uSpot.xy; float g=exp(-dot(k,k)/(2.*uSpot.z*uSpot.z)); c+=vec3(1.5,.10,.06)*g*uSpot.w*(.35+env)*mix(1.,.45,in0); }
+  float ed=min(uB.x-abs(q.x),uB.y-abs(q.z)); c+=vec3(.35)*smoothstep(px*1.6,0.,ed);
+  o=vec4(tone(c),1.); }`;
+  return { VS, QUAD, STD, DEPTH, DISC, VOL, COPY, PEEP, DOME, FAN, MAP, PITS };
+})();
+
+/* =====================================================================
+   五、三個 3D 場景：分光鏡（公分）、刻痕（微米）、繞射（公分）
+   ===================================================================== */
+const STAGE = (() => {
+  const { add, sub, mul, dot, cross, norm, persp, ortho, look, mm, xf, basis, ID, Geo, program, mesh } = G3;
+  // 分光鏡尺寸（公分）：狹縫在 x = −13，光打在光碟的 H 點，從上方的孔往下看
+  const H = [5, 4, 0], SX = -13, EYE = [4, 12.6, 0], RH = 4, FOV = 28 * Math.PI / 180, R_DOME = 13;
+  const KEY = norm([-.34, .72, .60]);
+  const M = (r, metal = 0, emit = 0, flag = 0) => [r, metal, emit, flag];
+  const KRAFT = [.46, .30, .165], DARK = [.030, .030, .034], STEEL = [.62, .63, .66], WHITE = [.70, .71, .72];
+
+  /* ---------- 紙箱（剖面）---------- */
+  function flute(g, x0, y0, x1, y1, z) {              // 瓦楞紙切面：兩層面紙夾一條波浪
+    const K = [.60, .42, .25], base = [.13, .08, .042], m = M(.9), t = .045;
+    g.quad([x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], base, m); z += .004;
+    const horiz = x1 - x0 > y1 - y0, L = horiz ? x1 - x0 : y1 - y0, T = horiz ? y1 - y0 : x1 - x0;
+    const P = (s, w) => horiz ? [x0 + s, y0 + w, z] : [x0 + w, y1 - s, z], strip = (a, b, c, d) => g.quad(P(...a), P(...b), P(...c), P(...d), K, m);
+    strip([0, 0], [L, 0], [L, t], [0, t]); strip([0, T - t], [L, T - t], [L, T], [0, T]);
+    const n = Math.round(L / .045), A = T / 2 - t, w = .021, f = s => T / 2 + A * Math.sin(s * 2 * Math.PI / .56);
+    for (let i = 0; i < n; i++) { const a = i / n * L, b = (i + 1) / n * L, dy = f(b) - f(a), l = Math.hypot(b - a, dy), nx = -dy / l * w, ny = (b - a) / l * w; strip([a - nx, f(a) - ny], [b - nx, f(b) - ny], [b + nx, f(b) + ny], [a + nx, f(a) + ny]); }
+  }
+  function buildBox() {
+    const g = new Geo(), k = M(.85), b = [DARK, M(.9, 0, 0, 1)], t = .35, zb = -6.5, zc = 2.2;
+    g.box([SX, 0, zb], [11, t, zc], KRAFT, k, { y1: b, z1: false, x0: false, x1: false });
+    g.box([SX - t, 0, zb - t], [11 + t, 10, zb], KRAFT, k, { z1: b });
+    g.box([SX - t, 0, zb], [SX, 10, zc], KRAFT, k, { x1: b, z1: false });
+    g.box([11, 0, zb], [11 + t, 10, zc], KRAFT, k, { x0: b, z1: false });
+    // 上蓋：觀察孔在 (4, 0)，半徑 1.1
+    const yl = 10, yh = 10 + t, X0 = SX - t, X1 = 5.7;
+    const plate = (x0, z0, x1, z1) => { g.quad([x0, yh, z1], [x1, yh, z1], [x1, yh, z0], [x0, yh, z0], KRAFT, k); g.quad([x0, yl, z0], [x1, yl, z0], [x1, yl, z1], [x0, yl, z1], ...b); };
+    plate(X0, zb - t, 2.6, zc); plate(5.4, zb - t, X1, zc); plate(2.6, zb - t, 5.4, -1.4); plate(2.6, 1.4, 5.4, zc);
+    const N = 48, on = (a, r) => { const c = Math.cos(a), s = Math.sin(a), q = r || 1.4 / Math.max(Math.abs(c), Math.abs(s)); return [4 + c * q, s * q]; };
+    for (let i = 0; i < N; i++) { const a = i / N * 2 * Math.PI, c = (i + 1) / N * 2 * Math.PI, [p, q, r, s] = [on(a, 1.1), on(c, 1.1), on(c), on(a)]; const Y = (v, y) => [v[0], y, v[1]]; g.quad(Y(p, yh), Y(q, yh), Y(r, yh), Y(s, yh), KRAFT, k); g.quad(Y(p, yl), Y(s, yl), Y(r, yl), Y(q, yl), ...b); }
+    g.quad([X1, yl, zc], [X1, yl, zb - t], [X1, yh, zb - t], [X1, yh, zc], KRAFT, k); g.quad([X0, yl, zb - t], [X0, yl, zc], [X0, yh, zc], [X0, yh, zb - t], KRAFT, k); g.quad([X1, yl, zb - t], [X0, yl, zb - t], [X0, yh, zb - t], [X1, yh, zb - t], KRAFT, k);
+    flute(g, X0, yl, X1, yh, zc); flute(g, X0, 0, 11 + t, t, zc); flute(g, X0, t, SX, yl, zc); flute(g, 11, t, 11 + t, yl, zc);
+    // 觀察筒
+    g.lathe([[1.1, 10], [1.1, 11.95], [1.2, 11.95], [1.2, 10.35]], 48, [.055, .055, .06], M(.7), p => [p[0] + 4, p[1], p[2]], false);
+    // 狹縫：兩片刀片
+    const x = SX - t; for (const [a, c] of [[4.07, 5.7], [2.3, 3.93]]) g.box([x - .07, a, -2.1], [x, c, 2.1], STEEL, M(.28, 1));
+    return g;
+  }
+  const slitGeo = () => { const g = new Geo(), m = M(.5, 0, 1.6), x = SX - .43; g.quad([x, 3.93, -1.5], [x, 3.93, 1.5], [x, 4.07, 1.5], [x, 4.07, -1.5], [1, 1, 1], m); g.quad([SX + .01, 3.95, 1.5], [SX + .01, 3.95, -1.5], [SX + .01, 4.05, -1.5], [SX + .01, 4.05, 1.5], [1, 1, 1], m); return g; };
+  const boardGeo = () => new Geo().box([0, -.42, -6.3], [1, -.13, 6.3], KRAFT, M(.85), { y1: [DARK, M(.9)] });
+  function discGeo() {
+    const g = new Geo(), S = 160, W = [.8, .8, .8], P = (r, y, a) => [r * Math.cos(a), y, r * Math.sin(a)];
+    for (let i = 0; i < S; i++) {
+      const a = i / S * 2 * Math.PI, b = (i + 1) / S * 2 * Math.PI, ring = (r0, y0, r1, y1, n, m, c = W) => { const j = g.v(P(r0, y0, a), n(a), c, m); g.v(P(r0, y0, b), n(b), c, m); g.v(P(r1, y1, b), n(b), c, m); g.v(P(r1, y1, a), n(a), c, m); g.ix.push(j, j + 1, j + 2, j, j + 2, j + 3); };
+      const up = () => [0, 1, 0], dn = () => [0, -1, 0], out = q => [Math.cos(q), 0, Math.sin(q)], inn = q => [-Math.cos(q), 0, -Math.sin(q)];
+      for (const [r0, r1] of [[.75, 2.25], [2.25, 4], [4, 6]]) ring(r0, 0, r1, 0, up, M(0));
+      ring(2.25, -.12, 6, -.12, dn, M(1), [.5, .5, .5]); ring(6, -.12, 6, 0, out, M(2)); ring(.75, -.12, .75, 0, inn, M(2));
+    }
+    return g;
+  }
+  const tableGeo = () => new Geo().quad([-120, 0, 120], [120, 0, 120], [120, 0, -120], [-120, 0, -120], [.060, .058, .056], M(.6, 0, 0, 2));
+
+  /* ---------- 各種光源 ---------- */
+  const LX = -25, at = (x, y = 4) => p => [p[0] + x, p[1] + y, p[2]];
+  function socket(g, T, y) {
+    g.lathe([[1.28, y], [1.38, y + .2], [1.24, y + .42], [1.38, y + .64], [1.24, y + .86], [1.38, y + 1.08]], 32, STEEL, M(.3, 1), T);
+    g.lathe([[0, y + .95], [1.75, y + .95], [1.85, y + 1.15], [1.8, y + 3], [1.2, y + 3.7], [.3, y + 3.95], [.13, y + 4.4]], 32, [.05, .05, .055], M(.45), T);
+    g.tube([T([0, y + 4.2, 0]), T([.05, y + 14, 0]), T([0, y + 40, 0])], .13, 10, [.04, .04, .045], M(.6));
+  }
+  const post = (g, x, z, h) => { g.box([x - .3, 0, z - .3], [x + .3, h, z + .3], [.07, .07, .075], M(.5)); };
+  const LAMPS = {
+    sun() {
+      const g = new Geo(), W = [.52, .53, .54], x = -26, m = M(.6);
+      for (const [y0, y1, z0, z1] of [[0, .8, -6, 6], [10.4, 11.2, -6, 6], [.8, 10.4, -6, -5.2], [.8, 10.4, 5.2, 6], [.8, 10.4, -.3, .3], [5.3, 5.9, -5.2, 5.2]]) g.box([x - .35, y0, z0], [x + .35, y1, z1], W, m);
+      const sky = (y0, y1, z0, z1) => { const lo = [.62, .82, 1.0], hi = [.30, .58, 1.0], c = y => [0, 1, 2].map(i => lo[i] + (hi[i] - lo[i]) * (y / 11)), i = g.v([x, y0, z1], [1, 0, 0], c(y0), M(.4, 0, 1.15)); g.v([x, y0, z0], [1, 0, 0], c(y0), M(.4, 0, 1.15)); g.v([x, y1, z0], [1, 0, 0], c(y1), M(.4, 0, 1.15)); g.v([x, y1, z1], [1, 0, 0], c(y1), M(.4, 0, 1.15)); g.ix.push(i, i + 1, i + 2, i, i + 2, i + 3); };
+      for (const y of [[.8, 5.3], [5.9, 10.4]]) for (const z of [[-5.2, -.3], [.3, 5.2]]) sky(...y, ...z);
+      return { g, lamp: [-25.6, 4.4, 0, .28], pos: [-25.4, 5, 0], power: .8 };
+    },
+    bulb() { const g = new Geo(), T = at(LX); g.lathe([[0, -3], [.9, -2.87], [1.9, -2.32], [2.65, -1.3], [2.95, 0], [2.75, 1.2], [2.12, 2.35], [1.55, 3.3], [1.3, 4.3]], 48, [1, .74, .42], M(.4, 0, 1.9), T); socket(g, T, 4.25); return { g, lamp: [LX + 1.5, 2.2, 0, 1], pos: [LX, 4, 0], power: 1.5 }; },
+    cfl() {
+      const g = new Geo(), T = at(LX);
+      for (const s of [0, Math.PI]) { const p = []; for (let i = 0; i <= 110; i++) { const a = i / 110, r = 1.72 * (a > .93 ? Math.sqrt(Math.max(0, 1 - ((a - .93) / .07) ** 2)) * .9 + .1 : 1), q = s + a * 2 * Math.PI * 2.75; p.push(T([Math.cos(q) * r, 2.5 - 5.4 * a, Math.sin(q) * r])); } g.tube(p, .43, 14, [.92, .97, 1], M(.4, 0, 1.6)); }
+      g.lathe([[0, 2.3], [2.2, 2.3], [2.35, 2.6], [2.25, 3.9], [1.6, 4.9], [1.3, 5.2]], 40, WHITE, M(.5), T); socket(g, T, 5.15); return { g, lamp: [LX + 1.6, 2.4, 0, .9], pos: [LX, 4, 0], power: 1.4 };
+    },
+    led() { const g = new Geo(), T = at(LX); g.lathe([[0, -2.95], [1.15, -2.7], [2.15, -1.95], [2.75, -.85], [2.95, .3]], 48, [.90, .95, 1], M(.4, 0, 1.8), T); g.lathe([[2.95, .3], [2.98, .55], [2.45, 2.2], [1.75, 3.8], [1.32, 4.4]], 48, [.62, .63, .65], M(.45), T); socket(g, T, 4.35); return { g, lamp: [LX + 1.6, 2.4, 0, 1], pos: [LX, 3.4, 0], power: 1.5 }; },
+    tube(col) {
+      const g = new Geo(), x = -22, p = []; for (let i = 0; i <= 60; i++) p.push([x, 4, -4.7 + 9.4 * i / 60]);
+      g.tube(p, t => { const d = Math.abs(t - .5) * 2, k = Math.min(1, Math.max(0, (d - .62) / .14)); return .30 + .48 * k * k * (3 - 2 * k); }, 24, col, M(.3, 0, 2.2));
+      for (const s of [-1, 1]) { g.lathe([[0, 0], [.86, 0], [.86, 1.1], [.4, 1.35], [0, 1.35]], 28, STEEL, M(.3, 1), q => [x + q[0], 4 + q[2], s * (4.6 + q[1])]); post(g, x, s * 5.5, 4.3); }
+      g.box([x - 1.6, 0, -6.4], [x + 1.6, .5, 6.4], [.07, .07, .075], M(.5)); return { g, lamp: [x, .32, 0, .75], pos: [x, 4, 0], power: 1.0 };
+    },
+    laser(col) {
+      const g = new Geo(), T = p => [p[1] - 23, p[0] + 4, p[2]];
+      g.lathe([[0, -4.2], [.62, -4.2], [.72, -4.05], [.72, 2.9], [.60, 3.05], [.60, 3.5], [.46, 3.9], [.18, 4]], 36, [.085, .085, .095], M(.35, .4), T); g.lathe([[.735, 1.5], [.735, 1.9]], 36, STEEL, M(.25, 1), T); g.lathe([[.735, -3.2], [.735, -2.9]], 36, STEEL, M(.25, 1), T);
+      g.lathe([[.18, 4], [0, 4.01]], 20, col, M(.4, 0, 4), T); g.box([-24.6, 4.66, -.28], [-23.4, 4.86, .28], [.30, .31, .33], M(.4));
+      g.box([-26, 0, -1.7], [-21, .5, 1.7], [.07, .07, .075], M(.5)); for (const x of [-25.4, -21.9]) { g.box([x - .3, .5, -1.0], [x + .3, 3.3, 1.0], [.09, .09, .095], M(.5)); }
+      return { g, lamp: [-19, .06, 1, .10], pos: [-19, 4, 0], power: .12 };
+    }
+  };
+  const LAMP_OF = { sun: ['sun'], bulb: ['bulb'], cfl: ['cfl'], led: ['led'], na: ['tube', [1, .50, .06]], h2: ['tube', [1, .22, .42]], red: ['laser', [1, .05, .03]], green: ['laser', [.05, 1, .15]] };
+  function cuvetteGeo() {
+    const stand = new Geo().box([-18.1, 0, -2.6], [-15.9, 1.7, 2.6], [.42, .43, .44], M(.6)), liquid = new Geo().box([-17.45, 1.75, -1.85], [-16.55, 6.2, 1.85], [.05, .30, .035], M(.2)), glass = new Geo().box([-17.6, 1.7, -2], [-16.4, 7.2, 2], [.55, .65, .62], M(.08));
+    return { stand, liquid, glass };
+  }
+
+  /* ---------- 大腸桿菌（微米）---------- */
+  function coliGeo(x, z, ang) {
+    const g = new Geo(), c = Math.cos(ang), s = Math.sin(ang), R = .42, L = .68, prof = [];
+    for (let i = 0; i <= 12; i++) { const a = -Math.PI / 2 + i / 12 * Math.PI / 2; prof.push([R * Math.cos(a), -L + R * Math.sin(a)]); }
+    for (let i = 1; i < 14; i++) prof.push([R * (1 + .025 * Math.sin(i * 2.1)), -L + 2 * L * i / 14]);
+    for (let i = 0; i <= 12; i++) { const a = i / 12 * Math.PI / 2; prof.push([R * Math.cos(a), L + R * Math.sin(a)]); }
+    g.lathe(prof, 40, [.07, .42, .13], M(.42), p => [x + p[1] * c - p[2] * s, R + p[0], z + p[1] * s + p[2] * c]);
+    const seeds = [[-1.05, .10, 2.6, 3.0], [-.7, -.35, 3.5, 2.6], [.2, .40, 1.2, 2.8], [-.3, .38, 2.2, 3.4], [.55, -.38, 5.2, 2.4]];
+    for (const [a0, b0, dir, l] of seeds) { const p = []; for (let i = 0; i <= 60; i++) { const t = i / 60, u = a0 + Math.cos(dir) * l * t - Math.sin(dir) * .17 * Math.sin(t * l * 5.2) * Math.min(1, t * 5), w = b0 + Math.sin(dir) * l * t + Math.cos(dir) * .17 * Math.sin(t * l * 5.2) * Math.min(1, t * 5); p.push([x + u * c - w * s, Math.max(.04, .36 * (1 - t * 2.4)), z + u * s + w * c]); } g.tube(p, .026, 7, [.07, .40, .13], M(.5)); }
+    return g;
+  }
+
+  function create(canvas) {
+    const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+    if (!gl) return null;
+    const P = {}; for (const [k, v, f] of [['std', SH.VS, SH.STD], ['depth', SH.VS, SH.DEPTH], ['disc', SH.VS, SH.DISC], ['pits', SH.VS, SH.PITS], ['dome', SH.VS, SH.DOME], ['fan', SH.VS, SH.FAN], ['vol', SH.QUAD, SH.VOL], ['copy', SH.QUAD, SH.COPY], ['peep', SH.QUAD, SH.PEEP], ['map', SH.QUAD, SH.MAP]]) P[k] = program(gl, v, f);
+    const m = {}, G = (k, g) => (m[k] = mesh(gl, g));
+    G('box', buildBox()); G('slit', slitGeo()); G('board', boardGeo()); G('disc', discGeo()); G('table', tableGeo());
+    { const c = cuvetteGeo(); G('cStand', c.stand); G('cLiquid', c.liquid); G('cGlass', c.glass); }
+    { const g = new Geo(), p = []; for (let i = 0; i <= 48; i++) p.push([R_DOME * Math.cos(i / 48 * Math.PI / 2), R_DOME * Math.sin(i / 48 * Math.PI / 2)]); g.lathe(p, 128, [1, 1, 1], M(1)); G('dome', g); }
+    G('fan', new Geo().quad([-13, 0, 0], [13, 0, 0], [13, 13, 0], [-13, 13, 0], [1, 1, 1], M(1)));
+    G('base', new Geo().lathe([[0, -.75], [13.6, -.75], [13.6, -.32], [13.4, -.22], [0, -.22]], 128, [.045, .045, .048], M(.5), p => p, false));
+    const lamps = {}, BUG = [8.2, 11.2, .5]; G('coli', coliGeo(...BUG));
+
+    /* ---------- 貼圖 ---------- */
+    const tex = {};
+    const upload = (k, w, h, data, fmt = [gl.RGBA16F, gl.RGBA, gl.FLOAT], filter = gl.LINEAR) => {
+      const t = tex[k] || (tex[k] = gl.createTexture()); gl.activeTexture(gl.TEXTURE15); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.texImage2D(gl.TEXTURE_2D, 0, fmt[0], w, h, 0, fmt[1], fmt[2], data);
+      for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
+    };
+    const UNIT = { fan: 0, broad: 1, haze: 2, white: 3, hazeW: 4, eye: 6, pits: 7, vol: 8, map: 9 };
+    const bindAll = () => { for (const k in UNIT) if (tex[k]) { gl.activeTexture(gl.TEXTURE0 + UNIT[k]); gl.bindTexture(gl.TEXTURE_2D, tex[k]); } gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, shTex); };
+    // 陰影貼圖
+    const SHN = 2048, shTex = gl.createTexture(), shFb = gl.createFramebuffer();
+    gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, shTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SHN, SHN, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+    for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, shFb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shTex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    const volFb = gl.createFramebuffer(); let volW = 0, volH = 0;
+    const emptyVao = gl.createVertexArray();
+
+    /* ---------- 狀態 ---------- */
+    const s = {
+      view: 'scope', bg: [.040, .040, .046], tilt: 61.7, light: 'sun', sample: false, slit: .3, incidence: 0, expo: 1, d: 1600,
+      src: [1, 1, 1], srcF: [1, 1, 1], zero: [1, 1, 1], volGain: 1, tint: [1, 1, 1], bug: true, color: 0, acc: [1, .2, .2], ca: [1, .66, .08], cb: [.42, 0, .20],
+      geom: { T: .2777, pitch: 1.6, w: .5, h: .11, X: 22, Z: 19.2, tracks: 24, cols: 158, thick: 3 }, sel: null, run: null, spot: null, inset: null,
+      cam: { scope: { yaw: -.44, pitch: .30, dist: 62, target: [-6.6, 5.4, 0], asp: 1.55 }, pits: { yaw: -.42, pitch: .80, dist: 101, target: [0, 0, 1.6], asp: 1.5 }, dome: { yaw: -.32, pitch: .40, dist: 60, target: [0, 5.2, 0], asp: 1.25 } }
+    };
+    let W = 1, Hh = 1, shadowKey = '';
+
+    const discFrame = () => { const a = s.tilt * Math.PI / 180, r = [Math.cos(a), Math.sin(a), 0], n = [-Math.sin(a), Math.cos(a), 0]; return { r, n, foot: 3.65 / Math.sin(a), C: add(H, mul(r, RH)) }; };
+    function camera(v = s.view) {
+      const c = s.cam[v], cp = Math.cos(c.pitch), dir = [Math.sin(c.yaw) * cp, Math.sin(c.pitch), Math.cos(c.yaw) * cp], asp = W / Hh, dist = c.dist * Math.max(1, c.asp / asp);
+      const eye = add(c.target, mul(dir, dist)), vp = mm(persp(FOV, asp, dist * .02 + .2, dist * 4 + 60), look(eye, c.target)); return { eye, vp, dist };
+    }
+    // 只在需要反矩陣時計算
+    function inverse(a) { const o = new Array(16), b = []; const [a00, a01, a02, a03, a10, a11, a12, a13, a20, a21, a22, a23, a30, a31, a32, a33] = a; b[0] = a00 * a11 - a01 * a10; b[1] = a00 * a12 - a02 * a10; b[2] = a00 * a13 - a03 * a10; b[3] = a01 * a12 - a02 * a11; b[4] = a01 * a13 - a03 * a11; b[5] = a02 * a13 - a03 * a12; b[6] = a20 * a31 - a21 * a30; b[7] = a20 * a32 - a22 * a30; b[8] = a20 * a33 - a23 * a30; b[9] = a21 * a32 - a22 * a31; b[10] = a21 * a33 - a23 * a31; b[11] = a22 * a33 - a23 * a32;
+      const d = 1 / (b[0] * b[11] - b[1] * b[10] + b[2] * b[9] + b[3] * b[8] - b[4] * b[7] + b[5] * b[6]);
+      o[0] = (a11 * b[11] - a12 * b[10] + a13 * b[9]) * d; o[1] = (a02 * b[10] - a01 * b[11] - a03 * b[9]) * d; o[2] = (a31 * b[5] - a32 * b[4] + a33 * b[3]) * d; o[3] = (a22 * b[4] - a21 * b[5] - a23 * b[3]) * d; o[4] = (a12 * b[8] - a10 * b[11] - a13 * b[7]) * d; o[5] = (a00 * b[11] - a02 * b[8] + a03 * b[7]) * d; o[6] = (a32 * b[2] - a30 * b[5] - a33 * b[1]) * d; o[7] = (a20 * b[5] - a22 * b[2] + a23 * b[1]) * d; o[8] = (a10 * b[10] - a11 * b[8] + a13 * b[6]) * d; o[9] = (a01 * b[8] - a00 * b[10] - a03 * b[6]) * d; o[10] = (a30 * b[4] - a31 * b[2] + a33 * b[0]) * d; o[11] = (a21 * b[2] - a20 * b[4] - a23 * b[0]) * d; o[12] = (a11 * b[7] - a10 * b[9] - a12 * b[6]) * d; o[13] = (a00 * b[9] - a01 * b[7] + a02 * b[6]) * d; o[14] = (a31 * b[1] - a30 * b[3] - a32 * b[0]) * d; o[15] = (a20 * b[3] - a21 * b[1] + a22 * b[0]) * d; return o; }
+
+    const lampNow = () => { const k = s.light; if (!lamps[k]) { const [fn, col] = LAMP_OF[k], L = LAMPS[fn](col); L.mesh = mesh(gl, L.g); lamps[k] = L; } return lamps[k]; };
+    const optU = () => ({ uSpec: UNIT.fan, uBroad: UNIT.broad, uHaze: UNIT.haze, uD: s.d, uZero: s.zero, uSrc: s.src, uSrcF: s.srcF });
+
+    function drawScope() {
+      const { eye, vp } = camera(), D = discFrame(), L = lampNow(), Mdisc = basis(D.r, D.n, [0, 0, 1], D.C), len = D.foot + 10.3, Mboard = basis(mul(D.r, len), D.n, [0, 0, 1], add(H, mul(D.r, -D.foot)));
+      const Lvp = mm(ortho(-27, 27, -17, 17, 10, 110), look(add([-7, 4, 0], mul(KEY, 60)), [-7, 4, 0])), key = [s.tilt.toFixed(2), s.light, s.sample].join();
+      const solids = p => { p.set({ uM: ID }); m.box.draw(); L.mesh.draw(); if (s.sample) m.cStand.draw(); p.set({ uM: Mboard }); m.board.draw(); };
+      if (key !== shadowKey) {
+        shadowKey = key; gl.bindFramebuffer(gl.FRAMEBUFFER, shFb); gl.viewport(0, 0, SHN, SHN); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3);
+        P.depth.use({ uVP: Lvp }); solids(P.depth); P.depth.set({ uM: Mdisc }); m.disc.draw(); if (s.sample) { P.depth.set({ uM: ID }); m.cLiquid.draw(); }
+        gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, Hh);
+      }
+      const lc = mul(s.src, L.power * .55);
+      P.std.use({ ...optU(), uVP: vp, uM: ID, uEye: eye, uKey: KEY, uKeyC: [1.05, 1.0, .94], uSh: Lvp, uShadow: 5, uShOn: 1, uLampP: L.pos, uLampC: lc, uBg: s.bg, uFar: 80, uH: H, uNd: D.n, uRd: D.r, uGain: 5 * s.volGain, uEmit: [1, 1, 1], uAlpha: 1 });
+      m.table.draw(); solids(P.std); P.std.set({ uM: ID, uEmit: s.srcF }); m.slit.draw(); P.std.set({ uEmit: [1, 1, 1] });
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      drawDisc(vp, eye, Mdisc, [1, .07 + s.slit * .05], D.r, 1);
+      if (s.sample) { P.std.use({ uM: ID, uAlpha: .72 }); m.cLiquid.draw(); P.std.set({ uAlpha: .22 }); m.cGlass.draw(); P.std.set({ uAlpha: 1 }); }
+      // 光路：半解析度計算後疊上
+      const vw = Math.max(1, W >> 1), vh = Math.max(1, Hh >> 1);
+      if (vw !== volW || vh !== volH) { volW = vw; volH = vh; upload('vol', vw, vh, null, [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE]); gl.bindFramebuffer(gl.FRAMEBUFFER, volFb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex.vol, 0); }
+      gl.activeTexture(gl.TEXTURE0 + UNIT.vol); gl.bindTexture(gl.TEXTURE_2D, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, volFb); gl.viewport(0, 0, vw, vh); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(emptyVao);
+      const g = s.volGain, k = x => mul(x, 1);
+      P.vol.use({ ...optU(), uIVP: inverse(vp), uEye: eye, uNd: D.n, uRd: D.r, uSrc: k(s.src), uSrcF: k(s.srcF), uZero: k(s.zero), uLampP: L.pos, uLamp: L.lamp, uSlit: s.slit, uFoot: D.foot, uOut: 1, uSampleX: s.sample ? -17 : 99, uVG: g });
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, Hh); gl.activeTexture(gl.TEXTURE0 + UNIT.vol); gl.bindTexture(gl.TEXTURE_2D, tex.vol);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR); P.copy.use({ uImg: UNIT.vol }); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (s.inset) {
+        inset(() => { const F = norm(sub(H, EYE)), Rt = [F[1], -F[0], 0]; P.peep.use({ ...optU(), uSpec: UNIT.eye, uGlow: UNIT.fan, uE: EYE, uF: F, uRt: Rt, uUp: [0, 0, 1], uNd: D.n, uC: D.C, uTan: .185, uK: s.eyeGain, uHk: s.eyeHaze }); });
+      }
+      gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST);
+    }
+    function inset(setup) { const r = s.inset; gl.viewport(r.x, r.y, r.w, r.h); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(emptyVao); setup(); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.viewport(0, 0, W, Hh); gl.enable(gl.DEPTH_TEST); }
+    function drawDisc(vp, eye, Mm, hit, rd, dim) {
+      P.disc.use({ ...optU(), uSpec: UNIT.fan, uSpecW: UNIT.white, uHazeW: UNIT.hazeW, uVP: vp, uM: Mm, uEye: eye, uKey: KEY, uKeyP: mul(KEY, 48), uKeyC: [1.05, 1.0, .94], uTintC: s.tint, uSrc: s.srcF, uH: H, uRd: rd, uHit: hit, uDim: dim }); m.disc.draw();
+    }
+    function drawDome() {
+      const { eye, vp } = camera(), a = s.incidence * Math.PI / 180, L = [-Math.sin(a), Math.cos(a), 0], Ms = basis([1, 0, 0], [0, 1, 0], [0, 0, 1], [0, -.75, 0]);
+      P.std.use({ ...optU(), uVP: vp, uM: Ms, uEye: eye, uKey: KEY, uKeyC: [.55, .53, .5], uShadow: 5, uShOn: 0, uSh: ID, uLampP: [0, 8, 0], uLampC: mul(s.src, .25), uBg: s.bg, uFar: 100, uGain: 0, uEmit: [1, 1, 1], uAlpha: 1, uH: H, uNd: [0, 1, 0], uRd: [1, 0, 0] });
+      m.table.draw(); P.std.set({ uM: ID }); m.base.draw();
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); drawDisc(vp, eye, basis([1, 0, 0], [0, 1, 0], [0, 0, 1], [-4, 0, 0]), [2, 0], [1, 0, 0], .55);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR); gl.depthMask(false);
+      P.fan.use({ ...optU(), uSrc: s.src, uVP: vp, uM: ID, uL: L, uExpo: Math.min(1.3, .55 + .25 * s.expo) * s.volGain }); m.fan.draw();
+      P.dome.use({ ...optU(), uSpec: UNIT.map, uVP: vp, uM: ID, uEye: eye, uL: L, uExpo: s.expo * s.mapGain, uHaz: 1, uSv: s.laser ? .0045 : .011, uHov: [0, 0] });
+      gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); P.dome.set({ uPart: .92 }); m.dome.draw(); gl.cullFace(gl.FRONT); P.dome.set({ uPart: .80 }); m.dome.draw(); gl.disable(gl.CULL_FACE);
+      gl.depthMask(true); gl.disable(gl.BLEND);
+      if (s.inset) inset(() => P.map.use({ ...optU(), uSpec: UNIT.map, uL: L, uExpo: s.expo * s.mapGain, uHaz: 1, uSv: s.laser ? .0045 : .013 }));
+    }
+    function drawPits() {
+      const { eye, vp } = camera(), g = s.geom, sel = s.sel || [0, 0, 0, 0], run = s.run || [0, 0, 0, 0], sp = s.spot || [0, 0, 1, 0];
+      gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+      P.pits.use({ uVP: vp, uM: ID, uEye: eye, uTex: UNIT.pits, uG: [g.T, g.pitch, g.w, g.h], uB: [g.X, g.Z, g.thick, g.tracks], uTexN: [g.cols, g.tracks], uSel: sel, uRun: run, uSpot: sp, uBug: [BUG[0], BUG[1], BUG[2], s.bug ? 1 : 0], uAcc: s.acc, uTcA: s.ca, uTcB: s.cb, uTint: s.color, uMetal: s.metal || [.9, .91, .93], uPxK: 2 * Math.tan(FOV / 2) / Hh }); if (m.block) m.block.draw();
+      gl.disable(gl.CULL_FACE);
+      if (s.bug) { P.std.use({ ...optU(), uVP: vp, uM: ID, uEye: eye, uKey: norm([-.4, .7, .5]), uKeyC: [1.5, 1.45, 1.4], uShOn: 0, uSh: ID, uShadow: 5, uLampP: [0, 60, 0], uLampC: [0, 0, 0], uBg: s.bg, uFar: 80, uGain: 0, uEmit: [1, 1, 1], uAlpha: 1, uH: H, uNd: [0, 1, 0], uRd: [1, 0, 0] }); m.coli.draw(); }
+    }
+
+    const api = {
+      s, H, EYE, SX, discFrame, camera, R_DOME, BUG,
+      resize(w, h) { if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } W = w; Hh = h; },
+      setOptics(o) { for (const k in o.tables) { const [w, h, d] = o.tables[k]; upload(k, w, h, d); } Object.assign(s, o.state); },
+      setPits(geom, data) {
+        s.geom = geom; upload('pits', geom.cols, geom.tracks, data, [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE], gl.NEAREST);
+        G('block', new Geo().box([-geom.X, -geom.thick, -geom.Z], [geom.X, 0, geom.Z], [1, 1, 1], M(1)));
+      },
+      render() {
+        gl.viewport(0, 0, W, Hh); gl.clearColor(...s.bg, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); bindAll();
+        if (s.view === 'scope') drawScope(); else if (s.view === 'pits') drawPits(); else drawDome();
+      },
+      // 等顯示卡真的畫完，量一張要多久（毫秒）
+      timed() { const t = performance.now(); api.render(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return performance.now() - t; },
+      // 世界座標 → 畫布比例（0–1）；behind 表示在鏡頭後面
+      project(p) { const q = xf(camera().vp, p); return { x: q[0] * .5 + .5, y: .5 - q[1] * .5, behind: q[3] < 0 }; },
+      // 畫布比例座標 → 與 y = 0 平面的交點
+      pickPlane(x, y) { const { eye, vp } = camera(), iv = inverse(vp), a = xf(iv, [x * 2 - 1, 1 - y * 2, -1]), b = xf(iv, [x * 2 - 1, 1 - y * 2, 1]), d = sub(b, a), t = -a[1] / d[1]; return t > 0 ? add(a, mul(d, t)) : null; }
+    };
+    return api;
+  }
+  return { create };
+})();
+
+/* =====================================================================
+   六、光碟的內容：音樂、資料、空白片與測試圖樣
+   ===================================================================== */
+const DISCS = (() => {
+  const FS = 44100;
+
+  // 〈小星星〉第一段：用音樂盒音色合成（法國古老民謠，公有領域）
+  function starSong() {
+    const beat = .36, n = Math.floor(FS * (beat * 16 + .9) / 6) * 6, L = new Float32Array(n), R = new Float32Array(n);
+    const tune = [[0, 1], [0, 1], [7, 1], [7, 1], [9, 1], [9, 1], [7, 2], [5, 1], [5, 1], [4, 1], [4, 1], [2, 1], [2, 1], [0, 2]], bass = [0, 4, 7, 4, 5, 9, 0, 4, 5, 2, 0, 4, 7, 2, 0, 0];
+    const note = (t0, f, amp, pan, dec) => {              // 每個泛音是一個慢慢變弱的正弦波，用遞迴式算（比每點呼叫 sin 快）
+      const parts = [[1, 1, 1], [2.01, .32, 1.6], [3.98, .20, 2.6], [6.7, .07, 4]], s0 = Math.floor(t0 * FS), len = Math.min(n - s0, Math.floor(FS * 1.9));
+      for (const [m, a, d] of parts) {
+        const w = 2 * Math.PI * f * m / FS, r = Math.exp(-dec * d / FS), c = 2 * r * Math.cos(w), q = r * r; let y1 = 0, y2 = -Math.sin(w) / r;
+        for (let i = 0; i < len; i++) { const y = i ? c * y1 - q * y2 : 0; y2 = i ? y1 : y2; y1 = y; const v = y * a * amp * Math.min(1, i / 60); L[s0 + i] += v * (1 - pan); R[s0 + i] += v * pan; }
+      }
+    };
+    let t = .06; tune.forEach(([k, d], i) => { note(t, 523.25 * 2 ** (k / 12), .30, .42 + .16 * (i % 2), 2.6); t += d * beat; });
+    bass.forEach((k, i) => note(.06 + i * beat, 130.81 * 2 ** (k / 12), .20, .62 - .2 * (i % 2), 3.4));
+    // 一點點回音讓左右聲道自然地不同
+    for (const [A, B, d1, d2] of [[L, R, 1871, 3203]]) for (let i = 0; i < n; i++) { if (i >= d1) A[i] += .22 * B[i - d1]; if (i >= d2) B[i] += .20 * A[i - d2]; }
+    let peak = 0; for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));
+    const q = x => Int16Array.from(x, (v, i) => Math.round(v / peak * 26000 * Math.min(1, (n - i) / 4000)));
+    return CD.audioSource(q(L), q(R));
+  }
+  function beep() { const n = 6 * 7350, a = new Int16Array(n); for (let i = 0; i < n; i++) a[i] = (i * 440 / FS) % 1 < .5 ? 6000 : -6000; return CD.audioSource(a, a); }
+  const mute = () => { const a = new Int16Array(6 * 7350 * 2); return CD.audioSource(a, a); };
+
+  const TEXT = '光碟片的表面刻著一圈一圈的軌道，軌道上有長長短短的刻痕。讀取頭用雷射光照過去，看反射光忽明忽暗，就能把音樂、文字和圖片讀回來。';
+  // 64 × 64 的點陣圖：藍天前面的一片葉子，每個像素存紅、綠、藍三個位元組
+  const PIX = 64;
+  function leafImage() {
+    const b = new Uint8Array(PIX * PIX * 3);
+    for (let y = 0; y < PIX; y++) for (let x = 0; x < PIX; x++) {
+      let c = y < 46 ? [120, 190, 235] : [232, 214, 170];
+      const X = (x - 32) * .80 + (y - 32) * .60, Y = -(x - 32) * .60 + (y - 32) * .80, w = 14 * Math.pow(Math.max(0, 1 - (X / 27) ** 2), .8) * (1 - X / 90);
+      if (Math.abs(X) < 27 && Math.abs(Y) < w) { const vein = Math.abs(Y) < .8 || Math.abs(((X + Math.abs(Y) * .9 + 60) % 7) - 3.5) < .45; c = vein ? [186, 222, 120] : Y < 0 ? [66, 150, 62] : [46, 122, 52]; }
+      else if (X >= 27 && X < 36 && Math.abs(Y) < 1) c = [110, 92, 48];
+      b.set(c, (y * PIX + x) * 3);
+    }
+    return b;
+  }
+
+  // 種類的顏色：CD 規格書的封面顏色（紅皮書 = 音樂、黃皮書 = 資料、橘皮書 = 可燒錄）
+  const KINDS = {
+    audio: { label: '音樂', bg: '#d9222a', ink: '#fff', acc: [.85, .05, .06] },
+    data: { label: '資料', bg: '#ffd21f', ink: '#111', acc: [1, .62, .02] },
+    blank: { label: '沒有資料', bg: '#f47a1f', ink: '#111', acc: [.95, .25, .02] },
+    test: { label: '測試圖樣', bg: '#c5c8cd', ink: '#111', acc: [.30, .55, .95] },
+  };
+  const enc = new TextEncoder();
+  const list = [
+    { id: 'star', kind: 'audio', name: '小星星', make: starSong },
+    { id: 'beep', kind: 'audio', name: '電子嗶聲', make: beep },
+    { id: 'mute', kind: 'audio', name: '無聲', make: mute },
+    { id: 'text', kind: 'data', name: '文字檔', text: TEXT, make() { return CD.dataSource(enc.encode(this.text)); } },
+    { id: 'image', kind: 'data', name: '葉子圖片', image: PIX, make() { return CD.dataSource(this.bytes = leafImage()); } },
+    { id: 'zero', kind: 'data', name: '全部填 0', make: () => CD.dataSource(new Uint8Array(2048)) },
+    { id: 'blank', kind: 'blank', name: '空白片' },
+    { id: 'short', kind: 'test', name: '全是短刻痕', run: 3 },
+    { id: 'long', kind: 'test', name: '全是長刻痕', run: 11 },
+  ];
+  const get = id => list.find(d => d.id === id) || list[0];
+  const source = d => d.src || (d.make ? d.src = d.make() : null);
+
+  // 從通道位元 start 開始，取 len 個通道位元的刻痕（1 = 刻痕、0 = 平面）
+  function levels(d, start, len) {
+    if (d.kind === 'blank') return new Uint8Array(len).fill(1);
+    if (d.run) { const a = new Uint8Array(len), p = 2 * d.run; for (let i = 0; i < len; i++) a[i] = (((start + i) % p) + p) % p < d.run ? 1 : 0; return a; }
+    const n0 = Math.floor(start / CD.FRAME_BITS), off = start - n0 * CD.FRAME_BITS, all = CD.pits(source(d), n0, Math.ceil((off + len) / CD.FRAME_BITS));
+    return all.subarray(off, off + len);
+  }
+  // 功率頻譜：在光碟 8 個不同位置取樣平均
+  function psd(d) {
+    if (d.S) return d.S;
+    if (d.kind === 'blank' || d.run) return d.S = OPT.psd(levels(d, 0, 2048 * 32 * (d.run || 1)));
+    const parts = [], N = 2048 * 44 + 700; for (let k = 0; k < 8; k++) parts.push(levels(d, Math.round((k + .35) * 7350 * 588 * .8), N));
+    return d.S = OPT.psd(parts);
+  }
+
+  /* ---------- 光碟上的位置 ---------- */
+  const R0 = 40000;                                  // 觀察半徑 40 mm（微米）
+  const BASE = 588 * 1200;
+  // 第 k 圈在觀察位置的起點（通道位元）：每往外一圈，周長多 2π × 軌距
+  const trackStart = (k, f) => Math.round(BASE + k * 2 * Math.PI * R0 / f.T + Math.PI * f.pitch * k * k / f.T);
+
+  // 做出 3D 場景要用的刻痕貼圖：每一格記錄「離這段起點、終點各幾格、是不是刻痕、這段多長」
+  function patch(d, fmt, width = 44, height = 38.4) {
+    const f = OPT.FORMATS[fmt], tracks = Math.round(height / f.pitch), cols = Math.min(1024, Math.round(width / f.T)), pad = 40, data = new Uint8Array(cols * tracks * 4), rows = [];
+    for (let k = 0; k < tracks; k++) {
+      const start = trackStart(k, f), lv = levels(d, start - pad, cols + 2 * pad), n = lv.length, rs = new Int32Array(n), re = new Int32Array(n);
+      for (let i = 0; i < n; i++) rs[i] = i && lv[i] === lv[i - 1] ? rs[i - 1] : i;
+      for (let i = n - 1; i >= 0; i--) re[i] = i < n - 1 && lv[i] === lv[i + 1] ? re[i + 1] : i;
+      for (let c = 0; c < cols; c++) { const i = c + pad, o = (k * cols + c) * 4; data[o] = Math.min(255, i - rs[i]); data[o + 1] = Math.min(255, re[i] - i); data[o + 2] = lv[i] ? 255 : 0; data[o + 3] = Math.min(255, re[i] - rs[i] + 1); if (d.kind === 'blank') { data[o] = data[o + 1] = 255; data[o + 3] = 0; } }
+      rows.push({ start, lv, rs, re });
+    }
+    return { geom: { T: f.T, pitch: f.pitch, w: f.w, h: f.h, X: cols * f.T / 2, Z: tracks * f.pitch / 2, tracks, cols, thick: 2.6 }, data, rows, pad };
+  }
+
+  // 第 k 圈、第 c 格：是哪個刻痕、屬於哪個符號、代表什麼資料
+  function inspect(d, P, k, c) {
+    const row = P.rows[k], i = c + P.pad, out = { k, c, pit: !!row.lv[i], len: row.re[i] - row.rs[i] + 1, runX: [(row.rs[i] - P.pad) * P.geom.T - P.geom.X, (row.re[i] + 1 - P.pad) * P.geom.T - P.geom.X] };
+    if (!d.make && !d.src) return out;
+    const abs = row.start + c, n = Math.floor(abs / CD.FRAME_BITS), off = abs - n * CD.FRAME_BITS;
+    let a, b;
+    if (off < 27) { out.kind = 'sync'; a = 3; b = 27; }
+    else { const slot = (off - 27) / 17 | 0; a = 27 + slot * 17 + 3; b = a + 14; const o = CD.origin(n, slot); out.kind = o.kind; if (o.kind === 'byte') out.from = source(d).describe(o); }
+    const at = n * CD.FRAME_BITS - row.start; out.symX = [(at + a) * P.geom.T - P.geom.X, (at + b) * P.geom.T - P.geom.X];
+    // 這個符號的刻痕波形（含前後各 2 格）
+    const s0 = at + a + P.pad; if (s0 - 2 >= 0 && s0 + (b - a) + 2 <= row.lv.length) out.wave = Array.from(row.lv.subarray(s0 - 2, s0 + (b - a) + 2));
+    if (out.wave) out.bits = out.wave.slice(2, -2).map((v, j) => v ^ out.wave[j + 1]).join('');
+    return out;
+  }
+
+  /* ---------- 從刻痕讀回資料 ---------- */
+  const tick = () => new Promise(r => setTimeout(r));
+  async function readBack(d, onStep) {
+    if (d.read) return d.read;
+    const src = source(d), isData = src.isData, total = isData ? CD.SECTION * Math.min(64, Math.ceil(src.bytes.length / 2048)) : src.frames, chunk = isData ? 98 * 4 : 4900, f1 = new Uint8Array(total * 24); let errors = 0;
+    for (let m = 0; m < total; m += chunk) { const n = Math.min(chunk, total - m), r = CD.decode(CD.pits(src, m, n + 112)); f1.set(r.f1.subarray(0, n * 24), m * 24); errors += r.errors; onStep && onStep((m + n) / total); await tick(); }
+    if (!isData) { const a = CD.toAudio(f1); return d.read = { kind: 'audio', ...a, errors }; }
+    const u = CD.toUserData(f1), bytes = new Uint8Array(Math.min(src.bytes.length, u.sectors.length * 2048)); u.sectors.forEach((s, i) => bytes.set(s.subarray(0, Math.max(0, Math.min(2048, bytes.length - i * 2048))), i * 2048));
+    return d.read = { kind: 'data', bytes, errors: errors + u.bad };
+  }
+
+  return { list, get, source, KINDS, levels, psd, patch, inspect, readBack, trackStart, PIX, FS };
+})();
+
+/* =====================================================================
+   七、把「光碟＋規格＋光源＋狹縫」換成著色器要用的查表
+   ===================================================================== */
+const MODEL = (() => {
+  const { FORMATS, spectrum, specTable, hazeTable, zeroOrder, NX, HU, HV } = OPT;
+  const scale = (a, k) => { for (let i = 0; i < a.length; i++) a[i] *= k; return a; };
+  const peak = t => { let m = 0; for (let i = 0; i < NX * 4; i++) m = Math.max(m, t[i]); return m; };     // 只看第一級
+  const pos = (c, k) => c.map(v => Math.max(0, v * k));
+  const PITS = { mean: .5 };                          // 一般有刻痕的光碟：刻痕與平面各占一半
+  const DYE = [.62, .82, .78], SILVER = [1, 1, 1];
+
+  const eyeDu = slit => slit / 180 * .88, SHARP = 1.2;   // 狹縫離光碟 180 mm；眼睛和光碟本身再模糊約 1.2 nm
+  let memo = {};
+
+  // light：光源代號；sample：是否放葉綠素；fmt：cd／dvd／bd；disc：光碟；slit：狹縫寬度（mm）
+  function build({ light, sample, fmt, disc, slit }) {
+    const f = FORMATS[fmt], S = DISCS.psd(disc), duty = S.mean, bare = spectrum(light, false), sp = spectrum(light, sample), k = 1 / Math.max(...bare.sum), row = d => [NX, 4, d], area = d => [HU, HV, d];
+    // 光源的線性 RGB；「看起來」的顏色有另外指定時就用指定的
+    const look = OPT.LIGHTS[light].look, tint = c => look ? look.map(v => v * Math.max(0, c[0]) / bare.sum[0]) : pos(c, k);
+    const eye = scale(specTable(sp, f, duty, eyeDu(slit), SHARP), k), ref = peak(specTable(bare, f, PITS.mean, eyeDu(.3), SHARP)) * k, eyeGain = 1.3 / ref * (slit / .3) ** .8;
+    const tables = { eye: row(eye) }, state = { light, laser: !!OPT.LIGHTS[light].laser, sample, slit, d: f.pitch * 1000, src: tint(bare.sum), srcF: tint(sp.sum), zero: tint(zeroOrder(sp, f, duty)), eyeGain, eyeHaze: eyeGain * .167, mapGain: 1.6, tint: disc.kind === 'blank' ? DYE : SILVER, metal: disc.kind === 'blank' ? [.58, .80, .76] : [.90, .91, .93] };
+    const key = [light, sample, fmt].join(); let fan = memo.fan;
+    if (key !== memo.key || S !== memo.S) {
+      fan = scale(specTable(sp, f, duty, .005, 2), k);
+      Object.assign(tables, { fan: row(fan), broad: row(scale(specTable(sp, f, duty, .05, 30), k)), map: row(scale(specTable(sp, f, duty, .012, 0), k)), haze: area(scale(hazeTable(sp, f, S), k)) });
+      if (fmt !== memo.fmt || S !== memo.S) { const wh = spectrum('white', false), kw = 1 / Math.max(...wh.sum); Object.assign(tables, { white: row(scale(specTable(wh, f, duty, .06, 0), kw)), hazeW: area(scale(hazeTable(wh, f, S), kw)) }); }
+      memo = { key, S, fmt, fan, haze: tables.haze[2] };
+    }
+    return { tables, state, f, S, duty, eye, fan, haze: memo.haze, eyeGain, sp, bare };
+  }
+  return { build, peak };
+})();
+
+/* =====================================================================
+   八、說明文字：依照目前的觀看方式、光碟、規格、光源決定要說什麼
+   h = 標題，p = 內文，w = 安全提醒，tries = 可以按的「試試看」
+   ===================================================================== */
+const TEXT = (() => {
+  const LAMP = {
+    sun: { name: '太陽光', marks: [[486, '氫'], [517, '鎂'], [589, '鈉'], [656, '氫']],
+      h: '太陽光：彩虹連成一片，中間有幾條暗線', p: '暗線是太陽外層的氣體吸收掉的顏色。每種元素只吸收固定的幾種，所以看暗線就知道太陽上有什麼。', w: '實際操作要對著藍天，不能對準太陽。' },
+    bulb: { name: '白熾燈泡', marks: [],
+      h: '白熾燈泡：最平順的一條彩虹', p: '燈絲燒到攝氏兩千五百度左右發光，各種顏色都有，沒有缺口。紅光最多、藍紫光最少，所以看起來偏黃。' },
+    cfl: { name: '省電燈泡', marks: [[436, '汞'], [546, '汞'], [611, '螢光粉']],
+      h: '省電燈泡：彩虹斷成一條一條', p: '汞蒸氣發出幾條固定顏色的光，管壁的螢光粉再補上其他顏色。看起來一樣是白光，分開才知道少了很多。' },
+    led: { name: '白光 LED', marks: [[452, '藍光晶片'], [560, '黃色螢光粉']],
+      h: '白光 LED：藍光很強，青色缺一塊', p: '晶片只會發藍光，一部分被黃色螢光粉變成綠到紅的光，合起來看是白色。兩者交界的青色最暗。' },
+    na: { name: '鈉燈', marks: [[589, '鈉']],
+      h: '鈉燈：分光之後還是只有一條黃線', p: '鈉原子幾乎只放出 589 奈米的黃光，所以分不出彩虹。食鹽灑在火上冒出黃色火焰，也是同一種光。' },
+    h2: { name: '氫氣燈管', marks: [[434, '氫'], [486, '氫'], [656, '氫']],
+      h: '氫氣燈管：幾條細線，就是氫的指紋', p: '最清楚的是紅色 656、藍綠色 486 和紫色 434 奈米。每種元素的線都不一樣，天文學家靠它認出星球上有什麼。' },
+    red: { name: '紅色雷射', marks: [[650, '雷射']],
+      h: '紅色雷射：只有一種顏色', p: '雷射只有一個波長，再怎麼分也還是一條線，而且只從幾個固定的方向射出來。', w: '雷射和它的反射光都不能進到眼睛。' },
+    green: { name: '綠色雷射', marks: [[532, '雷射']],
+      h: '綠色雷射：只有一種顏色', p: '和紅色雷射比一比：綠光的波長比較短，射出的方向也偏得比較少。', w: '雷射和它的反射光都不能進到眼睛。' },
+  };
+  const LEAF = [[430, '葉綠素吸收'], [663, '葉綠素吸收']];
+  const ALIGN = { cd: 61.7, dvd: 78.2, bd: 61.7 };
+  const FMT = {
+    cd: { name: 'CD', short: '1.6 微米', pitch: '1.6 微米' }, dvd: { name: 'DVD', short: '0.74 微米', pitch: '0.74 微米' }, bd: { name: '藍光', short: '0.32 微米', pitch: '0.32 微米' },
+  };
+  // 光的顏色名稱
+  const hue = l => l < 380 ? '紫外線' : l < 430 ? '紫光' : l < 482 ? '藍光' : l < 500 ? '青光' : l < 566 ? '綠光' : l < 590 ? '黃光' : l < 622 ? '橙光' : l <= 750 ? '紅光' : '紅外線';
+
+  function scope({ st, disc, seen }) {
+    const L = LAMP[st.light], out = { p: [], tries: [] }, cont = ['sun', 'bulb', 'led'].includes(st.light);
+    if (st.fmt === 'bd') {
+      out.h = '藍光光碟：觀察孔裡沒有彩虹';
+      out.p = ['藍光光碟的軌道間隔只有 0.32 微米，比可見光的波長還短。從觀察孔這個方向看，沒有任何一種可見光能互相加強，所以轉到哪個角度都是暗的。', '盒底有一小片藍紫光，那是波長最短的光勉強從斜角射出來。'];
+      out.tries = [['換成 DVD，彩虹會回來', { fmt: 'dvd' }], ['換回 CD', { fmt: 'cd' }]]; return out;
+    }
+    if (!seen) {
+      out.h = '彩虹跑到觀察孔外面了'; out.p = ['光碟一轉，每種顏色射出的方向也跟著轉。滑桿上有顏色的那一段，就是彩虹會對準觀察孔的角度。'];
+      out.tries = [['把光碟轉回對準的角度', { tilt: ALIGN[st.fmt] }]]; return out;
+    }
+    if (st.sample) {
+      out.h = '葉綠素拿走了藍紫光和紅光';
+      out.p = [cont ? '光先穿過葉綠素萃取液。430 和 663 奈米附近變暗，那是葉綠素 a 吸收最多的顏色。剩下的綠光穿過去，葉子看起來就是綠的。' : '這種燈本來就缺了很多顏色，看不出葉綠素吸收了哪些。換成太陽光或白熾燈泡最清楚。'];
+    } else { out.h = L.h; out.p = [L.p]; out.w = L.w; }
+    if (st.fmt === 'dvd') out.p.push('DVD 的軌道比 CD 密，彩虹張開兩倍多。光碟要轉到 78° 才對得準，而且一次只看得到一部分顏色。');
+    else if (disc.kind === 'blank') out.p.push('現在用的是空白片。連續的溝沒被刻痕打斷，分到彩虹的光大約是一般光碟的 4 倍，所以特別亮。');
+    else out.p.push('換成別片光碟，彩虹的位置不會動，因為位置只看軌道間隔。資料造成的差別在彩虹外面，按「繞射」就看得到。');
+    if (st.sample) out.tries.push(['拿掉葉綠素，比較一下', { sample: false }]); else if (cont) out.tries.push(['放進葉綠素萃取液，看少了哪些顏色', { sample: true }]);
+    if (!cont) out.tries.push(st.slit < 1 ? ['把狹縫開到 2 公釐，看細線怎麼變粗', { slit: 2 }] : ['把狹縫調回 0.3 公釐', { slit: .3 }]);
+    out.tries.push(st.fmt === 'dvd' ? ['換成藍光光碟，找找看彩虹在哪', { fmt: 'bd' }] : ['換成 DVD，看彩虹張開多少', { fmt: 'dvd' }]);
+    return out;
+  }
+
+  const PITS = {
+    star: ['音樂：刻痕有長有短，排得很亂', '聲音每秒量 44,100 次，每次記成一個數字，再刻成刻痕。旋律一直在變，刻痕的排列也跟著變。'],
+    beep: ['電子嗶聲：花紋會一再出現', '這段聲音只在兩個數值之間來回跳，同樣的刻痕排列隔一陣子就重複一次。'],
+    mute: ['無聲：沒有聲音，一樣有刻痕', '安靜也要記錄，數字全部是 0。每個 0 都刻成同一個花紋，所以看得出規律。'],
+    text: ['文字檔：每個字都在這些刻痕裡', '一個中文字用 3 個位元組記錄。寫進資料光碟之前，會先和一串固定的亂碼混合，所以重複的字也看不出重複。'],
+    image: ['圖片：每個像素是三個數字', '紅、綠、藍各用一個位元組記錄。大片藍天的數字全都一樣，攪亂之後刻痕還是很亂。'],
+    zero: ['檔案裡全是 0，刻痕卻一點也不整齊', '同樣是 0，無聲片的刻痕有規律，這片卻沒有。差別在資料光碟會先攪亂再刻，因為太規律的花紋會讓讀取頭跟不準軌道。'],
+    blank: ['空白片：只有溝，沒有刻痕', '可燒錄光碟出廠時只壓了一圈一圈的溝，讓雷射知道要往哪裡走。燒錄時雷射加熱染料，才做出像刻痕一樣的暗點。'],
+    short: ['全是短刻痕：每個 0.83 微米', '真正的光碟不會這樣刻，這是用來對照的圖樣。刻痕和平面一樣長，每 1.67 微米重複一次。'],
+    long: ['全是長刻痕：每個 3.05 微米', '真正的光碟不會這樣刻，這是用來對照的圖樣。刻痕和平面一樣長，每 6.1 微米重複一次。'],
+  };
+  function pits({ st, disc }) {
+    const T = PITS[disc.id] || [`你的資料：${disc.name}`, disc.src && disc.src.isData ? '檔案先切成一段一段，加上檢查碼，攪亂之後才刻上去。' : '聲音每秒量 44,100 次，每次記成一個數字，再刻成刻痕。'], out = { h: T[0], p: [T[1]], tries: [] };
+    if (disc.run && st.fmt !== 'cd') out.h = disc.run === 3 ? '全是短刻痕' : '全是長刻痕', out.p = ['真正的光碟不會這樣刻，這是用來對照的圖樣。刻痕和平面一樣長，整齊地重複。'];
+    if (st.fmt === 'cd') out.p.push('這一塊只有 44 微米寬，比一根頭髮還細。' + (disc.make || disc.src ? '點一下刻痕，下面會顯示它記的是什麼。' : ''));
+    else if (st.fmt === 'dvd') out.p.push('換成 DVD 的尺寸，刻痕縮小、軌道靠攏，同樣的面積放得下 4.5 倍的刻痕。');
+    else out.p.push('換成藍光光碟的尺寸，同樣的面積放得下大約 28 倍的刻痕，已經小到要用藍紫色雷射才讀得清楚。');
+    if (disc.id === 'mute') out.tries.push(['換成「全部填 0」，比一比', { disc: 'zero' }]); else if (disc.id === 'zero') out.tries.push(['換成「無聲」，比一比', { disc: 'mute' }]); else out.tries.push(['換成「無聲」，找找看重複的花紋', { disc: 'mute' }]);
+    if (st.fmt === 'bd') out.tries.push(['換回 CD 的尺寸', { fmt: 'cd' }]); else out.tries.push(['換成藍光光碟，看刻痕縮小多少', { fmt: 'bd' }]);
+    return out;
+  }
+
+  const FOG = '軌道間隔固定，所以彩虹整齊地排在一條線上。刻痕有長有短，把另一部分的光打散到兩側，變成一片霧光。';
+  const DOME = {
+    star: ['彩虹在正中間的線上，霧光在兩側', FOG],
+    beep: ['電子嗶聲：細線浮在霧光上', '花紋有一部分會重複，重複的部分把光集中成細線，其餘的還是霧光。'],
+    mute: ['無聲片：霧光裂成一條條細線', '每個 0 都刻成同一個花紋，花紋一再重複，本來散開的光就集中到幾個固定的方向。用雷射照最清楚。'],
+    text: ['文字檔：兩側是均勻的霧光', FOG + '資料光碟都先攪亂過，所以從霧光看不出裡面寫了什麼。'],
+    image: ['葉子圖片：和文字檔一樣的霧光', FOG + '資料光碟都先攪亂過，圖片再整齊也看不出來。'],
+    zero: ['全部填 0：還是一片霧光', '檔案裡只有 0，但資料光碟會先攪亂再刻，刻痕一樣有長有短。和「無聲」比一比，就知道攪亂差在哪裡。'],
+    blank: ['空白片：只剩中間那一排', '連續的溝沒有長短變化，光不會往兩側散。少了霧光分走，彩虹也更亮。'],
+    short: ['短刻痕：兩側多出第二組彩虹', '刻痕每 1.67 微米重複一次，沿著軌道又排出一道光柵，方向和第一道垂直，所以上下各多一道彩虹。'],
+    long: ['長刻痕：彩虹擠成好幾層', '刻痕每 6.1 微米才重複一次。間隔越大，彩虹靠得越近，所以疊了好幾層。'],
+  };
+  function dome({ st, disc, reg }) {
+    const T = DOME[disc.id] || [reg > .25 ? `你的資料「${disc.name}」：看得到細線` : `你的資料「${disc.name}」：兩側是霧光`, reg > .25 ? '這份資料的花紋會重複，光就集中到幾個固定的方向。' : FOG], out = { h: T[0], p: [T[1]], tries: [] };
+    if (disc.run && st.fmt !== 'cd') out.p = ['刻痕一樣長、一樣遠，沿著軌道又排出一道光柵，方向和第一道垂直。'];
+    if (st.fmt === 'dvd') { out.h = 'DVD：軌道更密，彩虹離中心更遠'; out.p.unshift('軌道間隔從 1.6 微米縮到 0.74 微米，彩虹的位置就往外移。光正對著照時，左右各只剩一組。'); }
+    if (st.fmt === 'bd') { out.h = st.inc < 15 ? '藍光光碟：正對著照，沒有彩虹' : '藍光光碟：斜著照，邊緣才有一點顏色'; out.p = ['軌道間隔 0.32 微米比可見光的波長還短，光正對著照時，沒有方向能讓光互相加強。', '入射角調大以後，光源那一側貼近桌面的地方會冒出藍紫光，角度越斜，出現的顏色越多。']; }
+    if (st.fmt === 'bd') out.tries.push(st.inc < 15 ? ['把入射角轉到 50°', { inc: 50 }] : ['轉回正對著照', { inc: 0 }], ['換回 CD', { fmt: 'cd' }]);
+    else {
+      if (disc.id !== 'mute' || st.light !== 'green') out.tries.push(['用綠色雷射照「無聲」', { light: 'green', disc: 'mute' }]); else out.tries.push(['同樣的雷射，改照「小星星」', { disc: 'star' }]);
+      if (disc.id !== 'blank') out.tries.push(['換成空白片，看霧光消失', { disc: 'blank' }]); else out.tries.push(['換成「全是短刻痕」，多一組彩虹', { disc: 'short' }]);
+      out.tries.push(st.fmt === 'cd' ? ['換成 DVD，看彩虹往外移', { fmt: 'dvd' }] : ['換成藍光光碟', { fmt: 'bd' }]);
+    }
+    return out;
+  }
+
+  // 比較區：從最整齊排到最亂
+  const COMPARE = [
+    ['blank', '只有連續的溝。光全部落在中間那一排，彩虹也最亮。'],
+    ['short', '每個刻痕 0.83 微米，等於多了一道光柵，上下各多一組彩虹。'],
+    ['long', '每個刻痕 3.05 微米，重複的距離變長，彩虹擠成好幾層。'],
+    ['mute', '聲音的數字全是 0，每個 0 都刻成同一個花紋，散開的光集中成細線。'],
+    ['beep', '花紋只重複了一部分，細線浮在霧光上。'],
+    ['star', '旋律一直在變，刻痕長短很亂，上下是均勻的霧光。'],
+    ['text', '文字寫進光碟前先攪亂過，霧光和音樂片一樣，看不出內容。'],
+    ['image', '大片藍天的數字都一樣，攪亂之後也變成霧光。'],
+    ['zero', '檔案裡只有 0，但一樣先攪亂再刻，所以不像無聲片那樣有細線。'],
+  ];
+  return { LAMP, LEAF, ALIGN, FMT, hue, say: { scope, pits, dome }, COMPARE };
+})();
+
+/* =====================================================================
+   九、操作介面：狀態、3D 舞台、光譜條、說明
+   ===================================================================== */
+const UI = (() => {
+  /* ---------- 小工具 ---------- */
+  const $ = (q, r = document) => r.querySelector(q), NS = 'http://www.w3.org/2000/svg';
+  const fill = (e, p, kids) => { for (const k in p) { const v = p[k]; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); } e.append(...kids.flat(9).filter(x => x != null && x !== false)); return e; };
+  const h = (t, p = {}, ...kids) => fill(document.createElement(t), p, kids), s = (t, p = {}, ...kids) => fill(document.createElementNS(NS, t), p, kids);
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), num = n => n.toLocaleString('en-US'), ratio = () => Math.min(2, window.devicePixelRatio || 1);
+  const rad = Math.PI / 180, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const css = c => `rgb(${c.map(v => Math.round(v)).join(' ')})`;
+  // 某個波長在螢幕上的顏色（亮度拉平，兩端漸暗）
+  function lamCss(l, k = 2.2) {
+    if (l < 380 || l > 745) return 'rgb(0 0 0)';
+    const i = Math.round((l - OPT.L0) / OPT.STEP) * 3, c = [OPT.MAP[i], OPT.MAP[i + 1], OPT.MAP[i + 2]], m = Math.max(...c), e = Math.min(1, (l - 376) / 30, (750 - l) / 45), o = [0, 0, 0];
+    OPT.tone(c[0] / m * k * e, c[1] / m * k * e, c[2] / m * k * e, o, 0); return css(o);
+  }
+
+  /* ---------- 狀態 ---------- */
+  const st = { view: 'scope', disc: 'star', rev: 0, fmt: 'cd', light: 'sun', sample: false, tilt: TEXT.ALIGN.cd, slit: .3, inc: 0, expo: 1, bug: true, color: false, big: false };
+  let stage = null; try { stage = STAGE.create($('#gl')); } catch (e) { console.warn(e); }
+  let disc = DISCS.get(st.disc), M = null, P = null, sel = null, last = {}, raf = 0, goal = st.view, probe = null, side = null;
+  const need = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  function set(p) {
+    p = { ...p }; if (p.fmt && p.fmt !== st.fmt && p.tilt == null) p.tilt = TEXT.ALIGN[p.fmt];
+    const v = p.view; delete p.view; Object.assign(st, p); if (v) travel(v); need();
+  }
+
+  /* ---------- 單選按鈕組 ---------- */
+  const groups = [];
+  function radios(host, key, items, cls, get = () => st[key], put = v => set({ [key]: v })) {
+    const list = items.map(([v, kids, style, title]) => { const inp = h('input', { type: 'radio', name: key, value: v }); inp.addEventListener('change', () => put(v)); return { v, inp, lab: h('label', { class: cls, style, title }, inp, kids) }; });
+    host.replaceChildren(...list.map(x => x.lab));
+    const sync = () => { const now = get(); for (const x of list) { x.inp.checked = x.v === now; x.lab.classList.toggle('on', x.v === now); } }; sync(); return sync;
+  }
+  const spine = d => { const K = DISCS.KINDS[d.kind]; return [d.id, [h('span', { class: 'n' }, d.name), h('span', { class: 'k' }, K.label)], `--c:${K.bg};--i:${K.ink}`, d.name]; };
+  let syncDiscs; const buildDiscs = () => { syncDiscs = radios($('#spines'), 'disc', DISCS.list.map(spine), 'spine'); };
+  buildDiscs(); groups.push(() => syncDiscs());
+  // 規格按鈕上的線條照實際軌道間隔的比例畫
+  const grid = p => { const g = s('svg', { viewBox: '0 0 44 16', 'aria-hidden': 'true' }), n = 10 * p; for (let x = 1; x < 44; x += n) g.append(s('line', { x1: x, x2: x, y1: 1, y2: 15, stroke: 'currentColor', 'stroke-width': n * .34 })); return g; };
+  groups.push(radios($('#formats'), 'fmt', ['cd', 'dvd', 'bd'].map(k => [k, [grid(OPT.FORMATS[k].pitch), h('span', {}, TEXT.FMT[k].name), h('small', {}, TEXT.FMT[k].short)]]), 'seg'));
+  const VIEWS = [['scope', '分光鏡'], ['pits', '刻痕'], ['dome', '繞射']];
+  groups.push(radios($('#views'), 'view', VIEWS.map(([k, t]) => [k, [t]]), 'seg', () => goal, travel));
+  function swatch(id) {
+    const c = h('canvas', { width: 120, height: 1, 'aria-hidden': 'true' }), g = c.getContext('2d'), im = g.createImageData(120, 1), sp = OPT.spectrum(id, false), col = [];
+    for (let x = 0; x < 120; x++) { const v = [0, 0, 0], a = Math.round((390 + x * 2.6 - OPT.L0) / OPT.STEP), n = Math.round(3.6 / OPT.STEP); for (let i = a; i < a + n; i++) for (let q = 0; q < 3; q++) v[q] += sp.E[i] * OPT.MAP[3 * i + q]; col.push(v); }
+    const m = Math.max(...col.flat()); col.forEach((v, x) => { OPT.tone(v[0] / m * 2.6, v[1] / m * 2.6, v[2] / m * 2.6, im.data, x * 4); im.data[x * 4 + 3] = 255; }); g.putImageData(im, 0, 0); return c;
+  }
+  groups.push(radios($('#lamps'), 'light', Object.keys(TEXT.LAMP).map(k => [k, [h('span', {}, TEXT.LAMP[k].name), swatch(k)]]), 'lamp'));
+
+  /* ---------- 鏡頭：拖曳、縮放、場景之間的移動 ---------- */
+  const box = $('#stage'), cv = $('#gl');
+  const HOME = stage ? structuredClone(stage.s.cam) : {}; if (stage && box.clientWidth < 560) Object.assign(HOME.scope, { yaw: -.60, target: [-6.9, 2.9, 0], dist: 60 });   // 窄螢幕：把模型往上挪，讓出觀察孔畫面的位置
+  const rest = structuredClone(HOME);
+  const LIM = { scope: { yaw: [-1.25, .8], pitch: [.02, 1.4], dist: [20, 100] }, pits: { yaw: [-99, 99], pitch: [.2, 1.55], dist: [9, 130] }, dome: { yaw: [-99, 99], pitch: [.05, 1.52], dist: [26, 100] } };
+  let warp = null, fade = 1, trip = 0;
+  const cam = () => rest[st.view];
+  function turn(dx, dy) { const c = cam(), L = LIM[st.view]; c.yaw = clamp(c.yaw - dx * .007, ...L.yaw); c.pitch = clamp(c.pitch + dy * .006, ...L.pitch); $('#hint').style.opacity = 0; need(); }
+  function zoom(k) { const c = cam(); c.dist = clamp(c.dist * k, ...LIM[st.view].dist); if (st.view === 'pits' && sel && k < 1) c.target = mix(c.target, [(sel.runX[0] + sel.runX[1]) / 2, 0, zOf(sel.k)], .35); need(); }
+  function pan(dx, dy) { const c = cam(), g = P.geom, u = c.dist * .5 / box.clientHeight, a = Math.cos(c.yaw), b = Math.sin(c.yaw), x = -dx * u, z = -dy * u / Math.max(.35, Math.sin(c.pitch)); c.target = [clamp(c.target[0] + x * a + z * b, -g.X, g.X), 0, clamp(c.target[2] - x * b + z * a, -g.Z, g.Z)]; need(); }
+  const fit = () => { Object.assign(cam(), structuredClone(HOME[st.view])); need(); };
+  const tween = (ms, f) => new Promise(done => { const t0 = performance.now(); (function go() { const k = Math.min(1, (performance.now() - t0) / ms); f(k); need(); k < 1 ? requestAnimationFrame(go) : done(); })(); });
+  const ease = k => k * k * (3 - 2 * k);
+  const HASH = { scope: '#scope', pits: '#pits', dome: '#diffraction' };
+  async function travel(v) {
+    if (v === goal) return; goal = v; const id = ++trip, from = st.view, near = from === 'pits' || v === 'pits', move = stage && !calm.matches, spot = w => w === 'scope' ? stage.H : [0, 0, 0];
+    groups.forEach(g => g()); try { history.replaceState(null, '', HASH[v]); } catch { }
+    if (move && from !== v) {
+      const out = from === 'pits' ? (c, k) => ({ ...c, dist: c.dist * (1 + 1.4 * k) }) : v === 'pits' ? (c, k) => ({ ...c, target: mix(c.target, spot(from), Math.min(1, k * 1.3)), dist: c.dist * (1 - .92 * k) }) : c => c;
+      await tween(near ? 520 : 140, k => { warp = c => out(c, ease(k)); fade = 1 - clamp(near ? (k - .55) / .45 : k, 0, 1); }); if (id !== trip) return;
+    }
+    st.view = v;
+    if (move) {
+      const into = v === 'pits' ? (c, k) => ({ ...c, dist: c.dist * (2.4 - 1.4 * k) }) : from === 'pits' ? (c, k) => ({ ...c, target: mix(spot(v), c.target, k), dist: c.dist * (.12 + .88 * k) }) : c => c;
+      await tween(near ? 560 : 180, k => { warp = c => into(c, 1 - (1 - k) ** 3); fade = clamp(k / (near ? .4 : 1), 0, 1); }); if (id !== trip) return;
+    }
+    warp = null; fade = 1; need();
+  }
+  const pts = new Map(); let run = 0, gap = 0;
+  if (stage) {
+    cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey }); run = 0; gap = 0; });
+    cv.addEventListener('pointermove', e => {
+      const p = pts.get(e.pointerId); if (!p) { if (e.pointerType === 'mouse' && st.view === 'pits') pick(e); return; }
+      const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; run += Math.abs(dx) + Math.abs(dy);
+      if (pts.size > 1) { const [a, b] = [...pts.values()], g = Math.hypot(a.x - b.x, a.y - b.y); if (gap) zoom(gap / g); gap = g; if (st.view === 'pits') pan(dx / 2, dy / 2); } else if (run > 4) { cv.classList.add('grab'); p.pan && st.view === 'pits' ? pan(dx, dy) : turn(dx, dy); }
+    });
+    const up = e => { const had = pts.delete(e.pointerId); gap = 0; cv.classList.remove('grab'); if (had && e.type === 'pointerup' && run <= 4 && st.view === 'pits') pick(e); };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('contextmenu', e => e.preventDefault());
+    cv.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); zoom(Math.exp(e.deltaY * .006)); }, { passive: false });
+    cv.addEventListener('keydown', e => { const k = { ArrowLeft: [-22, 0], ArrowRight: [22, 0], ArrowUp: [0, 18], ArrowDown: [0, -18] }[e.key]; if (k) turn(...k); else if (e.key === '+' || e.key === '=') zoom(.85); else if (e.key === '-') zoom(1.18); else if (e.key === '0') fit(); else return; e.preventDefault(); });
+  }
+  $('#zin').onclick = () => zoom(.8); $('#zout').onclick = () => zoom(1.25); $('#zfit').onclick = fit; $('#inset').onclick = () => set({ big: !st.big });
+
+  /* ---------- 分光鏡的幾何：觀察孔裡看得到哪一段波長 ---------- */
+  function throughHole(tilt = st.tilt, d = OPT.FORMATS[st.fmt].pitch * 1000) {
+    const a = tilt * rad, r = [Math.cos(a), Math.sin(a)], H = [5, 4], E = [4, 12.6], S = [-13, 4], unit = (x, y) => { const l = Math.hypot(x, y); return [x / l, y / l]; }, F = unit(H[0] - E[0], H[1] - E[1]); let lo = 1e9, hi = 0, mid = 0;
+    for (let t = -1.86; t <= 1.72; t += .04) {
+      const P = [H[0] + r[0] * t, H[1] + r[1] * t], L = unit(S[0] - P[0], S[1] - P[1]), V = unit(E[0] - P[0], E[1] - P[1]), c = -(V[0] * F[0] + V[1] * F[1]); if (Math.abs(V[0] * F[1] - V[1] * F[0]) / c > .185) continue;
+      const l = ((L[0] + V[0]) * r[0] + (L[1] + V[1]) * r[1]) * d; if (Math.abs(t) < .02) mid = l; if (l > 0) { lo = Math.min(lo, l); hi = Math.max(hi, l); }
+    }
+    return { lo, hi, mid, any: Math.min(hi, 690) - Math.max(lo, 405) > 20 };
+  }
+
+  /* ---------- 3D 畫面上的標籤 ---------- */
+  const tagPool = new Map(), lines = $('#lines');
+  const zOf = k => (k + .5) * P.geom.pitch - P.geom.Z;
+  const TAGS = {
+    scope(tight) {
+      const D = stage.discFrame(), z = 2 * D.n[0], Z = [1 - z * D.n[0], -z * D.n[1], 0], at = (v, r) => [stage.H[0] + v[0] * r, stage.H[1] + v[1] * r, 0], w = throughHole(), lampX = { sun: -26, na: -22, h2: -22, red: -23, green: -23 }[st.light] || -25;
+      return [
+        { id: 'lamp', t: TEXT.LAMP[st.light].name, p: [lampX, 0, st.light === 'sun' ? 5 : 3.5], dx: 0, dy: 20 },
+        { id: 'slit', t: '狹縫', p: [-13.45, 3.9, 1.2], dx: -34, dy: 62, line: 1 },
+        { id: 'hole', t: '觀察孔', p: [3, 11.6, .6], dx: -62, dy: -30, line: 1 },
+        { id: 'disc', t: '光碟片', p: [D.C[0] + D.r[0] * 4.6, D.C[1] + D.r[1] * 4.6, 3], dx: 78, dy: 6, line: 1 },
+        !tight && { id: 'zero', t: '第 0 級：直接反射的光', p: at(Z, 5.4), dx: -150, dy: -clamp(box.clientHeight * .15, 50, 120), line: 1 },
+        !tight && w.any && { id: 'first', t: '第 1 級：分開成彩虹', p: [3.95, 14.6, 0], dx: 62, dy: -22, line: 1 },
+        !tight && st.sample && { id: 'leaf', t: '葉綠素萃取液', p: [-17, 7.3, 0], dx: 6, dy: -40, line: 1 },
+      ];
+    },
+    dome(tight) {
+      const i = Math.sin(st.inc * rad), R = stage.R_DOME, on = (x, z = 0) => { const y = 1 - x * x - z * z; return y > .01 ? [R * x, R * Math.sqrt(y), R * z] : null; }, out = [{ id: 'o0', t: tight ? '0' : '第 0 級', p: on(i), dx: 0, dy: -20 }], u1 = 560 / (OPT.FORMATS[st.fmt].pitch * 1000);
+      for (const m of [1, -1, 2, -2]) { const p = on(i + m * u1); if (p && Math.abs(i + m * u1) < .985) out.push({ id: 'o' + m, t: tight ? String(Math.abs(m)) : `第 ${Math.abs(m)} 級`, p, dx: m > 0 ? 34 : -34, dy: -16 }); }
+      const T = { blank: null, mute: '細線', short: '第二道光柵的彩虹', long: '第二道光柵的彩虹', beep: '細線和霧光' }, t = disc.id in T ? T[disc.id] : '霧光', v = disc.id === 'short' ? .34 : .36; if (t && !tight) out.push({ id: 'fog', t, p: on(clamp(i * .6 - .06, -.6, .6), v), dx: -74, dy: 34, line: 1 });
+      if (!tight) out.push({ id: 'ax', t: '往外圈', p: [R + .8, -.2, 0], dx: 30, dy: 8 }, { id: 'ay', t: '軌道方向', p: [0, -.6, R + 1.2], dx: 0, dy: 16 });
+      return out;
+    },
+    pits(tight) {
+      const g = P.geom, k = Math.round(g.tracks * .34), f = TEXT.FMT[st.fmt], out = [{ id: 'pitch', t: `軌道間隔 ${f.pitch}`, p: [-g.X, 0, zOf(k) + g.pitch / 2], dx: -20, dy: 0, al: 'r', dim: [[-g.X, 0, zOf(k)], [-g.X, 0, zOf(k + 1)]] }, { id: 'bar', t: '10 微米', p: [-g.X + 7, -g.thick, g.Z], dx: 0, dy: 22, dim: [[-g.X + 2, -g.thick, g.Z], [-g.X + 12, -g.thick, g.Z]], down: 6 }];
+      if (st.bug) out.push({ id: 'bug', t: tight ? '大腸桿菌' : '大腸桿菌，約 2 微米長', p: [stage.BUG[0], .8, stage.BUG[1]], dx: 30, dy: 44, line: 1 });
+      if (sel && sel.symX && !tight) out.push({ id: 'sel', t: sel.kind === 'sync' ? '選到的記號' : '選到的 14 格', p: [(sel.symX[0] + sel.symX[1]) / 2, 0, zOf(sel.k) - g.pitch * .4], dx: -14, dy: -40, line: 1 });
+      return out;
+    }
+  };
+  function drawTags(ins) {
+    const W = box.clientWidth, Hh = box.clientHeight, tight = W < 560, list = warp ? [] : TAGS[st.view](tight).filter(Boolean), seen = new Set(), art = [], put = [];
+    const px = p => { const q = stage.project(p); return [q.x * W, q.y * Hh]; };
+    for (const t of list) {
+      if (!t.p) continue; const A = px(t.p); if (ins && st.big && A[0] > ins.x - 30) continue; seen.add(t.id); let e = tagPool.get(t.id); if (!e) { e = { el: h('span') }; tagPool.set(t.id, e); $('#tags').append(e.el); } if (e.t !== t.t) { e.el.textContent = e.t = t.t; e.w = e.el.offsetWidth; e.h = e.el.offsetHeight; } e.el.hidden = false; if (!e.w) { e.w = e.el.offsetWidth; e.h = e.el.offsetHeight; }
+      const [ax, ay] = A, k = tight ? .7 : 1; let cx = ax + t.dx * k, cy = ay + t.dy * k; const half = e.w / 2; if (t.al === 'r') cx -= half; else if (t.dx > 40 && t.line) cx += half * .6; else if (t.dx < -40 && t.line) cx -= half * .6;
+      cx = clamp(cx, half + 8, W - half - 8); cy = clamp(cy, 62 + e.h / 2, Hh - e.h / 2 - 8);
+      if (ins && cx + half > ins.x - 6 && cy > ins.y - 30 && t.id !== 'fog') { cx = Math.min(cx, ins.x - half - 10); }
+      // 疊到別的標籤就往上或往下讓開
+      for (let n = 0; n < 4; n++) { const o = put.find(b => Math.abs(b[0] - cx) < b[2] + half + 4 && Math.abs(b[1] - cy) < b[3] + e.h / 2 + 2); if (!o) break; const gap = o[3] + e.h / 2 + 4, up = o[1] - gap; cy = cy <= o[1] && up > 62 + e.h / 2 ? up : o[1] + gap; } put.push([cx, cy, half, e.h / 2]);
+      e.el.style.transform = `translate(${(cx - half).toFixed(1)}px,${(cy - e.h / 2).toFixed(1)}px)`;
+      if (t.line) { const vx = ax - cx, vy = ay - cy, q = Math.min(1, Math.min(Math.abs(vx) > 1e-3 ? (half + 5) / Math.abs(vx) : 9, Math.abs(vy) > 1e-3 ? (e.h / 2 + 2) / Math.abs(vy) : 9)); if (Math.hypot(vx, vy) * (1 - q) > 6) art.push(s('line', { x1: cx + vx * q, y1: cy + vy * q, x2: ax, y2: ay }), s('circle', { cx: ax, cy: ay, r: 2, fill: '#fff' })); }
+      if (t.dim) { const [a, b] = t.dim.map(px), dx = t.down ? 0 : -9, dy = t.down || 0; art.push(s('path', { d: `M${a[0]} ${a[1]}l${dx} ${dy}L${b[0] + dx} ${b[1] + dy}l${-dx} ${-dy}` })); }
+    }
+    for (const [id, e] of tagPool) if (!seen.has(id)) e.el.hidden = true;
+    // 游標在光譜條上時，畫出那個波長走的路
+    if (probe && !warp && st.view === 'scope') { const a = st.tilt * rad, vr = probe / (OPT.FORMATS[st.fmt].pitch * 1000) + Math.cos(a); if (Math.abs(vr) < 1) { const n = Math.sqrt(1 - vr * vr), v = [Math.cos(a) * vr - Math.sin(a) * n, Math.sin(a) * vr + Math.cos(a) * n]; let r = v[1] > 0 ? (10 - 4) / v[1] : 8; const x = 5 + v[0] * r; if (v[1] > 0 && x > 2.9 && x < 5.1) r = (16 - 4) / v[1]; r = Math.min(r, v[0] < 0 ? 18 / -v[0] : 99); const A = px([-13, 4, 0]), B = px([5, 4, 0]), C = px([5 + v[0] * r, 4 + v[1] * r, 0]); art.push(s('path', { d: `M${A}L${B}L${C}`, style: 'stroke:#000;stroke-width:5;opacity:.55' }), s('path', { d: `M${A}L${B}L${C}`, style: `stroke:${lamCss(probe)};stroke-width:3` })); } }
+    if (side != null && !warp && st.view === 'dome') { const q = side * rad, R = stage.R_DOME, i = 0, c = px([i, R * Math.cos(q), R * Math.sin(q)]), o = px([0, 0, 0]); art.push(s('path', { d: `M${o}L${c}`, style: 'stroke:#fff;stroke-width:1.5' }), s('circle', { cx: c[0], cy: c[1], r: 6, fill: 'none', stroke: '#fff', 'stroke-width': 2 })); }
+    lines.replaceChildren(...art);
+  }
+
+  /* ---------- 光譜條（分光鏡）---------- */
+  const spec = (() => {
+    const host = $('#spec'), LO = 380, HI = 720, H = 124, Y0 = 20, BH = 34, BASE = 104, TOP = 60, X = 8; let W = 0, cur = null, ref = null, max = 1;
+    const x = l => X + (l - LO) / (HI - LO) * (W - 2 * X), band = h('canvas', { style: `position:absolute;left:${X}px;top:${Y0}px;height:${BH}px`, 'aria-hidden': 'true' }), tip = h('div', { class: 'tip', hidden: true }), root = s('svg', { height: H, style: 'position:relative' });
+    host.append(band, root, tip); host.tabIndex = 0; host.setAttribute('role', 'slider'); host.setAttribute('aria-label', '指定波長'); host.setAttribute('aria-valuemin', LO); host.setAttribute('aria-valuemax', HI);
+    const grad = s('linearGradient', { id: 'spec-g' }); for (let l = LO; l <= HI; l += 10) grad.append(s('stop', { offset: (l - LO) / (HI - LO), 'stop-color': lamCss(l) }));
+    const path = v => { let d = ''; for (let i = 0; i <= 170 * 2; i++) { const l = LO + (HI - LO) * i / 340; d += (i ? 'L' : 'M') + x(l).toFixed(1) + ' ' + (BASE - (BASE - TOP) * Math.min(1.02, v[Math.round((l - OPT.L0) / OPT.STEP)] / max)).toFixed(1); } return d; };
+    function draw() {
+      W = host.clientWidth; if (!W) return; const w = throughHole(), du = st.slit / 180 * .88, bd = st.fmt === 'bd';
+      cur = OPT.curve(M.sp, M.f, M.duty, du, 1.2); ref = st.sample ? OPT.curve(M.bare, M.f, M.duty, du, 1.2) : null; max = 0; for (const v of ref || cur) max = Math.max(max, v);
+      const n = Math.max(1, Math.round((W - 2 * X) * ratio())); band.width = n; band.height = 1; band.style.width = W - 2 * X + 'px'; const g = band.getContext('2d'), im = g.createImageData(n, 1);
+      for (let i = 0; i < n; i++) { const l = LO + (HI - LO) * (i + .5) / n, q = (l - OPT.L0) / (OPT.L1 - OPT.L0) * (OPT.NX - 1), a = Math.floor(q), f = q - a, c = k => M.eyeGain * ((M.eye[a * 4 + k] * (1 - f) + M.eye[a * 4 + 4 + k] * f) + .22 * M.fan[a * 4 + k]); OPT.tone(c(0), c(1), c(2), im.data, i * 4); im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0);
+      const art = [s('defs', {}, grad)], num0 = W > 560; if (!bd) { art.push(s('path', { d: path(cur) + `L${x(HI)} ${BASE}L${x(LO)} ${BASE}Z`, fill: 'url(#spec-g)', opacity: .8 })); if (ref) art.push(s('path', { d: path(ref), fill: 'none', stroke: '#a9a9b0', 'stroke-width': 2, 'stroke-linejoin': 'round' })); art.push(s('path', { d: path(cur), fill: 'none', stroke: '#fff', 'stroke-width': 2, 'stroke-linejoin': 'round' })); }
+      // 觀察孔外的波長蓋暗
+      const shade = (a, b) => { a = clamp(a, LO, HI); b = clamp(b, LO, HI); if (b - a < 1) return; art.push(s('rect', { x: x(a) - (a === LO ? 1 : 0), y: Y0 - 1, width: x(b) - x(a) + 2, height: BASE - Y0 + 1, fill: '#0c0c0e', opacity: .84 })); if (x(b) - x(a) > 120) art.push(s('text', { x: (x(a) + x(b)) / 2, y: 46, 'text-anchor': 'middle' }, bd ? '沒有可見光從觀察孔的方向射出' : '這一段在觀察孔外面')); };
+      if (bd || !w.any) shade(LO, HI); else { shade(LO, w.lo); shade(w.hi, HI); }
+      art.push(s('line', { class: 'tick', x1: X, x2: W - X, y1: BASE + .5, y2: BASE + .5 })); for (let l = 400; l <= 700; l += 50) art.push(s('line', { class: 'tick', x1: x(l), x2: x(l), y1: BASE, y2: BASE + 4 }), s('text', { x: x(l), y: BASE + 17, 'text-anchor': 'middle' }, String(l) + (l === 700 && num0 ? ' 奈米' : '')));
+      if (!bd) for (const [l, t] of st.sample ? TEXT.LEAF : TEXT.LAMP[st.light].marks) if (l > w.lo && l < w.hi) art.push(s('line', { class: 'mark', x1: x(l), x2: x(l), y1: 15, y2: Y0 + BH }), s('text', { class: 'hi', x: clamp(x(l), t.length * 7 + 4, W - t.length * 7 - 4), y: 11, 'text-anchor': 'middle' }, num0 ? `${t} ${l}` : t));
+      root.setAttribute('viewBox', `0 0 ${W} ${H}`); root.setAttribute('width', W); root.replaceChildren(...art);
+      const cap = $('#spec-t'), mid = w.mid; cap.replaceChildren('從觀察孔看到的光譜', ref ? h('span', {}, h('span', { class: 'key', style: 'color:#a9a9b0;margin-right:16px' }, h('i'), '原本的光'), h('span', { class: 'key', style: 'color:#fff' }, h('i'), '穿過葉綠素之後')) : h('span', {}, bd ? '' : !w.any ? '觀察孔裡沒有可見光' : `孔的中央是 ${Math.round(mid)} 奈米的${TEXT.hue(mid)}`));
+      point();
+    }
+    function point() {
+      const old = root.querySelector('.cur'); if (old) old.remove(); tip.hidden = probe == null; if (probe == null) return;
+      root.append(s('line', { class: 'cur', x1: x(probe), x2: x(probe), y1: Y0, y2: BASE, stroke: '#fff', 'stroke-width': 1.5 })); const a = st.tilt * rad, vr = probe / M.state.d + Math.cos(a), i = Math.round((probe - OPT.L0) / OPT.STEP);
+      const bits = [h('b', {}, `${Math.round(probe)} 奈米`), TEXT.hue(probe)]; if (Math.abs(vr) < 1) bits.push(`，射出角 ${(Math.asin(vr) / rad).toFixed(1)}°`); else bits.push('，射不出來'); if (ref && ref[i] > max * .02) bits.push(`，剩下 ${Math.round(cur[i] / ref[i] * 100)}%`);
+      tip.replaceChildren(...bits); const tw = tip.offsetWidth; tip.style.transform = `translate(${clamp(x(probe) - tw / 2, 0, W - tw)}px,${Y0 + BH + 6}px)`; host.setAttribute('aria-valuenow', Math.round(probe)); host.setAttribute('aria-valuetext', tip.textContent);
+    }
+    const go = l => { probe = l == null ? null : clamp(l, LO, HI); point(); need(); };
+    host.addEventListener('pointermove', e => go(LO + (e.clientX - host.getBoundingClientRect().x - X) / (W - 2 * X) * (HI - LO))); host.addEventListener('pointerdown', e => go(LO + (e.clientX - host.getBoundingClientRect().x - X) / (W - 2 * X) * (HI - LO)));
+    host.addEventListener('pointerleave', () => go(null)); host.addEventListener('blur', () => go(null)); host.addEventListener('keydown', e => { const d = { ArrowLeft: -2, ArrowDown: -2, ArrowRight: 2, ArrowUp: 2, PageDown: -20, PageUp: 20 }[e.key]; if (!d) return; e.preventDefault(); go((probe || 550) + d); });
+    return { draw };
+  })();
+
+  /* ---------- 往兩側的亮度（繞射）---------- */
+  const haze = (() => {
+    const host = $('#haze'), H = 124, BASE = 100, TOP = 14, A = 75, X = 8; let W = 0, now = null, ref = null, top = 1;
+    const tip = h('div', { class: 'tip', hidden: true }), root = s('svg', { height: H }), x = a => X + (a + A) / (2 * A) * (W - 2 * X); host.append(root, tip); host.tabIndex = 0; host.setAttribute('role', 'slider'); host.setAttribute('aria-label', '往軌道方向的角度'); host.setAttribute('aria-valuemin', -A); host.setAttribute('aria-valuemax', A);
+    let memo = [];
+    const lum = t => Float32Array.from({ length: OPT.HV }, (_, j) => { const o = j * OPT.HU * 4; return Math.max(0, .2126 * t[o] + .7152 * t[o + 1] + .0722 * t[o + 2]); });
+    const get = (v, a0, a1) => { const j = a => Math.abs(Math.sin(a * rad)) / OPT.VMAX * (OPT.HV - 1); let p = j(a0), q = j(a1); if (p > q) [p, q] = [q, p]; let m = 0; for (let i = Math.floor(p); i <= Math.ceil(q); i++) m = Math.max(m, v[i]); return m; };
+    function draw() {
+      W = host.clientWidth; if (!W) return; const same = ['star', 'text', 'image', 'zero'].includes(disc.id);
+      if (memo[0] !== st.light || memo[1] !== st.fmt || memo[3] !== st.sample) { const S = DISCS.psd(DISCS.get('star')), k = 1 / Math.max(...M.bare.sum); memo = [st.light, st.fmt, lum(OPT.hazeTable(M.sp, M.f, S).map(v => v * k)), st.sample]; }
+      now = lum(M.haze); ref = memo[2]; top = Math.max(...ref) * 2.2; for (const v of now) top = Math.max(top, v);
+      const N = Math.max(60, Math.round((W - 2 * X) / 2)), y = v => BASE - (BASE - TOP) * Math.sqrt(v / top), path = v => { let d = ''; for (let i = 0; i <= N; i++) { const a = -A + 2 * A * i / N, w = A / N; d += (i ? 'L' : 'M') + x(a).toFixed(1) + ' ' + y(get(v, a - w, a + w)).toFixed(1); } return d; }, art = [];
+      const c = [0, 1, 2].map(q => Math.max(0, M.state.srcF[q])), o = [0, 0, 0]; OPT.tone(c[0] * 1.6, c[1] * 1.6, c[2] * 1.6, o, 0); const col = OPT.LIGHTS[st.light].laser || st.light === 'na' ? css(o) : '#ffffff';
+      art.push(s('path', { d: path(now) + `L${x(A)} ${BASE}L${x(-A)} ${BASE}Z`, fill: col, opacity: .16 })); if (!same) art.push(s('path', { d: path(ref), fill: 'none', stroke: '#8f8f97', 'stroke-width': 2, 'stroke-linejoin': 'round' })); art.push(s('path', { d: path(now), fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      art.push(s('line', { class: 'tick', x1: X, x2: W - X, y1: BASE + .5, y2: BASE + .5 })); for (let a = -60; a <= 60; a += 30) art.push(s('line', { class: 'tick', x1: x(a), x2: x(a), y1: BASE, y2: BASE + 4 }), s('text', { x: x(a), y: BASE + 17, 'text-anchor': 'middle' }, a ? Math.abs(a) + '°' : '彩虹這條線'));
+      if (disc.kind === 'blank') art.push(s('text', { class: 'hi', x: W / 2, y: 24, 'text-anchor': 'middle' }, '兩側沒有光'));
+      root.setAttribute('viewBox', `0 0 ${W} ${H}`); root.setAttribute('width', W); root.replaceChildren(...art);
+      $('#haze-t').replaceChildren('從中間往軌道方向走，光有多亮', same ? '' : h('span', {}, h('span', { class: 'key', style: `color:${col};margin-right:16px` }, h('i'), disc.name), h('span', { class: 'key', style: 'color:#8f8f97' }, h('i'), '小星星（對照）'))); point();
+    }
+    function point() {
+      const old = root.querySelector('.cur'); if (old) old.remove(); tip.hidden = side == null; if (side == null) return; root.append(s('line', { class: 'cur', x1: x(side), x2: x(side), y1: TOP - 6, y2: BASE, stroke: '#fff', 'stroke-width': 1.5 }));
+      const a = get(now, side - .4, side + .4), b = get(ref, side - .4, side + .4), r = b > 0 ? a / b : 0; tip.replaceChildren(h('b', {}, `${Math.abs(side).toFixed(0)}°`), disc.id === 'star' ? '往軌道方向偏的角度' : `亮度是「小星星」的 ${r >= 10 ? Math.round(r) : r.toFixed(1)} 倍`); const tw = tip.offsetWidth; tip.style.transform = `translate(${clamp(x(side) - tw / 2, 0, W - tw)}px,0)`; host.setAttribute('aria-valuenow', Math.round(side)); host.setAttribute('aria-valuetext', tip.textContent);
+    }
+    const go = a => { side = a == null ? null : clamp(a, -A, A); point(); need(); }, at = e => go(-A + (e.clientX - host.getBoundingClientRect().x - X) / (W - 2 * X) * 2 * A);
+    host.addEventListener('pointermove', at); host.addEventListener('pointerdown', at); host.addEventListener('pointerleave', () => go(null)); host.addEventListener('blur', () => go(null)); host.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1, PageDown: -10, PageUp: 10 }[e.key]; if (!d) return; e.preventDefault(); go((side || 0) + d); });
+    return { draw };
+  })();
+
+  /* ---------- 刻痕：選取與翻譯 ---------- */
+  function loadPits() { P = DISCS.patch(disc, st.fmt); stage.setPits(P.geom, P.data); Object.assign(stage.s, { sel: null, run: null, acc: DISCS.KINDS[disc.kind].acc }); sel = null; first(); }
+  function first() {
+    const g = P.geom, k0 = Math.round(g.tracks * .56), c0 = Math.round(g.cols * .30);
+    if (!disc.make && !disc.src) return chain(null);
+    // 從中間往四周找最近的一筆資料（跳過糾錯碼）
+    const near = []; for (let k = Math.max(0, k0 - 6); k < Math.min(g.tracks, k0 + 7); k++) for (let c = 6; c < g.cols - 6; c += 8) near.push([Math.hypot((k - k0) * g.pitch * 2, (c - c0) * g.T), k, c]);
+    for (const [, k, c] of near.sort((a, b) => a[0] - b[0])) { const q = DISCS.inspect(disc, P, k, c); if (q.bits && q.from && (q.from.type === 'audio' || q.from.role === 'user')) return select(k, c); }
+    select(k0, c0);
+  }
+  function select(k, c) {
+    const q = DISCS.inspect(disc, P, k, c); if (sel && sel.k === k && sel.symX && q.symX && Math.abs(sel.symX[0] - q.symX[0]) < 1e-6 && sel.runX[0] === q.runX[0]) return; sel = q; const z = zOf(k);
+    stage.s.sel = q.symX ? [...q.symX, z, 1] : null; stage.s.run = q.pit && q.len < 40 ? [...q.runX, z, 1] : null; chain(q); need();
+  }
+  function pick(e) { const b = cv.getBoundingClientRect(), p = stage.pickPlane((e.clientX - b.x) / b.width, (e.clientY - b.y) / b.height), g = P && P.geom; if (!p || !g) return; const k = Math.floor((p[2] + g.Z) / g.pitch), c = Math.floor((p[0] + g.X) / g.T), ok = k >= 0 && k < g.tracks && c >= 0 && c < g.cols; cv.classList.toggle('point', ok); if (ok) select(k, c); }
+  function step(d) { if (!sel || !sel.symX) return; const g = P.geom; let c = Math.round((sel.symX[0] + g.X) / g.T) + 6 + 17 * d, k = sel.k; if (c < 8 || c > g.cols - 8) { k = (k + d + g.tracks) % g.tracks; c = d > 0 ? 10 : g.cols - 10; } select(k, c); }
+  const bin = n => n.toString(2).padStart(8, '0');
+  const ROLE = { sync: ['區段記號', '告訴光碟機新的一段資料從這裡開始'], header: ['位址', '記錄這是第幾分、第幾秒的資料'], edc: ['檢查碼', '用來確認資料有沒有讀錯'], zero: ['保留欄位', '規格規定固定填 0'], ecc: ['糾錯碼', '光碟刮傷時，用來把資料補回來'] };
+  const KIND = { sync: ['對齊記號', '每一段的開頭都有：兩個最長的 11 格連在一起，光碟機靠它對準位置'], sub: ['子碼', '記錄曲目和時間，播放器顯示的「第幾首、第幾分」就來自這裡'], parity: ['糾錯碼', '光碟刮傷時，用來把資料補回來'] };
+  // 文字檔第 at 個位元組屬於哪個字
+  function charAt(at) { if (!disc.chars) { let n = 0; disc.chars = []; for (const ch of disc.text) { const l = new TextEncoder().encode(ch).length; for (let i = 0; i < l; i++) disc.chars.push([ch, i + 1, l]); n += l; } } return disc.chars[at]; }
+  function wave(q) {
+    const n = q.bits.length, W = 300, cw = (W - 16) / n, up = 30, dn = 46, X = i => 8 + i * cw; let d = `M0 ${q.wave[1] ? dn : up}`, prev = q.wave[1]; const g = s('svg', { class: 'wave', viewBox: `0 0 ${W} 54`, role: 'img', 'aria-label': `代號 ${q.bits}` });
+    for (let i = 0; i < n; i++) { const v = q.wave[i + 2]; if (v !== prev) { d += `H${X(i)}V${v ? dn : up}`; prev = v; } } d += `H${W}`;
+    for (let i = 0; i < n; i++) g.append(s('text', { x: X(i) + cw / 2, y: 15, 'text-anchor': 'middle', style: `font:${q.bits[i] === '1' ? 700 : 400} ${n > 14 ? 11 : 15}px Consolas,ui-monospace,monospace;fill:${q.bits[i] === '1' ? '#fff' : '#a2a2a9'}` }, q.bits[i]));
+    g.append(s('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 2 })); return g;
+  }
+  function chain(q) {
+    const host = $('#chain'), li = (t, ...k) => h('li', {}, h('b', {}, t), ...k), items = [], nav = (d, p, t) => h('button', { type: 'button', class: 'step', 'aria-label': t, title: t, onclick: () => step(d) }, s('svg', { viewBox: '0 0 20 20' }, s('path', { d: p })));
+    $('#chain-t').textContent = q && q.kind === 'sync' ? '這 24 格刻痕記了什麼' : '這 14 格刻痕記了什麼';
+    if (!q || !q.kind) { host.replaceChildren(h('p', { style: 'grid-column:1/-1;padding:8px 0' }, disc.kind === 'blank' ? '空白片只有溝，沒有資料。燒錄之後才會有長短不同的暗點。' : '這是用來對照的測試圖樣，每個刻痕一樣長，裡面沒有資料。')); return; }
+    const f = q.from;
+    if (q.kind !== 'byte') items.push(li(...KIND[q.kind]));
+    else if (f.type === 'audio') items.push(li('聲音', `第 ${(f.sample / DISCS.FS).toFixed(4)} 秒的${f.right ? '右' : '左'}聲道，振幅 ${num(f.value)}`), li('位元組', `${f.high ? '前' : '後'}半個數字是 ${f.raw}`, h('code', {}, bin(f.raw))));
+    else if (f.role !== 'user') items.push(li(...ROLE[f.role]), li('攪亂之後', `${f.raw} 變成 ${f.coded}`, h('code', {}, bin(f.coded))));
+    else {
+      if (disc.text) { const [ch, i, n] = charAt(f.at); items.push(li('文字', n > 1 ? `「${ch}」的第 ${i} 個位元組，一共 ${n} 個` : `「${ch.trim() ? ch : '空白'}」`)); }
+      else if (disc.image) { const p = f.at / 3 | 0, c = '紅綠藍'[f.at % 3], b = disc.src.bytes, o = p * 3; items.push(li('圖片', h('span', { class: 'sw', style: `background:rgb(${b[o]} ${b[o + 1]} ${b[o + 2]})` }), `第 ${(p / DISCS.PIX | 0) + 1} 列第 ${p % DISCS.PIX + 1} 個像素的${c}色`)); }
+      else items.push(li('檔案', `第 ${num(f.at + 1)} 個位元組`));
+      items.push(li('位元組', String(f.raw), h('code', {}, bin(f.raw))), li('攪亂之後', String(f.coded), h('code', {}, bin(f.coded))));
+    }
+    const w = q.bits ? h('li', { class: 'wide' }, h('b', {}, q.kind === 'sync' ? '記號和刻痕（低的地方是刻痕）' : '14 格代號和刻痕（低的地方是刻痕）'), wave(q)) : li('14 格代號', '有一部分在畫面外面'); items.push(w);
+    host.replaceChildren(nav(-1, 'M12.5 4 6.5 10l6 6', '上一組'), h('ol', {}, items), nav(1, 'M7.5 4l6 6-6 6', '下一組'));
+  }
+
+  /* ---------- 從刻痕讀回資料 ---------- */
+  let readId = 0, sound = null, audio = null, laser = 0;
+  function hush() { readId++; laser = 0; if (sound) { try { sound.stop(); } catch { } sound = null; } }
+  function reader() { hush(); const ok = disc.make || disc.src; $('#reader').className = 'reader idle'; $('#reader').replaceChildren(h('button', { type: 'button', class: 'go', disabled: !ok, onclick: readNow }, ok ? '從刻痕讀回資料' : '這片沒有資料可讀')); }
+  async function readNow() {
+    hush(); const id = readId, host = $('#reader'); host.className = 'reader'; const note = h('p', { role: 'status' }, '讀取中'), stop = h('button', { type: 'button', class: 'go', onclick: () => { reader(); need(); } }, '停止'); host.replaceChildren(stop, note); laser = performance.now(); need();
+    const isAudio = !DISCS.source(disc).isData; if (isAudio) { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); }
+    const r = await DISCS.readBack(disc, k => { if (id === readId) note.textContent = `讀取中 ${Math.round(k * 100)}%`; }); if (id !== readId) return;
+    const src = disc.src, again = t => { laser = 0; stop.textContent = t; stop.onclick = null; const b = h('button', { type: 'button', class: 'go', onclick: readNow }, t); stop.replaceWith(b); };
+    if (r.kind === 'audio') {
+      const n = r.L.length, same = r.L.every((v, i) => v === src.L[i]) && r.R.every((v, i) => v === src.R[i]), c = h('canvas', { width: 280, height: 64 }), g = c.getContext('2d'); host.append(c);
+      note.textContent = `讀回 ${num(n)} 個聲音數值，${same ? '和刻進去的完全相同。' : '有幾個和原本不同。'}${r.L.every(v => !v) ? '每一個都是 0，所以聽不到聲音。' : ''}`;
+      const b = audio.createBuffer(2, n, DISCS.FS), l = b.getChannelData(0), q = b.getChannelData(1); for (let i = 0; i < n; i++) { l[i] = r.L[i] / 32768; q[i] = r.R[i] / 32768; } sound = audio.createBufferSource(); sound.buffer = b; const vol = audio.createGain(); vol.gain.value = disc.id === 'beep' ? .35 : .8; sound.connect(vol).connect(audio.destination); const t0 = audio.currentTime + .05; sound.start(t0); const mine = sound; sound.onended = () => { if (id === readId && sound === mine) { sound = null; again('再聽一次'); } };
+      const env = Array.from({ length: 280 }, (_, x) => { let m = 0; for (let i = Math.floor(x / 280 * n); i < (x + 1) / 280 * n; i += 3) m = Math.max(m, Math.abs(r.L[i])); return m / 32768; }); (function play() { if (id !== readId || !c.isConnected) return; const k = clamp((audio.currentTime - t0) / (n / DISCS.FS), 0, 1); g.clearRect(0, 0, 280, 64); env.forEach((v, x) => { g.fillStyle = x / 280 < k ? '#ffffff' : '#77777f'; const y = Math.max(.75, v * 30); g.fillRect(x, 32 - y, 1, 2 * y); }); if (sound === mine) requestAnimationFrame(play); })();
+    } else {
+      const same = r.bytes.every((v, i) => v === src.bytes[i]), ok = same ? '和刻進去的完全相同' : '有幾個和原本不同';
+      if (disc.image) { const N = DISCS.PIX, c = h('canvas', { width: N, height: N, class: 'pix' }), g = c.getContext('2d'); note.textContent = `讀回 ${num(r.bytes.length)} 個位元組，${ok}。`; host.append(c); for (let y = 0; y < N; y++) { const im = g.createImageData(N, 1); for (let x = 0; x < N; x++) { for (let q = 0; q < 3; q++) im.data[x * 4 + q] = r.bytes[(y * N + x) * 3 + q]; im.data[x * 4 + 3] = 255; } g.putImageData(im, 0, y); if (!calm.matches) await new Promise(f => setTimeout(f, 22)); if (id !== readId) return; } }
+      else if (disc.text) { const t = [...new TextDecoder().decode(r.bytes)].slice(0, 400), p = h('p', { class: 'txt' }); note.textContent = `讀回 ${num(r.bytes.length)} 個位元組，${ok}：`; host.append(p); for (let i = 0; i < t.length; i++) { p.textContent += t[i]; if (!calm.matches && i < 120) await new Promise(f => setTimeout(f, 20)); if (id !== readId) return; } }
+      else { note.textContent = r.bytes.every(v => !v) ? `讀回 ${num(r.bytes.length)} 個位元組，全部是 0。` : `讀回 ${num(r.bytes.length)} 個位元組，${ok}。`; if (disc.mime && disc.mime.startsWith('image/')) { const im = h('img', { alt: '從刻痕讀回的圖片', style: 'max-width:100%;max-height:150px;margin:8px auto 0;display:block' }); im.src = URL.createObjectURL(new Blob([r.bytes], { type: disc.mime })); im.onload = () => URL.revokeObjectURL(im.src); host.append(im); } }
+      again('再讀一次');
+    }
+  }
+
+  /* ---------- 自己的資料 ---------- */
+  DISCS.KINDS.mine = { label: '我的', bg: '#ffffff', ink: '#111', acc: [.95, .30, .05] };
+  function burn(name, src, extra) {
+    hush(); let d = DISCS.list.find(x => x.id === 'mine'); if (!d) DISCS.list.push(d = { id: 'mine', kind: 'mine' }); Object.assign(d, { name, src, S: null, read: null, chars: null, text: null, mime: null }, extra);
+    st.rev++; buildDiscs(); $('#own').textContent = '換另一份資料'; last.disc = null; set({ disc: 'mine' });
+  }
+  function burnText(t) { const n = [...t]; burn(n.length > 7 ? n.slice(0, 6).join('') + '…' : t, CD.dataSource(new TextEncoder().encode(t)), { text: t }); }
+  async function burnFile(file) {
+    const msg = $('#dlg-m'), big = 4 * 1024 * 1024; if (!file) return false; msg.textContent = '讀取檔案中';
+    if (/^(audio|video)\//.test(file.type)) try {
+      const b = await new OfflineAudioContext(2, 1, DISCS.FS).decodeAudioData(await file.arrayBuffer()), l = b.getChannelData(0), r = b.numberOfChannels > 1 ? b.getChannelData(1) : l; let a = 0; while (a < l.length && Math.abs(l[a]) < .01) a++; if (a >= l.length - 4410) a = 0;
+      const n = Math.floor(Math.min(8 * DISCS.FS, l.length - a) / 6) * 6; if (n < 600) throw Error('太短'); const q = x => Int16Array.from(x.subarray(a, a + n), v => Math.round(clamp(v, -1, 1) * 32767)); burn(file.name, CD.audioSource(q(l), q(r))); return true;
+    } catch { msg.textContent = '這個聲音檔打不開，改用資料光碟的方式刻。'; }
+    if (file.size > big) { msg.textContent = `這個檔案有 ${(file.size / 1048576).toFixed(1)} MB，請選 4 MB 以下的檔案。`; return false; } if (!file.size) { msg.textContent = '這個檔案是空的，請換一個。'; return false; }
+    burn(file.name, CD.dataSource(new Uint8Array(await file.arrayBuffer())), { mime: file.type }); return true;
+  }
+  { const dlg = $('#dlg'), x = $('#dlg-x'), tip = $('#dlg-m').textContent;
+    $('#own').onclick = () => { $('#dlg-m').textContent = tip; dlg.showModal(); }; $('#dlg-no').onclick = () => dlg.close(); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    $('#dlg-go').onclick = () => { const t = x.value.trim(); if (!t) { $('#dlg-m').textContent = '先打幾個字，再按「把文字寫成光碟」。'; x.focus(); return; } burnText(t); dlg.close(); };
+    $('#dlg-file').onchange = async e => { const f = e.target.files[0]; if (await burnFile(f)) dlg.close(); e.target.value = ''; };
+    const rack = $('.rack'); rack.addEventListener('dragover', e => { e.preventDefault(); rack.classList.add('drop'); }); rack.addEventListener('dragleave', () => rack.classList.remove('drop')); rack.addEventListener('drop', async e => { e.preventDefault(); rack.classList.remove('drop'); const f = e.dataTransfer.files[0]; if (f && !(await burnFile(f))) dlg.showModal(); }); }
+
+  /* ---------- 滑桿、開關、刻痕長度統計 ---------- */
+  function slider(key, label, min, max, stp, say, track) {
+    const id = 'c-' + key, out = h('output', { for: id }), inp = h('input', { type: 'range', id, min, max, step: stp }); inp.addEventListener('input', () => set({ [key]: +inp.value }));
+    return { el: h('div', { class: 'sl' }, h('div', { class: 'row' }, h('label', { for: id }, label), out), inp), sync() { if (+inp.value !== st[key]) inp.value = st[key]; const t = say(st[key]); out.textContent = t; inp.setAttribute('aria-valuetext', t); if (track) inp.style.setProperty('--trk', track(min, max)); } };
+  }
+  function check(key, label) { const inp = h('input', { type: 'checkbox', id: 'c-' + key }); inp.addEventListener('change', () => set({ [key]: inp.checked })); return { el: h('label', { class: 'ck' }, inp, label), sync() { inp.checked = st[key]; } }; }
+  // 角度滑桿的底色：那個角度下，觀察孔中央會看到的顏色
+  function tiltTrack(a, b) { const c = []; for (let i = 0; i <= 72; i++) { const l = throughHole(a + (b - a) * i / 72).mid; c.push(`${l > 385 && l < 735 ? lamCss(l, 1.8) : 'var(--line)'} ${(i / 72 * 100).toFixed(1)}%`); } return `linear-gradient(90deg,${c.join(',')})`; }
+  const ramp = k => { const a = [1, .66, .08], b = [.42, 0, .20], o = [0, 0, 0], c = mix(a, b, k); OPT.tone(c[0] * .85, c[1] * .85, c[2] * .85, o, 0); return css(o); };
+  function histogram() {
+    const T = OPT.FORMATS[st.fmt].T, tip = h('div', { class: 'tip', hidden: true });
+    if (disc.kind === 'blank') return h('div');
+    if (!disc.runs || disc.runsRev !== st.rev) { const lv = DISCS.levels(disc, DISCS.trackStart(0, OPT.FORMATS.cd), 588 * 200), c = new Array(12).fill(0); let n = 0; for (let i = 1; i <= lv.length; i++) if (lv[i] === lv[i - 1]) n++; else { if (lv[i - 1]) c[Math.min(11, n + 1)]++; n = 0; } disc.runs = c; disc.runsRev = st.rev; }
+    const c = disc.runs, all = c.reduce((a, b) => a + b, 0), mx = Math.max(...c), root = s('svg', { viewBox: '0 0 290 104', role: 'img', 'aria-label': '各種長度的刻痕占多少' }), top = c.indexOf(mx);
+    for (let k = 3; k <= 11; k++) {
+      const x = 8 + (k - 3) * 31, y = 78 - 60 * c[k] / mx, hh = 78 - y, r = Math.min(4, hh); if (c[k]) root.append(s('path', { d: `M${x} 78V${y + r}q0 ${-r} ${r} ${-r}h${22 - 2 * r}q${r} 0 ${r} ${r}V78Z`, fill: ramp((k - 3) / 8) }));
+      if (k === top) root.append(s('text', { x: x + 11, y: y - 5, 'text-anchor': 'middle' }, Math.round(c[k] / all * 100) + '%'));
+      const show = () => { tip.replaceChildren(h('b', {}, `${(c[k] / all * 100).toFixed(1)}%`), `${k} 格長，${(k * T).toFixed(2)} 微米`); tip.hidden = false; const w = tip.offsetWidth, W = root.clientWidth; tip.style.transform = `translate(${clamp((x + 11) / 290 * W - w / 2, 0, W - w)}px,${18}px)`; }, hide = () => { tip.hidden = true; };
+      root.append(s('text', { x: x + 11, y: 95, 'text-anchor': 'middle' }, String(k)), s('rect', { x: x - 4, y: 0, width: 30, height: 98, fill: 'transparent', tabindex: 0, role: 'img', 'aria-label': `${k} 格長：${(c[k] / all * 100).toFixed(1)}%`, onpointerenter: show, onpointerleave: hide, onfocus: show, onblur: hide }));
+    }
+    root.append(s('line', { x1: 4, x2: 286, y1: 78.5, y2: 78.5, stroke: 'currentColor', 'stroke-width': 1, opacity: .35 }));
+    return h('div', { class: 'hist' }, h('h3', {}, `各種長度的刻痕占多少（1 格 = ${T.toFixed(2)} 微米）`), root, tip);
+  }
+  let ctl = [];
+  function buildCtl() {
+    const host = $('#ctl');
+    ctl = st.view === 'scope' ? [slider('tilt', '光碟角度', 46, 82, .1, v => `${v.toFixed(1)}°`, tiltTrack), slider('slit', '狹縫寬度', .1, 3, .1, v => `${v.toFixed(1)} 公釐`), check('sample', '光源前放一管葉綠素萃取液')]
+      : st.view === 'dome' ? [slider('inc', '入射角', 0, 70, 1, v => v ? `${v}°` : '正對著照'), slider('expo', '曝光', .2, 5, .1, v => `${v.toFixed(1)} 倍`)]
+        : [{ el: histogram(), sync() { } }, check('color', '在模型上也用顏色標出長度'), check('bug', '放一隻大腸桿菌比大小')];
+    host.replaceChildren(...ctl.map(c => c.el));
+  }
+
+  /* ---------- 說明 ---------- */
+  let sayKey = '';
+  function say() {
+    const t = TEXT.say[st.view]({ st, disc, seen: throughHole().any, reg: disc.id === 'mine' ? (disc.reg ??= OPT.regularity(M.S)) : 0 }), key = JSON.stringify(t); if (key === sayKey) return; sayKey = key; const had = $('#try').contains(document.activeElement);
+    $('#say').replaceChildren(h('h2', {}, t.h), ...t.p.map(x => h('p', {}, x)), ...(t.w ? [h('p', { class: 'warnline' }, t.w)] : []));
+    $('#try').replaceChildren(h('h3', {}, '試試看'), ...t.tries.map(([x, p]) => h('button', { type: 'button', onclick: () => set(p) }, x))); if (had) $('#try button').focus();
+  }
+
+  /* ---------- 每一格畫面 ---------- */
+  let quality = 1; const speed = {};
+  function insetBox(W, Hh) { const m = Math.min(W, Hh), q = Math.round(st.big ? Math.min(W - 24, Hh - 92) : clamp(m * .47, 104, 280)); return { q, x: W - q - 14, y: Hh - q - 14 }; }
+  function draw() {
+    const W = box.clientWidth, Hh = box.clientHeight; if (!W || !Hh || !stage) return; const k = ratio() * quality, ins = st.view === 'pits' ? null : insetBox(W, Hh), R = v => Math.round(v * k);
+    stage.resize(R(W), R(Hh)); stage.s.cam[st.view] = warp ? warp(rest[st.view]) : rest[st.view]; stage.s.inset = ins && { x: R(ins.x), y: R(Hh - ins.y - ins.q), w: R(ins.q), h: R(ins.q) };
+    if (laser && st.view === 'pits') { const g = P.geom, t = calm.matches ? .5 : (performance.now() - laser) / 2600 % 1; stage.s.spot = [-g.X + 2 * g.X * t, zOf(sel ? sel.k : g.tracks >> 1), Math.max(.42, g.pitch * .5), 1]; if (!calm.matches) need(); } else stage.s.spot = null;
+    // 太慢的電腦自動降低解析度：每種畫面量幾格，只看最快的一格，啟動時偶發的停頓就不會誤判
+    const t = speed[st.view] ??= { n: 0, best: 1e9 };
+    if (t.n < 6) { const ms = stage.timed(); if (t.n++) t.best = Math.min(t.best, ms); if ((t.n === 6 || t.n === 3 && t.best > 160) && t.best > 45 && quality > .4) { quality = Math.max(.4, quality * .7); for (const v in speed) delete speed[v]; } need(); } else stage.render();
+    for (const e of [cv, lines, $('#tags')]) e.style.opacity = fade; const b = $('#inset'); b.hidden = !ins; if (ins) { Object.assign(b.style, { left: ins.x + 'px', top: ins.y + 'px', width: ins.q + 'px', height: ins.q + 'px', opacity: fade }); $('#inset-t').textContent = st.view === 'scope' ? '從觀察孔看進去' : '從正上方看'; b.setAttribute('aria-pressed', st.big); b.setAttribute('aria-label', ($('#inset-t').textContent) + (st.big ? '，按一下縮小' : '，按一下放大')); }
+    drawTags(ins);
+  }
+  function tick() {
+    raf = 0; const old = last, ch = (...k) => k.some(x => st[x] !== old[x]); last = { ...st };
+    if (ch('disc', 'rev')) { disc = DISCS.get(st.disc); }
+    const optics = ch('disc', 'rev', 'fmt', 'light', 'sample', 'slit'); if (optics) { M = MODEL.build({ light: st.light, sample: st.sample, fmt: st.fmt, disc, slit: st.slit }); if (stage) stage.setOptics(M); }
+    if (stage) Object.assign(stage.s, { view: st.view, tilt: st.tilt, incidence: st.inc, expo: st.expo, bug: st.bug, color: st.color ? 1 : 0 });
+    if (ch('view', 'disc', 'rev', 'fmt') && st.view === 'pits' && stage) loadPits();
+    if (ch('view')) { for (const v of ['scope', 'pits', 'dome']) $('#s-' + v).hidden = v !== st.view; $('#lamps').hidden = st.view === 'pits'; $('#reader').hidden = st.view !== 'pits'; probe = side = null; }
+    if (ch('view') || st.view === 'pits' && ch('disc', 'rev', 'fmt')) { buildCtl(); if (st.view === 'pits') reader(); else hush(); }
+    groups.forEach(g => g()); ctl.forEach(c => c.sync()); say();
+    const wide = box.clientWidth !== tick.w; tick.w = box.clientWidth; if (st.view === 'scope' && (optics || wide || ch('view', 'tilt'))) spec.draw(); if (st.view === 'dome' && (optics || wide || ch('view'))) haze.draw();
+    draw();
+  }
+  if (!stage) { $('#nogl').hidden = false; for (const q of ['#zin', '#zout', '#zfit', '#inset', '#hint', '#views']) $(q).hidden = true; }
+  new ResizeObserver(need).observe(box); document.fonts && document.fonts.ready.then(() => { for (const e of tagPool.values()) e.w = 0; tick.w = 0; need(); });
+  setTimeout(() => { $('#hint').style.opacity = 0; }, 9000);
+
+  // 從網址的 # 或上次的狀態開始
+  function start(saved) {
+    const keep = ['disc', 'fmt', 'light', 'sample', 'tilt', 'slit', 'inc', 'expo', 'bug', 'color']; for (const k of keep) if (saved && k in saved && saved[k] !== 'mine') st[k] = saved[k]; if (saved && saved.goal) st.view = goal = saved.goal;
+    const v = Object.keys(HASH).find(k => HASH[k] === location.hash); if (v) st.view = goal = v; if (saved && saved.draft) $('#dlg-x').value = saved.draft; if (saved && saved.own) burnText(saved.own); need();
+  }
+  addEventListener('hashchange', () => { const v = Object.keys(HASH).find(k => HASH[k] === location.hash); if (v) travel(v); });
+  return { $, h, s, st, set, start, need, clamp, rad, lamCss, css, radios, ratio, snapshot: () => ({ ...st, goal, draft: $('#dlg-x').value, own: st.disc === 'mine' && disc.text || '' }), stage: () => stage, rest };
+})();
+
+/* =====================================================================
+   十、比較區、原理圖、自製尺寸圖
+   ===================================================================== */
+const LESSON = (() => {
+  const { $, h, s, set, clamp, rad, lamCss, radios, ratio } = UI;
+  const near = (e, f) => { const o = new IntersectionObserver(x => { if (x.some(v => v.isIntersecting)) { o.disconnect(); f(); } }, { rootMargin: '700px 0px' }); o.observe(e); };
+  const breathe = () => new Promise(r => setTimeout(r, 0));
+  // 依實際寬度重畫（文字才不會跟著圖縮小）
+  const onWidth = (host, f) => { let w = 0; new ResizeObserver(() => { const n = Math.round(host.clientWidth); if (n && n !== w) { w = n; f(n); } }).observe(host); };
+
+  /* ---------- 小圖：刻痕俯視、繞射圖 ---------- */
+  const PIT = '#17181c', METAL = '#c6c9ce';
+  // rows：每圈軌道的 0／1 序列；um：畫面寬度代表幾微米
+  function drawPits(c, rows, T, pitch, w, um) {
+    const W = c.width, H = c.height, k = W / um, g = c.getContext('2d'); g.fillStyle = METAL; g.fillRect(0, 0, W, H); g.fillStyle = PIT;
+    rows.forEach((lv, r) => { const y = (r + .5) * pitch * k, hh = w * k; if (y - hh > H) return; for (let i = 0; i < lv.length;) { if (!lv[i]) { i++; continue; } let j = i; while (j < lv.length && lv[j]) j++; const x0 = i * T * k, x1 = j * T * k; g.beginPath(); if (g.roundRect) g.roundRect(x0, y - hh / 2, x1 - x0, hh, Math.min(hh, x1 - x0) / 2); else g.rect(x0, y - hh / 2, x1 - x0, hh); g.fill(); i = j; } });
+  }
+  function drawMap(c, light, S, f = OPT.FORMATS.cd) { const n = c.width, white = light !== 'green', d = OPT.farfield(n, OPT.spectrum(light, false), f, S, white ? { gain: 1.1, du: .014 } : { gain: 5, du: .016, sv: .0048 }), g = c.getContext('2d'), im = g.createImageData(n, n); im.data.set(d); g.putImageData(im, 0, 0); }
+
+  /* ---------- 九片比較 ---------- */
+  function compare() {
+    const f = OPT.FORMATS.cd, jobs = [], host = $('#cards');
+    for (const [id, text] of TEXT.COMPARE) {
+      const d = DISCS.get(id), K = DISCS.KINDS[d.kind], a = h('canvas', { class: 'pits', width: 816, height: 240 }), b = h('canvas', { class: 'map', width: 230, height: 230 }), c = h('canvas', { class: 'map', width: 230, height: 230 });
+      host.append(h('article', { class: 'cd', style: `--c:${K.bg}` }, h('button', { type: 'button', class: 'pics', 'aria-label': `把「${d.name}」放進上面的模型`, onclick: () => { set({ disc: id, fmt: 'cd', view: 'dome' }); $('#lab').scrollIntoView(); $('#gl').focus({ preventScroll: true }); } }, a, b, c), h('h3', {}, h('i', { 'aria-hidden': 'true' }), d.name), h('p', {}, text)));
+      jobs.push(() => drawPits(a, DISCS.patch(d, 'cd', 40, 11.2).rows.map(r => r.lv.subarray(40)), f.T, f.pitch, f.w, 38), () => DISCS.psd(d), () => drawMap(b, 'green', DISCS.psd(d)), () => drawMap(c, 'sun', DISCS.psd(d)));
+    }
+    near(host, async () => { for (const j of jobs) { j(); await breathe(); } host.dataset.ready = '1'; });
+  }
+
+  /* ---------- 圖一：路程差 ---------- */
+  const row = (id, label, min, max, step, f, v) => { const out = h('output', { for: id }), inp = h('input', { type: 'range', id, min, max, step, value: v }); inp.addEventListener('input', () => f(+inp.value)); return { el: h('div', { class: 'sl' }, h('div', { class: 'row' }, h('label', { for: id }, label), out), inp), out, inp }; };
+  function path() {
+    const host = $('#path'), svg = s('svg', { class: 'night', role: 'img', 'aria-label': '兩條相鄰軌道反射的光，路程差等於軌道間隔乘以 sin 角度' }), res = h('p', { class: 'res', role: 'status' }), pick = h('div', { class: 'pick', role: 'radiogroup', 'aria-label': '光碟規格' }); let W = 600, a = 20, fmt = 'cd';
+    const sl = row('p-a', '光射出的角度', 0, 80, .5, v => { a = v; draw(); }, a), sync = radios(pick, 'pfmt', ['cd', 'dvd', 'bd'].map(k => [k, [TEXT.FMT[k].name]]), 'seg', () => fmt, v => { fmt = v; sync(); draw(); });
+    host.append(h('div', { class: 'row2' }, sl.el, pick), svg, res);
+    const t = (x, y, str, o = {}) => s('text', { x, y, 'font-size': 14, fill: '#fff', style: 'fill:' + (o.dim ? '#b4b4ba' : '#fff'), 'text-anchor': o.a || 'start' }, str), ln = (x1, y1, x2, y2, o = {}) => s('line', { x1, y1, x2, y2, stroke: '#fff', 'stroke-width': 1, ...o });
+    function draw() {
+      const d = OPT.FORMATS[fmt].pitch * 1000, k = clamp(W / 4600, .066, .128), diff = d * Math.sin(a * rad), GY = 208, x0 = Math.max(W * (W < 480 ? .22 : .27), 124), x1 = x0 + d * k, dx = Math.sin(a * rad), dy = -Math.cos(a * rad), art = [], R = Math.max(40, Math.min(168, (GY - 24) / -dy - diff * k, (W - 14 - x1) / Math.max(dx, .01)));   // 波畫多長：不超出圖框
+      let m = 0, lam = 550; for (let q = 1; q <= 4; q++) { const l = diff / q; if (l >= 380 && l <= 720) { m = q; lam = l; break; } } const col = m ? lamCss(lam, 3) : '#8f8f97';
+      // 光碟表面：兩條軌道
+      art.push(s('rect', { x: 0, y: GY, width: W, height: 14, fill: '#2b2b30' })); for (let i = -9; i < 24; i++) { const x = x0 + i * d * k; if (x > -10 && x < W + 10) art.push(s('rect', { x: x - Math.max(2, d * k * .12), y: GY - 3, width: Math.max(4, d * k * .24), height: 6, rx: 3, fill: i === 0 || i === 1 ? '#fff' : '#77777f' })); }
+      for (const x of [x0, x1]) art.push(ln(x, 14, x, GY - 8, { stroke: '#77777f', 'stroke-width': 1.5 }), s('path', { d: `M${x - 4} ${GY - 16}l4 8 4-8`, fill: 'none', stroke: '#77777f', 'stroke-width': 1.5 }));
+      const wave = x => { let p = ''; const L = R + (x === x0 ? diff * k : 0); for (let i = 0; i <= L; i += 2) { const y = 8 * Math.sin(2 * Math.PI * i / (lam * k)); p += (i ? 'L' : 'M') + (x + dx * i - dy * y).toFixed(1) + ' ' + (GY - 6 + dy * i + dx * y).toFixed(1); } return s('path', { d: p, fill: 'none', stroke: col, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }); };
+      art.push(wave(x0), wave(x1)); const F = [x0 + dx * diff * k, GY - 6 + dy * diff * k];
+      if (diff * k > 3) art.push(ln(x1, GY - 6, F[0], F[1], { stroke: '#fff', 'stroke-width': 1, 'stroke-dasharray': '4 3' }), ln(x0, GY - 6, F[0], F[1], { 'stroke-width': 4, 'stroke-linecap': 'round' }));
+      art.push(t(x0 - 12, GY - 26, diff < 30 ? '一樣遠' : `多走 ${Math.round(diff)} 奈米`, { a: 'end' }), ln(x0, GY + 24, x1, GY + 24), ln(x0, GY + 20, x0, GY + 28), ln(x1, GY + 20, x1, GY + 28), t(fmt === 'bd' ? x1 + 10 : (x0 + x1) / 2, GY + (fmt === 'bd' ? 29 : 43), `軌道間隔 ${num(d)} 奈米`, { a: fmt === 'bd' ? 'start' : 'middle' }));
+      // 標尺：路程差對到哪個顏色
+      const L = 96, X = v => L + v / 1600 * (W - L - 18), RY = GY + 80; art.push(t(14, RY - 8, '路程差對到哪個顏色'));
+      for (let q = 1; q <= 3; q++) { const y = RY + 4 + (q - 1) * 24, a0 = X(380 * q), a1 = X(Math.min(1600, 720 * q)), g = s('linearGradient', { id: 'pg' + q, gradientUnits: 'userSpaceOnUse', x1: X(380 * q), x2: X(720 * q) }); for (let i = 0; i <= 17; i++) g.append(s('stop', { offset: i / 17, 'stop-color': lamCss(380 + i * 20) })); art.push(g, t(14, y + 13, `${q} 個波長`, { dim: 1 }), s('rect', { x: L, y, width: W - L - 18, height: 16, fill: '#1c1c20' }), s('rect', { x: a0, y, width: a1 - a0, height: 16, fill: `url(#pg${q})` })); }
+      const end = RY + 4 + 64; if (d < 1600) art.push(s('rect', { x: X(d), y: RY + 2, width: W - 18 - X(d), height: end - RY, fill: '#0c0c0e', opacity: .82 }), t(Math.min(X(d) + 8, W - 128), RY + 43, '轉到底也到不了', { dim: 1 }));
+      art.push(ln(L, end + 4.5, W - 18, end + 4.5, { stroke: '#4a4a52' })); for (const v of W < 480 ? [0, 800, 1600] : [0, 400, 800, 1200, 1600]) art.push(s('text', { x: X(v), y: end + 21, 'font-size': 13, style: 'fill:#b4b4ba', 'text-anchor': v === 1600 ? 'end' : 'middle' }, num(v) + (v === 1600 ? ' 奈米' : '')));
+      art.push(ln(X(diff), RY - 1, X(diff), end + 5, { 'stroke-width': 3, stroke: '#0c0c0e' }), ln(X(diff), RY - 2, X(diff), end + 5, { 'stroke-width': 2 }), s('path', { d: `M${X(diff) - 6} ${RY - 8}h12l-6 7z`, fill: '#fff' }));
+      svg.setAttribute('viewBox', `0 0 ${W} ${end + 34}`); svg.replaceChildren(...art); sl.out.textContent = `${a}°`;
+      res.textContent = diff < 30 ? '兩道光走一樣遠，所有顏色都互相加強，這就是直接反射的白光。' : m ? `兩道光差 ${Math.round(diff)} 奈米，剛好是 ${Math.round(lam)} 奈米${TEXT.hue(lam)}的 ${m} 個波長。波峰對齊波峰，這個方向看到${TEXT.hue(lam)}。` : `兩道光差 ${Math.round(diff)} 奈米，沒有一種可見光的波長對得上。波峰對不齊，這個方向是暗的。`;
+    }
+    onWidth(host, w => { W = w; draw(); });
+  }
+  const num = n => n.toLocaleString('en-US');
+
+  /* ---------- 圖二：刻痕長短從一致到隨機 ---------- */
+  function mixFig() {
+    const host = $('#mix'), f = OPT.FORMATS.cd, a = h('canvas', { class: 'pits', width: 1000, height: 200 }), b = h('canvas', { class: 'map', role: 'img' }), c = h('canvas', { class: 'map', role: 'img' }), res = h('p', { class: 'res', role: 'status' }); let p = 0, raf = 0, timer = 0, table = null;
+    b.setAttribute('aria-label', '綠色雷射照出的圖案'); c.setAttribute('aria-label', '白光照出的圖案');
+    const sl = row('m-p', '長短有多亂', 0, 100, 1, v => { p = v / 100; if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(110); clearTimeout(timer); timer = setTimeout(() => draw(230), 140); }); }, 0);
+    host.append(sl.el, h('div', { class: 'ends', 'aria-hidden': 'true' }, h('span', {}, '每個一樣長'), h('span', {}, '像真正的光碟')), h('div', { class: 'mixpics', style: 'margin-top:12px' }, a, b, c), res);
+    // 真實光碟各種長度出現的比例（由「小星星」統計）
+    function weights() { const lv = DISCS.levels(DISCS.get('star'), 588 * 1200, 588 * 300), w = new Float64Array(12); let n = 1; for (let i = 1; i < lv.length; i++) if (lv[i] === lv[i - 1]) n++; else { w[Math.min(11, n)]++; n = 1; } const t = w.reduce((x, y) => x + y, 0), o = []; let q = 0; for (let k = 3; k <= 11; k++) { q += w[k] / t; o.push([q, k]); } return o; }
+    function make(len, seed) { let x = seed >>> 0 || 1; const rnd = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }, o = new Uint8Array(len); let i = Math.floor(rnd() * -12), v = 0; while (i < len) { const r1 = rnd(), r2 = rnd(), k = r1 < p ? (table.find(t => r2 < t[0]) || [1, 11])[1] : 6; for (let j = Math.max(0, i); j < Math.min(len, i + k); j++) o[j] = v; i += k; v ^= 1; } return o; }
+    function draw(n) {
+      table = table || weights(); drawPits(a, Array.from({ length: 6 }, (_, i) => make(180, 977 * (i + 3))), f.T, f.pitch, f.w, 46); const S = OPT.psd(make(2048 * 180, 4242));
+      for (const m of [b, c]) if (m.width !== n) m.width = m.height = n; drawMap(b, 'green', S); drawMap(c, 'sun', S); sl.out.textContent = `${Math.round(p * 100)}%`;
+      res.textContent = p < .02 ? '每 3.3 微米重複一次，兩側是清楚的彩虹（右圖）和亮線（左圖）。' : p < .5 ? '只要一部分長短不同，線就變粗、變淡，背景開始出現霧光。' : p < .9 ? '線幾乎看不見了，光散到各個方向。' : '長短完全照光碟的比例隨機排列，兩側只剩均勻的霧光。中間那排彩虹一直沒動。';
+    }
+    near(host, () => draw(230));
+  }
+
+  /* ---------- 圖三：代號與九種長度 ---------- */
+  function nine() {
+    const host = $('#nine'), code = CD.EFM[65].toString(2).padStart(14, '0'), T = OPT.FORMATS.cd.T, svg = s('svg', { role: 'img', 'aria-label': '字母 A 變成刻痕的過程，以及九種刻痕的長度' }); host.append(svg);
+    onWidth(host, W => {
+      const art = [], tx = (x, y, t, o = {}) => s('text', { x, y, 'font-size': o.f || 15, 'text-anchor': o.a || 'start', style: `fill:${o.c || '#fff'};font-weight:${o.w || 400}` + (o.mono ? ';font-family:Consolas,ui-monospace,monospace' : '') }, t), mono = '#fff', cw = Math.min(30, (W - 32) / 14), X = 16 + 0, H1 = 176;
+      art.push(s('rect', { x: 0, y: 0, width: W, height: H1, fill: '#0c0c0e' }), tx(X, 30, '字母 A　→　數字 65　→　14 格代號'));
+      for (let i = 0; i < 14; i++) art.push(tx(X + (i + .5) * cw, 74, code[i], { a: 'middle', f: 18, w: code[i] === '1' ? 700 : 400, c: code[i] === '1' ? '#fff' : '#8f8f97', mono: 1 }));
+      let y = 104, d = `M${X} ${y}`; for (let i = 0; i < 14; i++) if (code[i] === '1') { const n = y === 104 ? 128 : 104; art.push(s('line', { x1: X + i * cw, x2: X + i * cw, y1: 84, y2: 100, stroke: '#8f8f97' })); d += `H${X + i * cw}V${n}`; y = n; } d += `H${X + 14 * cw}`; art.push(s('path', { d, fill: 'none', stroke: mono, 'stroke-width': 2.5 }), tx(X, 158, '遇到 1 就切換一次：高的是平面，低的是刻痕', { f: 14, c: '#b4b4ba' }));
+      const two = W < 480 ? 1 : 1, rh = 30, y0 = H1 + 3, HH = 9 * rh + 24, k = Math.min(62, (W - 190) / 3.06); art.push(s('rect', { x: 0, y: y0, width: W, height: HH, fill: METAL }));
+      for (let n = 3; n <= 11; n++) { const cy = y0 + 12 + (n - 3 + .5) * rh, w = n * T * k, hh = Math.min(22, .5 * k); art.push(s('rect', { x: 16, y: cy - hh / 2, width: w, height: hh, rx: hh / 2, fill: PIT }), s('text', { x: 16 + 3.06 * k + 18, y: cy + 5, 'font-size': 15, style: 'fill:#17181c' }, `${n} 格，${(n * T).toFixed(2)} 微米`)); }
+      svg.setAttribute('viewBox', `0 0 ${W} ${y0 + HH}`); svg.replaceChildren(...art);
+    });
+  }
+
+  /* ---------- 自製分光鏡尺寸圖（公分）---------- */
+  function plan() {
+    const host = $('#plan'), svg = s('svg', { role: 'img', 'aria-label': '分光鏡側面圖：盒長 24 公分、高 10 公分，狹縫離盒底 4 公分，離光碟 18 公分，光碟和盒底夾 62 度，圓孔離狹縫 17 公分' }); host.append(svg);
+    onWidth(host, W => {
+      const small = W < 480, k = (W - (small ? 62 : 96)) / 26.5, ox = (small ? 44 : 62) + 13 * k, oy = 13.2 * k + 28, P = (x, y) => [ox + x * k, oy - y * k], art = [], ink = 'var(--ink)', dim = 'var(--ink2)', fs = small ? 13 : 15;
+      const ln = (a, b, o = {}) => s('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: ink, 'stroke-width': 2, 'stroke-linecap': 'round', ...o }), tx = (p, t, a = 'middle') => s('text', { x: p[0], y: p[1], 'font-size': fs, 'text-anchor': a }, t);
+      const measure = (a, b, t, off) => { const v = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...v), n = [-v[1] / l * 5, v[0] / l * 5], c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; art.push(ln(a, b, { stroke: dim, 'stroke-width': 1 }), ln([a[0] - n[0], a[1] - n[1]], [a[0] + n[0], a[1] + n[1]], { stroke: dim, 'stroke-width': 1 }), ln([b[0] - n[0], b[1] - n[1]], [b[0] + n[0], b[1] + n[1]], { stroke: dim, 'stroke-width': 1 }), tx([c[0] + off[0], c[1] + off[1]], t, off[2])); };
+      const A = 61.7 * rad, r = [Math.cos(A), Math.sin(A)], D = t => P(5 + r[0] * t, 4 + r[1] * t);
+      // 光：狹縫 → 光碟 → 圓孔
+      for (const [l, w] of [[430, 1], [470, 1], [510, 1], [550, 1], [585, 1], [610, 1], [650, 1]]) { const q = l / 1600 + Math.cos(A), n = Math.sqrt(1 - q * q), v = [Math.cos(A) * q - Math.sin(A) * n, Math.sin(A) * q + Math.cos(A) * n], R = 9.2 / v[1]; art.push(ln(P(5, 4), P(5 + v[0] * R, 4 + v[1] * R), { stroke: lamCss(l), 'stroke-width': Math.max(1.5, k * .11 * w) })); }
+      art.push(ln(P(-16, 4), P(5, 4), { stroke: '#e3a400', 'stroke-width': 3 }));
+      // 盒子
+      const wall = (a, b) => ln(P(...a), P(...b), { 'stroke-width': small ? 3 : 4, 'stroke-linecap': 'butt' }); art.push(wall([-13, 0], [11, 0]), wall([-13, 0], [-13, 3.75]), wall([-13, 4.25], [-13, 10]), wall([11, 0], [11, 10]), wall([-13, 10], [3, 10]), wall([5, 10], [7.6, 10]), wall([8.9, 10], [11, 10]), ln(P(3, 10), P(3, 12)), ln(P(5, 10), P(5, 12)));
+      art.push(ln(D(-2), D(10), { 'stroke-width': small ? 5 : 7, stroke: ink }), ln(D(-1.8), D(9.8), { 'stroke-width': small ? 1.5 : 2.5, stroke: 'var(--bg)' }));
+      const foot = P(5 - 4 / Math.tan(A), 0), R = 2.6 * k; art.push(ln(D(-2), foot, { 'stroke-width': 1, stroke: dim, 'stroke-dasharray': '4 3' }), s('path', { d: `M${foot[0] + R} ${foot[1]}A${R} ${R} 0 0 0 ${foot[0] + R * Math.cos(A)} ${foot[1] - R * Math.sin(A)}`, fill: 'none', stroke: dim }), tx([foot[0] + R + 6, foot[1] - 10], '62°', 'start'));
+      // 尺寸
+      measure(P(-13, -1.5), P(11, -1.5), '24 公分', [0, 20]); measure(P(-14.2, 0), P(-14.2, 4), '4', [-8, 5, 'end']); measure([ox + 11 * k + 14, oy], [ox + 11 * k + 14, oy - 10 * k], small ? '10' : '10', [10, 5, 'start']); measure(P(-13, 2.7), P(5, 2.7), '18 公分', [-20, 20]); measure(P(-13, 11.1), P(4, 11.1), '17 公分', [0, -9]);
+      art.push(tx(P(-13.6, 4.9), '狹縫', 'end'), tx([P(4, 0)[0], P(0, 13.2)[1] - 9], '圓孔，直徑 2 公分'), tx([D(8)[0] + 14, D(8)[1] + 2], '光碟片', 'start'));
+      svg.setAttribute('viewBox', `0 0 ${W} ${oy + 1.5 * k + 28}`); svg.replaceChildren(...art);
+    });
+  }
+  return { start() { compare(); path(); mixFig(); nine(); plan(); } };
+})();
+
+/* =====================================================================
+   十一、啟動
+   ===================================================================== */
+LESSON.start();
+window.claude?.hot?.snapshot?.(() => UI.snapshot());
+if (window.claude?.hot?.ready) window.claude.hot.ready(UI.start); else UI.start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
