@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>光碟分光鏡</title>
-<meta name="claude:search" content="互動式 3D 教學網頁：用光碟片當反射式繞射光柵做分光鏡，看光譜怎麼產生。光碟上刻的是真正編碼過的資料，可以換成音樂、無聲、文字檔、圖片、空白片或自己的檔案，比較不同刻痕讓光譜和霧光有什麼變化，也能換成 DVD 和藍光光碟、換太陽光、省電燈泡、LED、鈉燈、雷射等光源。畫面是黑色實驗台上的 3D 紙盒分光鏡，附原理互動圖和自製分光鏡的尺寸。">
+<meta name="claude:search" content="互動式 3D 教學網頁：用光碟片當反射式繞射光柵做分光鏡，看光譜怎麼產生。光碟可以轉動，邊轉邊從刻痕讀出音樂、文字和圖片，看彩虹會不會跟著動。光碟上刻的是真正編碼過的資料，可以換成音樂、無聲、文字檔、圖片、空白片或自己的檔案，比較不同刻痕讓光譜和霧光有什麼變化，也能換成 DVD 和藍光光碟、換太陽光、省電燈泡、LED、鈉燈、雷射等光源。畫面是黑色實驗台上的 3D 紙盒分光鏡，附原理互動圖和自製分光鏡的尺寸。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="用光碟片當反射式繞射光柵的 3D 分光鏡。光碟上刻的是真正編碼過的音樂、文字和圖片，換不同的資料，看彩虹和兩側的霧光怎麼變。免登入，離線也能用。">
+<meta name="description" content="用光碟片當反射式繞射光柵的 3D 分光鏡。光碟上刻的是真正編碼過的音樂、文字和圖片，換不同的資料，看彩虹和兩側的霧光怎麼變。光碟能轉動，邊轉邊把音樂播出來。免登入，離線也能用。">
 <meta property="og:title" content="光碟分光鏡">
 <meta property="og:description" content="把音樂、文字或圖片刻成光碟上的刻痕，再拿它當光柵，看光譜會不會跟著變。">
 <meta property="og:type" content="website">
@@ -87,6 +87,14 @@ canvas, svg { display: block; }
 .views { position: absolute; left: 10px; top: 10px; display: flex; gap: 1px; background: var(--tline); border: 1px solid var(--tline); }
 .views .seg { padding: 0 16px; font-size: 16px; background: rgb(12 12 14 / .82); }
 .views .seg:hover { background: var(--tray3); } .views .seg.on { background: #f4f4f2; }
+/* 轉動和讀取：讀取按鈕用這片光碟的顏色 */
+.deck { position: absolute; left: 10px; top: 62px; display: flex; gap: 1px; background: var(--tline); border: 1px solid var(--tline); }
+.deck button { min-height: 44px; padding: 0 16px; border: 0; background: rgb(12 12 14 / .82); color: var(--tink); font-size: 16px; font-weight: 500; white-space: nowrap; }
+.deck button:hover { background: var(--tray3); }
+.deck .play { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 122px; background: var(--c); color: var(--i); font-weight: 700; }
+.deck .play:hover { background: color-mix(in srgb, var(--c) 86%, #fff); }
+.deck .play:disabled { background: var(--tray3); color: var(--tink2); cursor: default; }
+.deck svg { width: 13px; height: 13px; fill: currentColor; flex: none; }
 .zoom { position: absolute; right: 10px; top: 10px; display: flex; gap: 1px; background: var(--tline); border: 1px solid var(--tline); }
 .zoom button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; padding: 0; background: rgb(12 12 14 / .82); }
 .zoom button:hover { background: var(--tray3); }
@@ -95,13 +103,14 @@ canvas, svg { display: block; }
 .inset:hover { border-color: #fff; }
 .inset span { position: absolute; left: 50%; bottom: calc(100% + 5px); transform: translateX(-50%); white-space: nowrap; font-size: 14px; font-weight: 500; line-height: 1.3; color: #fff; background: rgb(9 9 11 / .74); padding: 1px 7px 2px; }
 .hint { position: absolute; left: 238px; top: 21px; font-size: 14px; line-height: 1.4; color: var(--tink2); pointer-events: none; transition: opacity .4s; text-shadow: 0 0 4px #000; }
-.nogl { position: absolute; inset: 0; display: grid; place-content: center; padding: 60px 32px 24px; text-align: center; color: var(--tink2); }
-.reader { position: absolute; right: 12px; bottom: 12px; width: min(300px, calc(100% - 24px)); background: rgb(18 18 21); border: 1px solid var(--tline); padding: 10px; font-size: 15px; line-height: 1.55; }
-.reader .go { width: 100%; }
-.reader.idle { width: auto; padding: 0; border: 0; background: none; }
-.reader canvas { width: 100%; margin-top: 8px; image-rendering: pixelated; }
-.reader canvas.pix { width: 128px; height: 128px; margin-inline: auto; }
-.reader p { margin-top: 8px; } .reader .txt { max-height: 118px; overflow: auto; }
+.nogl { position: absolute; inset: 0; pointer-events: none; display: grid; align-content: center; padding: 24px 32px 24px 260px; color: var(--tink2); }
+.reader { position: absolute; left: 10px; top: 116px; width: min(224px, 58%); max-height: calc(100% - 126px); overflow: auto; background: rgb(18 18 21); border: 1px solid var(--tline); font-size: 15px; line-height: 1.55; }
+.reader .bar { display: flex; align-items: center; justify-content: space-between; padding-left: 12px; min-height: 40px; }
+.reader .bar button { width: 44px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; background: none; } .reader .bar button:hover { background: var(--tray3); }
+.reader .bar svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
+.reader .in { padding: 0 12px 11px; display: grid; gap: 8px; }
+.reader canvas { width: 100%; image-rendering: pixelated; } .reader canvas.pix { width: 128px; height: 128px; } .reader img { max-width: 100%; max-height: 150px; }
+.reader .txt { max-height: 142px; overflow: auto; } #reader-n { font-size: 14px; color: var(--tink2); }
 .go { min-height: 44px; padding: 6px 16px; border: 0; border-radius: 1px; background: #f4f4f2; color: #111; font-weight: 700; font-size: 16px; }
 .go:hover { background: #fff; } .go:disabled { background: var(--tray3); color: var(--tink2); cursor: default; }
 
@@ -113,7 +122,7 @@ canvas, svg { display: block; }
 .lamp.on { background: var(--tray3); box-shadow: inset 0 0 0 2px #fff; }
 
 /* 光譜條 */
-.strip { min-width: 0; min-height: 142px; }
+.strip { min-width: 0; min-height: 142px; container-type: inline-size; }
 .strip .cap { display: flex; justify-content: space-between; gap: 12px; }
 .strip .cap b { font-weight: 500; color: var(--tink); }
 .chart { position: relative; touch-action: pan-y; cursor: crosshair; margin-top: 2px; }
@@ -138,6 +147,10 @@ canvas, svg { display: block; }
 .chain li code { display: block; font: 500 15px/1.5 Consolas, ui-monospace, monospace; }
 .chain li .sw { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; border: 1px solid #fff; }
 .chain svg.wave { width: 100%; max-width: 300px; }
+@container (max-width: 660px) {   /* 太窄就把代號移到第二排，並保留固定高度，光碟轉動時下面的內容才不會跳 */
+  .chain ol { flex-wrap: wrap; align-content: flex-start; row-gap: 6px; min-height: 146px; }
+  .chain li { padding-right: 10px; } .chain li:first-child { flex-grow: 1.4; } .chain li + li { padding-left: 10px; } .chain li.wide { flex: 1 1 100%; padding: 0; border: 0; }
+}
 
 /* 說明小冊 */
 .book { background: var(--book); color: var(--ink); display: flex; flex-direction: column; padding: 20px 20px 18px; min-width: 0; }
@@ -231,10 +244,12 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   .spines { grid-template-columns: 1fr 1fr; gap: 4px; } .spine { margin-right: 0; min-height: 44px; padding: 0 8px 0 17px; } .spine:hover { margin-right: 0; } .own { margin-right: 0; }
   .views .seg { padding: 0 12px; } .zoom button:nth-child(-n+2) { display: none; }
   .tags span { font-size: 14px; } .hint { display: none; }
-  .chain { grid-template-columns: 1fr 1fr; gap: 10px; } .chain .step { order: 2; } .chain ol { grid-column: 1 / -1; flex-direction: column; gap: 8px; }
-  .chain li, .chain li:first-child, .chain li + li { padding: 0; border: 0; flex: none; }
+  .chain { grid-template-columns: 1fr 1fr; gap: 10px; } .chain .step { order: 2; } .chain ol { grid-column: 1 / -1; }
   .part { padding: 52px 16px 0; } .cards { grid-template-columns: minmax(0, 1fr); gap: 24px; } .cd .pics { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cd .pits { grid-column: auto; aspect-ratio: 1; object-fit: cover; object-position: 0 50%; }
-  .reader { width: min(210px, calc(100% - 24px)); font-size: 14px; right: 8px; bottom: 8px; padding: 8px; } .reader.idle { width: auto; padding: 0; }
+  .nogl { padding: 16px 16px 0; align-content: start; }
+  .deck { left: 8px; top: auto; bottom: 8px; } .deck button { padding: 0 11px; font-size: 15px; } .deck .play { min-width: 98px; gap: 6px; }
+  .reader { left: 8px; top: auto; bottom: 60px; width: min(232px, 51%); max-height: calc(100% - 122px); font-size: 14px; } .reader .bar { padding-left: 9px; min-height: 36px; } .reader .bar button { height: 36px; } .reader .in { padding: 0 9px 8px; gap: 6px; } #reader-n { font-size: 13px; }
+  .reader canvas.pix { width: 96px; height: 96px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 </style>
@@ -258,18 +273,22 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
     </section>
 
     <section class="stage" id="stage" aria-label="3D 模型">
-      <canvas id="gl" tabindex="0" role="img" aria-label="可以轉動的 3D 模型。方向鍵轉動，加減號縮放，0 回到原位。"></canvas>
+      <canvas id="gl" tabindex="0" role="img" aria-label="3D 模型。方向鍵換角度，加減號縮放，0 回到原位。"></canvas>
       <svg class="lines" id="lines" aria-hidden="true"></svg>
       <div class="tags" id="tags" aria-hidden="true"></div>
       <div class="views" id="views" role="radiogroup" aria-label="觀看方式"></div>
+      <div class="deck" id="deck" role="group" aria-label="轉動和讀取光碟"><button type="button" class="play" id="play"></button><button type="button" id="turn">轉動光碟</button></div>
       <div class="zoom">
         <button type="button" id="zin" aria-label="拉近" title="拉近"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button>
         <button type="button" id="zout" aria-label="拉遠" title="拉遠"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
         <button type="button" id="zfit" aria-label="回到原位" title="回到原位"><svg viewBox="0 0 20 20"><path d="M4.5 8.5a6 6 0 1 1-.4 3.6M4 4v4.6h4.6"/></svg></button>
       </div>
       <button type="button" class="inset" id="inset" aria-pressed="false"><span id="inset-t"></span></button>
-      <div class="reader idle" id="reader" hidden></div>
-      <p class="hint" id="hint">按住拖曳可以轉動</p>
+      <section class="reader" id="reader" aria-labelledby="reader-t" hidden>
+        <div class="bar"><h2 class="cap" id="reader-t"></h2><button type="button" id="shut" aria-label="收起" title="收起"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
+        <div class="in"><div id="reader-b"></div><p id="reader-n" role="status"></p></div>
+      </section>
+      <p class="hint" id="hint">按住拖曳可以換角度看</p>
       <p class="nogl" id="nogl" hidden>這個瀏覽器沒有開啟 WebGL2，3D 模型顯示不出來。換用新版的 Chrome、Edge、Safari 或 Firefox 就看得到；下面的光譜、比較圖和原理圖仍然可以使用。</p>
     </section>
 
@@ -326,6 +345,16 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
     </div>
     <div class="draw" id="nine"></div>
   </article>
+
+  <article class="fig" id="fig-read">
+    <div class="words">
+      <h3>光碟要轉，資料才讀得出來</h3>
+      <p>讀取雷射停在原地。光碟一轉，刻痕就一個一個從它下面通過，反射光時強時弱。光碟機找出亮暗交換的位置，把那一格記成 1，其他記成 0，再查表換回數字。</p>
+      <p>轉得愈快，每秒讀到的資料愈多。播放音樂要配合固定的節奏：讀內圈時每分鐘大約 500 圈；外圈一圈比較長，慢到 200 圈左右就夠。電腦讀檔案不必配合節奏，快的光碟機每分鐘超過一萬圈。</p>
+      <p>彩虹不受轉動影響。軌道是繞著圓心的圓，轉到哪裡，光照到的軌道間隔和方向都一樣。</p>
+    </div>
+    <div class="draw" id="read"></div>
+  </article>
 </section>
 
 <section class="part" id="make">
@@ -348,7 +377,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   <div class="two">
     <div><h3>照規格算出來的</h3>
       <ul>
-        <li>音樂片和資料片的刻痕，是把真正的聲音、文字、圖片照光碟規格書（ECMA-130）編碼得到的，包含糾錯碼、攪亂和 14 格編碼。「從刻痕讀回資料」是倒過來解碼，不是播放原檔。</li>
+        <li>音樂片和資料片的刻痕，是把真正的聲音、文字、圖片照光碟規格書（ECMA-130）編碼得到的，包含糾錯碼、攪亂和 14 格編碼。播放和讀出的內容是把刻痕倒過來解碼得到的，不是原來的檔案。</li>
         <li>彩虹和霧光都由軌道間隔、刻痕寬度、深度和那一串刻痕的排列計算出來，沒有另外畫圖案。</li>
         <li>CD 的軌道間隔取 1.6 微米，DVD 取 0.74 微米，藍光光碟取 0.32 微米。</li>
       </ul></div>
@@ -360,6 +389,9 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
         <li>各圈軌道的刻痕當作彼此無關，也沒有計算光的偏振，所以亮度是近似值。</li>
         <li>光源和葉綠素的光譜是照典型數值畫出的近似曲線，不是實測。螢幕也顯示不出純光譜色，實際看到的顏色會更鮮豔。</li>
         <li>3D 模型裡的光束加了一點「灰塵」才看得見，明暗也調整過。</li>
+        <li>轉速照離圓心 4 公分的地方計算，CD 每分鐘 286 圈。刻痕的畫面放慢 4 萬倍，所以和聽到的聲音不是同一個瞬間。</li>
+        <li>CD 的讀取雷射其實是眼睛看不到的紅外線，這裡畫成紅點。紅色膠帶是為了看出光碟在轉才畫的，不要真的貼在光碟上放進光碟機。</li>
+        <li>真的用雷射照光碟，霧光裡有許多細小的亮點，光碟一轉就會閃動。這裡只畫平均的亮度。</li>
       </ul></div>
   </div>
 </section>
@@ -1083,17 +1115,24 @@ float gs(float x,float s){ return exp(-x*x/(2.*s*s))/(2.5066*s); }`;
 vec3 gam(vec3 x){ return mix(12.92*x,1.055*pow(max(x,1e-6),vec3(1./2.4))-.055,step(.0031308,x)); }
 vec3 tone(vec3 c){ c=max(c,0.); float m=max(max(c.r,c.g),max(c.b,1e-9)),k=3.*(1.-exp(-m/2.4))/m,w=.5*(1.-exp(-max(m-5.,0.)/40.)); return gam(1.-exp(-c*k)*(1.-w)); }`;
 
+  // 貼在光碟上的紅色膠帶，從內圈到外圈。uSpin = (膠帶轉到的角度, 這一格畫面轉過的角度, 濃淡)；轉得快時沿著圓周糊開
+  const MARK = `
+uniform vec3 uSpin;
+float mark(float r,float th,float px){ if(uSpin.z<=0.) return 0.; float e=smoothstep(2.5-px,2.5+px,r)*(1.-smoothstep(5.7-px,5.7+px,r));
+  float hw=.18/r,b=max(uSpin.y*.5,px/r),a=mod(th-uSpin.x+3.14159265,6.2831853)-3.14159265,s=0.; for(int i=-1;i<=1;i++){ float c=a+float(i)*6.2831853; s+=max(0.,min(c+b,hw)-max(c-b,-hw)); }
+  return uSpin.z*e*min(s/(2.*b),1.); }`;
+
   const VS = `in vec3 aP,aN,aC; in vec4 aM; uniform mat4 uVP,uM; out vec3 vP,vN,vC,vL; out vec4 vM;
 void main(){ vec4 w=uM*vec4(aP,1.); vP=w.xyz; vN=mat3(uM)*aN; vC=aC; vM=aM; vL=aP; gl_Position=uVP*w; }`;
   const QUAD = `out vec2 vUv; uniform vec2 uFlip; void main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); vUv=p*.5+.5; gl_Position=vec4(p,0.,1.); }`;
 
   // 一般物件：紙箱、桌面、燈具、細菌
   const STD = `in vec3 vP,vN,vC,vL; in vec4 vM; out vec4 o;
-uniform vec3 uEye,uKey,uKeyC,uLampP,uLampC,uBg,uH,uNd,uRd,uZero,uEmit; uniform mat4 uSh; uniform sampler2DShadow uShadow; uniform float uShOn,uGain,uFar,uAlpha;
+uniform vec3 uEye,uKey,uKeyC,uLampP,uLampC,uBg,uH,uNd,uRd,uZero,uEmit; uniform mat4 uSh; uniform sampler2DShadow uShadow; uniform float uShOn,uGain,uFar,uAlpha,uClip;
 ${OPT_GL}${TONE}
 float shade(vec3 p,vec3 n){ if(uShOn<.5) return 1.; vec3 s=(uSh*vec4(p+n*.09,1.)).xyz*.5+.5; if(any(lessThan(s,vec3(0.)))||any(greaterThan(s,vec3(1.)))) return 1.;
   float a=0.; for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) a+=texture(uShadow,vec3(s.xy+vec2(i,j)*1.3/2048.,s.z-.0012)); return a/9.; }
-void main(){
+void main(){ if(uClip>0.&&abs(vP.x)>uClip) discard;
   vec3 V=normalize(uEye-vP),N=normalize(vN); if(dot(N,V)<0.) N=-N;
   float nl=max(dot(N,uKey),0.),sh=shade(vP,N),fl=vM.w;
   vec3 c=vC*(mix(vec3(.05,.047,.045),vec3(.13,.14,.16),N.y*.5+.5)+uKeyC*nl*sh);
@@ -1111,10 +1150,10 @@ void main(){
 
   // 光碟片：反射面用同一套查表，隨視角與燈光出現彩虹
   const DISC = `in vec3 vP,vN,vC,vL; in vec4 vM; out vec4 o; uniform mat4 uM;
-uniform vec3 uEye,uKey,uKeyP,uKeyC,uTintC,uSrc,uH,uRd; uniform vec2 uHit; uniform float uDim; uniform sampler2D uSpecW,uHazeW;
-${OPT_GL}${TONE}
+uniform vec3 uEye,uKey,uKeyP,uKeyC,uTintC,uSrc,uH,uRd; uniform vec2 uHit; uniform float uDim; uniform vec4 uHead; uniform vec3 uHeadC; uniform sampler2D uSpecW,uHazeW;
+${OPT_GL}${TONE}${MARK}
 vec3 env(vec3 d){ return mix(vec3(.012,.012,.014),vec3(.16,.17,.19),smoothstep(-.15,.95,d.y))+vec3(1.,.97,.93)*smoothstep(.93,.99,dot(d,uKey))*1.1; }
-void main(){ float r=length(vL.xz); vec3 V=normalize(uEye-vP),N=normalize(vN);
+void main(){ float r=length(vL.xz),px=length(fwidth(vL.xz))*.5; vec3 V=normalize(uEye-vP),N=normalize(vN);
   if(vM.x>.5){ o=vec4(tone(vC*(.25+.6*max(dot(N,uKey),0.))),vM.x>1.5?.55:1.); return; }
   vec3 R=normalize(mat3(uM)*vec3(vL.x/r,0.,vL.z/r)),T=cross(N,R),c; float al=1.;
   vec3 rf=reflect(-V,N); float fr=.04+.96*pow(1.-max(dot(N,V),0.),5.);
@@ -1125,6 +1164,8 @@ void main(){ float r=length(vL.xz); vec3 V=normalize(uEye-vP),N=normalize(vN);
     c*=smoothstep(5.86,5.83,r)*smoothstep(2.25,2.28,r)*(1.-.25*smoothstep(.03,.0,abs(r-2.36)));
   } else { al=.34; c=env(rf)*.5+vec3(.05); float g=smoothstep(.09,.0,abs(r-1.72))+.8*smoothstep(.05,.0,abs(r-.80))+.5*smoothstep(.05,0.,abs(r-2.2)); c+=vec3(.22)*g; al+=.4*g; }
   c+=env(rf)*fr*.5;
+  { float k=mark(r,atan(vL.z,vL.x),px); c=mix(c,vec3(.80,.030,.024)*(.20+.85*max(dot(N,uKey),0.))*mix(uDim,1.,.5),k); al=mix(al,1.,k); }
+  if(uHead.w>0.){ vec2 h=vL.xz-uHead.xy; float q=dot(h,h); c+=uHeadC*(exp(-q/.012)*4.+exp(-q/.16)*.5)*uHead.w; }   // 讀取雷射
   if(uHit.x>.5&&uHit.x<1.5){ float s=dot(vP-uH,uRd); c+=uSrc*exp(-s*s/(2.*uHit.y*uHit.y))*smoothstep(1.62,1.46,abs(vP.z))*1.6; }
   if(uHit.x>1.5){ float q=dot(vP.xz,vP.xz); c+=uSrc*(exp(-q/.05)*3.+exp(-q/.6)*.12); }
   o=vec4(tone(c),al); }`;
@@ -1161,15 +1202,16 @@ void main(){ vec2 n=vUv*2.-1.; vec4 a=uIVP*vec4(n,-1.,1.),b=uIVP*vec4(n,1.,1.); 
   const COPY = `in vec2 vUv; out vec4 o; uniform sampler2D uImg; void main(){ o=vec4(texture(uImg,vUv).rgb,1.); }`;
 
   // 從觀察孔看進去：逐點算光碟上每個位置送進眼睛的顏色
-  const PEEP = `in vec2 vUv; out vec4 o; uniform sampler2D uGlow; uniform vec3 uE,uF,uRt,uUp,uNd,uC,uZero,uSrc; uniform float uTan,uK,uHk;
-${OPT_GL}${TONE}
-void main(){ vec2 p=vUv*2.-1.; float rr=length(p); if(rr>1.) discard;
+  const PEEP = `in vec2 vUv; out vec4 o; uniform sampler2D uGlow; uniform vec3 uE,uF,uRt,uUp,uNd,uRd,uC,uZero,uSrc; uniform float uTan,uK,uHk;
+${OPT_GL}${TONE}${MARK}
+void main(){ vec2 p=vUv*2.-1.; float rr=length(p),pw=fwidth(vUv.x); if(rr>1.) discard;
   vec3 d=normalize(uF+(p.x*uRt+p.y*uUp)*uTan),c=vec3(.0035); float dn=dot(d,uNd),t=dot(uC-uE,uNd)/dn;
   if(dn<0.&&t>0.){ vec3 P=uE+d*t,q=P-uC; float r=length(q); if(r<6.){ c=vec3(.007);
     if(r>2.28&&r<5.86){ vec3 R=q/r,T=cross(uNd,R),V=-d,s0=vec3(-13.,4.,0.)-P; float vt=dot(V,T),D=length(s0),z=0.; if(abs(T.z)>.05){ for(int i=0;i<4;i++){ z=(-vt*D-dot(s0,T))/T.z; D=length(s0+vec3(0.,0.,clamp(z,-9.,9.))); }
         float cov=smoothstep(1.62,1.46,abs(z)); vec3 L=(s0+vec3(0.,0.,z))/D; float u=dot(L+V,R); c+=((row(uSpec,u)+row(uGlow,u)*.22)*uK+uZero*exp(-u*u/(2.*.0035*.0035))*3.)*cov; }
       vec3 L=normalize(s0); c+=hz(uHaze,dot(L+V,R),dot(L+V,T))*uHk; c*=smoothstep(5.86,5.8,r)*smoothstep(2.28,2.34,r);
-    } else c=vec3(.012)+uSrc*.004; } }
+    } else c=vec3(.012)+uSrc*.004;
+    c=mix(c,vec3(.030,.0022,.0018),mark(r,atan(q.z,dot(q,uRd)),pw*uTan*t)); } }
   o=vec4(tone(c)*smoothstep(1.,.965,rr),1.); }`;
 
   // 半球罩：每一點收到「從光點往這個方向」的光
@@ -1195,11 +1237,11 @@ void main(){ vec2 p=vUv*2.-1.; float r=length(p); if(r>1.) discard; vec3 V=vec3(
   vec3 c=row(uSpec,u)*gs(v,uSv)+hzA(uHaze,u,v)*uHaz+uZero*exp(-r2/(2.*.016*.016))/(6.2832*.016*.016); o=vec4(tone(c*uExpo),1.); }`;
 
   // 刻痕：在薄薄一層高度裡逐步找交點。座標單位是微米，x 沿軌道、z 沿半徑
-  const PITS = `in vec3 vP,vN,vC,vL; in vec4 vM; out vec4 o; uniform vec3 uEye,uAcc,uTcA,uTcB,uMetal; uniform sampler2D uTex; uniform vec4 uG,uB,uSel,uRun,uBug,uSpot; uniform vec2 uTexN; uniform float uTint,uPxK;
+  const PITS = `in vec3 vP,vN,vC,vL; in vec4 vM; out vec4 o; uniform vec3 uEye,uAcc,uTcA,uTcB,uMetal; uniform sampler2D uTex; uniform vec4 uG,uB,uSel,uRun,uBug,uSpot; uniform vec3 uSpotC; uniform vec2 uTexN; uniform float uTint,uPxK,uOff;
 ${TONE}
 float runLen,W;
-float sd(vec2 p){ float k=(p.y+uB.y)/uG.y,ki=clamp(floor(k),0.,uB.w-1.),z=(k-ki-.5)*uG.y,b=(p.x+uB.x)/uG.x,bi=clamp(floor(b),0.,uTexN.x-1.);
-  vec4 t=floor(texelFetch(uTex,ivec2(int(bi),int(ki)),0)*255.+.5); float r=uG.z*.5,xs=(bi-t.r)*uG.x-uB.x,xe=(bi+t.g+1.)*uG.x-uB.x; runLen=t.a;
+float sd(vec2 p){ float k=(p.y+uB.y)/uG.y,ki=clamp(floor(k),0.,uB.w-1.),z=(k-ki-.5)*uG.y,b=(p.x+uB.x+uOff)/uG.x,bi=clamp(floor(b),0.,uTexN.x-1.);
+  vec4 t=floor(texelFetch(uTex,ivec2(int(bi),int(ki)),0)*255.+.5); float r=uG.z*.5,xs=(bi-t.r)*uG.x-uB.x-uOff,xe=(bi+t.g+1.)*uG.x-uB.x-uOff; runLen=t.a;
   if(t.b>127.){ float a=min(xs+r,(xs+xe)*.5),c=max(xe-r,(xs+xe)*.5); return length(vec2(p.x-clamp(p.x,a,c),z))-r; }
   return min(length(vec2(p.x-(xs-r),z)),length(vec2(p.x-(xe+r),z)))-r; }
 float hgt(vec2 p){ return -uG.w*smoothstep(0.,1.,clamp(-sd(p)/W,0.,1.)); }
@@ -1218,7 +1260,7 @@ void main(){ vec3 rd=normalize(vP-uEye),p=vP,c; float px=length(vP-uEye)*uPxK; W
   if(uBug.w>.5){ vec2 bp=q.xz-uBug.xy-vec2(.25,-.12),ax=vec2(cos(uBug.z),sin(uBug.z)); float l=clamp(dot(bp,ax),-.7,.7); c*=1.-.72*exp(-pow(length(bp-ax*l)/.52,2.)*1.1); }
   if(uSel.w>.5){ float zz=abs(q.z-uSel.z),hw=uG.y*.43; if(zz<hw+px&&q.x>uSel.x-px&&q.x<uSel.y+px){ float ed=max(max(zz-hw,uSel.x-q.x),q.x-uSel.y); c=mix(c,uAcc*(.30+env*.9),.42*smoothstep(px,-px,ed)); c=mix(c,uAcc*1.4,smoothstep(px*2.2,px*1.,abs(ed+px))); } }
   if(uRun.w>.5&&abs(q.z-uRun.z)<uG.y*.5&&q.x>uRun.x&&q.x<uRun.y) c=mix(c,uAcc*1.2,.55*ins);
-  if(uSpot.w>0.){ vec2 k=q.xz-uSpot.xy; float g=exp(-dot(k,k)/(2.*uSpot.z*uSpot.z)); c+=vec3(1.5,.10,.06)*g*uSpot.w*(.35+env)*mix(1.,.45,in0); }
+  if(uSpot.w>0.){ vec2 k=q.xz-uSpot.xy; float g=exp(-dot(k,k)/(2.*uSpot.z*uSpot.z)); c+=uSpotC*g*uSpot.w*(.35+env)*mix(1.,.30,in0); }
   float ed=min(uB.x-abs(q.x),uB.y-abs(q.z)); c+=vec3(.35)*smoothstep(px*1.6,0.,ed);
   o=vec4(tone(c),1.); }`;
   return { VS, QUAD, STD, DEPTH, DISC, VOL, COPY, PEEP, DOME, FAN, MAP, PITS };
@@ -1368,9 +1410,10 @@ const STAGE = (() => {
       view: 'scope', bg: [.040, .040, .046], tilt: 61.7, light: 'sun', sample: false, slit: .3, incidence: 0, expo: 1, d: 1600,
       src: [1, 1, 1], srcF: [1, 1, 1], zero: [1, 1, 1], volGain: 1, tint: [1, 1, 1], bug: true, color: 0, acc: [1, .2, .2], ca: [1, .66, .08], cb: [.42, 0, .20],
       geom: { T: .2777, pitch: 1.6, w: .5, h: .11, X: 22, Z: 19.2, tracks: 24, cols: 158, thick: 3 }, sel: null, run: null, spot: null, inset: null,
+      spin: [0, 0, 0], head: [0, 0, 0, 0], beamC: [1.5, .10, .06], shift: 0, bugX: null,   // 光碟轉動：膠帶、讀取雷射、刻痕捲了多少微米、細菌的位置
       cam: { scope: { yaw: -.44, pitch: .30, dist: 62, target: [-6.6, 5.4, 0], asp: 1.55 }, pits: { yaw: -.42, pitch: .80, dist: 101, target: [0, 0, 1.6], asp: 1.5 }, dome: { yaw: -.32, pitch: .40, dist: 60, target: [0, 5.2, 0], asp: 1.25 } }
     };
-    let W = 1, Hh = 1, shadowKey = '';
+    let W = 1, Hh = 1, shadowKey = '', volKey = '', ver = 0;
 
     const discFrame = () => { const a = s.tilt * Math.PI / 180, r = [Math.cos(a), Math.sin(a), 0], n = [-Math.sin(a), Math.cos(a), 0]; return { r, n, foot: 3.65 / Math.sin(a), C: add(H, mul(r, RH)) }; };
     function camera(v = s.view) {
@@ -1395,33 +1438,35 @@ const STAGE = (() => {
         gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, Hh);
       }
       const lc = mul(s.src, L.power * .55);
-      P.std.use({ ...optU(), uVP: vp, uM: ID, uEye: eye, uKey: KEY, uKeyC: [1.05, 1.0, .94], uSh: Lvp, uShadow: 5, uShOn: 1, uLampP: L.pos, uLampC: lc, uBg: s.bg, uFar: 80, uH: H, uNd: D.n, uRd: D.r, uGain: 5 * s.volGain, uEmit: [1, 1, 1], uAlpha: 1 });
+      P.std.use({ ...optU(), uVP: vp, uM: ID, uEye: eye, uKey: KEY, uKeyC: [1.05, 1.0, .94], uSh: Lvp, uShadow: 5, uShOn: 1, uLampP: L.pos, uLampC: lc, uBg: s.bg, uFar: 80, uH: H, uNd: D.n, uRd: D.r, uGain: 5 * s.volGain, uEmit: [1, 1, 1], uAlpha: 1, uClip: 0 });
       m.table.draw(); solids(P.std); P.std.set({ uM: ID, uEmit: s.srcF }); m.slit.draw(); P.std.set({ uEmit: [1, 1, 1] });
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       drawDisc(vp, eye, Mdisc, [1, .07 + s.slit * .05], D.r, 1);
       if (s.sample) { P.std.use({ uM: ID, uAlpha: .72 }); m.cLiquid.draw(); P.std.set({ uAlpha: .22 }); m.cGlass.draw(); P.std.set({ uAlpha: 1 }); }
-      // 光路：半解析度計算後疊上
-      const vw = Math.max(1, W >> 1), vh = Math.max(1, Hh >> 1);
-      if (vw !== volW || vh !== volH) { volW = vw; volH = vh; upload('vol', vw, vh, null, [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE]); gl.bindFramebuffer(gl.FRAMEBUFFER, volFb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex.vol, 0); }
+      // 光路：半解析度計算後疊上。光碟轉動不影響光路，視角和光源沒變就沿用上一格的結果
+      const vw = Math.max(1, W >> 1), vh = Math.max(1, Hh >> 1), vk = [W, Hh, ver, s.tilt, s.slit, s.sample, s.volGain, ...vp].join();
+      if (vk !== volKey) {
+      volKey = vk; if (vw !== volW || vh !== volH) { volW = vw; volH = vh; upload('vol', vw, vh, null, [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE]); gl.bindFramebuffer(gl.FRAMEBUFFER, volFb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex.vol, 0); }
       gl.activeTexture(gl.TEXTURE0 + UNIT.vol); gl.bindTexture(gl.TEXTURE_2D, null);
       gl.bindFramebuffer(gl.FRAMEBUFFER, volFb); gl.viewport(0, 0, vw, vh); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(emptyVao);
-      const g = s.volGain, k = x => mul(x, 1);
-      P.vol.use({ ...optU(), uIVP: inverse(vp), uEye: eye, uNd: D.n, uRd: D.r, uSrc: k(s.src), uSrcF: k(s.srcF), uZero: k(s.zero), uLampP: L.pos, uLamp: L.lamp, uSlit: s.slit, uFoot: D.foot, uOut: 1, uSampleX: s.sample ? -17 : 99, uVG: g });
+      P.vol.use({ ...optU(), uIVP: inverse(vp), uEye: eye, uNd: D.n, uRd: D.r, uSrc: s.src, uSrcF: s.srcF, uZero: s.zero, uLampP: L.pos, uLamp: L.lamp, uSlit: s.slit, uFoot: D.foot, uOut: 1, uSampleX: s.sample ? -17 : 99 });
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, Hh); gl.activeTexture(gl.TEXTURE0 + UNIT.vol); gl.bindTexture(gl.TEXTURE_2D, tex.vol);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, Hh);
+      }
+      gl.activeTexture(gl.TEXTURE0 + UNIT.vol); gl.bindTexture(gl.TEXTURE_2D, tex.vol); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(emptyVao);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR); P.copy.use({ uImg: UNIT.vol }); gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (s.inset) {
-        inset(() => { const F = norm(sub(H, EYE)), Rt = [F[1], -F[0], 0]; P.peep.use({ ...optU(), uSpec: UNIT.eye, uGlow: UNIT.fan, uE: EYE, uF: F, uRt: Rt, uUp: [0, 0, 1], uNd: D.n, uC: D.C, uTan: .185, uK: s.eyeGain, uHk: s.eyeHaze }); });
+        inset(() => { const F = norm(sub(H, EYE)), Rt = [F[1], -F[0], 0]; P.peep.use({ ...optU(), uSpec: UNIT.eye, uGlow: UNIT.fan, uE: EYE, uF: F, uRt: Rt, uUp: [0, 0, 1], uNd: D.n, uRd: D.r, uC: D.C, uSpin: s.spin, uTan: .185, uK: s.eyeGain, uHk: s.eyeHaze }); });
       }
       gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST);
     }
     function inset(setup) { const r = s.inset; gl.viewport(r.x, r.y, r.w, r.h); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(emptyVao); setup(); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.viewport(0, 0, W, Hh); gl.enable(gl.DEPTH_TEST); }
     function drawDisc(vp, eye, Mm, hit, rd, dim) {
-      P.disc.use({ ...optU(), uSpec: UNIT.fan, uSpecW: UNIT.white, uHazeW: UNIT.hazeW, uVP: vp, uM: Mm, uEye: eye, uKey: KEY, uKeyP: mul(KEY, 48), uKeyC: [1.05, 1.0, .94], uTintC: s.tint, uSrc: s.srcF, uH: H, uRd: rd, uHit: hit, uDim: dim }); m.disc.draw();
+      P.disc.use({ ...optU(), uSpec: UNIT.fan, uSpecW: UNIT.white, uHazeW: UNIT.hazeW, uVP: vp, uM: Mm, uEye: eye, uKey: KEY, uKeyP: mul(KEY, 48), uKeyC: [1.05, 1.0, .94], uTintC: s.tint, uSrc: s.srcF, uH: H, uRd: rd, uHit: hit, uDim: dim, uSpin: s.spin, uHead: s.head, uHeadC: s.beamC }); m.disc.draw();
     }
     function drawDome() {
       const { eye, vp } = camera(), a = s.incidence * Math.PI / 180, L = [-Math.sin(a), Math.cos(a), 0], Ms = basis([1, 0, 0], [0, 1, 0], [0, 0, 1], [0, -.75, 0]);
-      P.std.use({ ...optU(), uVP: vp, uM: Ms, uEye: eye, uKey: KEY, uKeyC: [.55, .53, .5], uShadow: 5, uShOn: 0, uSh: ID, uLampP: [0, 8, 0], uLampC: mul(s.src, .25), uBg: s.bg, uFar: 100, uGain: 0, uEmit: [1, 1, 1], uAlpha: 1, uH: H, uNd: [0, 1, 0], uRd: [1, 0, 0] });
+      P.std.use({ ...optU(), uVP: vp, uM: Ms, uEye: eye, uKey: KEY, uKeyC: [.55, .53, .5], uShadow: 5, uShOn: 0, uSh: ID, uLampP: [0, 8, 0], uLampC: mul(s.src, .25), uBg: s.bg, uFar: 100, uGain: 0, uEmit: [1, 1, 1], uAlpha: 1, uClip: 0, uH: H, uNd: [0, 1, 0], uRd: [1, 0, 0] });
       m.table.draw(); P.std.set({ uM: ID }); m.base.draw();
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); drawDisc(vp, eye, basis([1, 0, 0], [0, 1, 0], [0, 0, 1], [-4, 0, 0]), [2, 0], [1, 0, 0], .55);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR); gl.depthMask(false);
@@ -1432,27 +1477,27 @@ const STAGE = (() => {
       if (s.inset) inset(() => P.map.use({ ...optU(), uSpec: UNIT.map, uL: L, uExpo: s.expo * s.mapGain, uHaz: 1, uSv: s.laser ? .0045 : .013 }));
     }
     function drawPits() {
-      const { eye, vp } = camera(), g = s.geom, sel = s.sel || [0, 0, 0, 0], run = s.run || [0, 0, 0, 0], sp = s.spot || [0, 0, 1, 0];
+      const { eye, vp } = camera(), g = s.geom, sel = s.sel || [0, 0, 0, 0], run = s.run || [0, 0, 0, 0], sp = s.spot || [0, 0, 1, 0], bx = s.bugX ?? BUG[0];
       gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
-      P.pits.use({ uVP: vp, uM: ID, uEye: eye, uTex: UNIT.pits, uG: [g.T, g.pitch, g.w, g.h], uB: [g.X, g.Z, g.thick, g.tracks], uTexN: [g.cols, g.tracks], uSel: sel, uRun: run, uSpot: sp, uBug: [BUG[0], BUG[1], BUG[2], s.bug ? 1 : 0], uAcc: s.acc, uTcA: s.ca, uTcB: s.cb, uTint: s.color, uMetal: s.metal || [.9, .91, .93], uPxK: 2 * Math.tan(FOV / 2) / Hh }); if (m.block) m.block.draw();
+      P.pits.use({ uVP: vp, uM: ID, uEye: eye, uTex: UNIT.pits, uG: [g.T, g.pitch, g.w, g.h], uB: [g.X, g.Z, g.thick, g.tracks], uTexN: [g.wide, g.tracks], uOff: s.shift, uSel: sel, uRun: run, uSpot: sp, uSpotC: s.beamC, uBug: [bx, BUG[1], BUG[2], s.bug ? 1 : 0], uAcc: s.acc, uTcA: s.ca, uTcB: s.cb, uTint: s.color, uMetal: s.metal || [.9, .91, .93], uPxK: 2 * Math.tan(FOV / 2) / Hh }); if (m.block) m.block.draw();
       gl.disable(gl.CULL_FACE);
-      if (s.bug) { P.std.use({ ...optU(), uVP: vp, uM: ID, uEye: eye, uKey: norm([-.4, .7, .5]), uKeyC: [1.5, 1.45, 1.4], uShOn: 0, uSh: ID, uShadow: 5, uLampP: [0, 60, 0], uLampC: [0, 0, 0], uBg: s.bg, uFar: 80, uGain: 0, uEmit: [1, 1, 1], uAlpha: 1, uH: H, uNd: [0, 1, 0], uRd: [1, 0, 0] }); m.coli.draw(); }
+      if (s.bug) { P.std.use({ ...optU(), uVP: vp, uM: basis([1, 0, 0], [0, 1, 0], [0, 0, 1], [bx - BUG[0], 0, 0]), uClip: g.X, uEye: eye, uKey: norm([-.4, .7, .5]), uKeyC: [1.5, 1.45, 1.4], uShOn: 0, uSh: ID, uShadow: 5, uLampP: [0, 60, 0], uLampC: [0, 0, 0], uBg: s.bg, uFar: 80, uGain: 0, uEmit: [1, 1, 1], uAlpha: 1, uH: H, uNd: [0, 1, 0], uRd: [1, 0, 0] }); m.coli.draw(); }
     }
 
     const api = {
       s, H, EYE, SX, discFrame, camera, R_DOME, BUG,
       resize(w, h) { if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } W = w; Hh = h; },
-      setOptics(o) { for (const k in o.tables) { const [w, h, d] = o.tables[k]; upload(k, w, h, d); } Object.assign(s, o.state); },
+      setOptics(o) { ver++; for (const k in o.tables) { const [w, h, d] = o.tables[k]; upload(k, w, h, d); } Object.assign(s, o.state); },
       setPits(geom, data) {
-        s.geom = geom; upload('pits', geom.cols, geom.tracks, data, [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE], gl.NEAREST);
-        G('block', new Geo().box([-geom.X, -geom.thick, -geom.Z], [geom.X, 0, geom.Z], [1, 1, 1], M(1)));
+        const old = s.geom; s.geom = geom; upload('pits', geom.wide, geom.tracks, data, [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE], gl.NEAREST);
+        if (!m.block || old.X !== geom.X || old.Z !== geom.Z) G('block', new Geo().box([-geom.X, -geom.thick, -geom.Z], [geom.X, 0, geom.Z], [1, 1, 1], M(1)));
       },
       render() {
         gl.viewport(0, 0, W, Hh); gl.clearColor(...s.bg, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); bindAll();
         if (s.view === 'scope') drawScope(); else if (s.view === 'pits') drawPits(); else drawDome();
       },
       // 等顯示卡真的畫完，量一張要多久（毫秒）
-      timed() { const t = performance.now(); api.render(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return performance.now() - t; },
+      timed() { const t = performance.now(); volKey = ''; api.render(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return performance.now() - t; },
       // 世界座標 → 畫布比例（0–1）；behind 表示在鏡頭後面
       project(p) { const q = xf(camera().vp, p); return { x: q[0] * .5 + .5, y: .5 - q[1] * .5, behind: q[3] < 0 }; },
       // 畫布比例座標 → 與 y = 0 平面的交點
@@ -1550,17 +1595,23 @@ const DISCS = (() => {
   const trackStart = (k, f) => Math.round(BASE + k * 2 * Math.PI * R0 / f.T + Math.PI * f.pitch * k * k / f.T);
 
   // 做出 3D 場景要用的刻痕貼圖：每一格記錄「離這段起點、終點各幾格、是不是刻痕、這段多長」
-  function patch(d, fmt, width = 44, height = 38.4) {
-    const f = OPT.FORMATS[fmt], tracks = Math.round(height / f.pitch), cols = Math.min(1024, Math.round(width / f.T)), pad = 40, data = new Uint8Array(cols * tracks * 4), rows = [];
+  // base：從第幾格開始；extra：比畫面多做幾格，光碟轉動時才有東西可以捲；prev：前一張，兩張的刻痕要接得起來。
+  // 每做 6 圈軌道就停一下，可以分成好幾格畫面做完
+  function* weave(d, fmt, width = 44, height = 38.4, base = 0, extra = 0, prev = null) {
+    const f = OPT.FORMATS[fmt], tracks = Math.round(height / f.pitch), cols = Math.min(1024, Math.round(width / f.T)), wide = cols + extra, pad = 40, data = new Uint8Array(wide * tracks * 4), rows = [];
     for (let k = 0; k < tracks; k++) {
-      const start = trackStart(k, f), lv = levels(d, start - pad, cols + 2 * pad), n = lv.length, rs = new Int32Array(n), re = new Int32Array(n);
+      const start = trackStart(k, f) + base, lv = levels(d, start - pad, wide + 2 * pad), n = lv.length, rs = new Int32Array(n), re = new Int32Array(n);
+      // 合併位元和凹凸方向取決於前面刻過什麼，所以重疊的部分照抄前一張，從最後一個符號的開頭才換成新的
+      const old = prev && prev.rows[k].lv, gap = prev && base - prev.base; let j = prev ? Math.min(n, old.length - gap) - 1 : 0;
+      if (j > 0) { while (j > 0 && (((start - pad + j - 30) % CD.FRAME_BITS + CD.FRAME_BITS) % CD.FRAME_BITS) % 17) j--; if (old[j + gap] !== lv[j]) for (let i = j; i < n; i++) lv[i] ^= 1; for (let i = 0; i < j; i++) lv[i] = old[i + gap]; }
       for (let i = 0; i < n; i++) rs[i] = i && lv[i] === lv[i - 1] ? rs[i - 1] : i;
       for (let i = n - 1; i >= 0; i--) re[i] = i < n - 1 && lv[i] === lv[i + 1] ? re[i + 1] : i;
-      for (let c = 0; c < cols; c++) { const i = c + pad, o = (k * cols + c) * 4; data[o] = Math.min(255, i - rs[i]); data[o + 1] = Math.min(255, re[i] - i); data[o + 2] = lv[i] ? 255 : 0; data[o + 3] = Math.min(255, re[i] - rs[i] + 1); if (d.kind === 'blank') { data[o] = data[o + 1] = 255; data[o + 3] = 0; } }
-      rows.push({ start, lv, rs, re });
+      for (let c = 0; c < wide; c++) { const i = c + pad, o = (k * wide + c) * 4; data[o] = Math.min(255, i - rs[i]); data[o + 1] = Math.min(255, re[i] - i); data[o + 2] = lv[i] ? 255 : 0; data[o + 3] = Math.min(255, re[i] - rs[i] + 1); if (d.kind === 'blank') { data[o] = data[o + 1] = 255; data[o + 3] = 0; } }
+      rows.push({ start, lv, rs, re }); if (k % 6 === 5) yield;
     }
-    return { geom: { T: f.T, pitch: f.pitch, w: f.w, h: f.h, X: cols * f.T / 2, Z: tracks * f.pitch / 2, tracks, cols, thick: 2.6 }, data, rows, pad };
+    return { geom: { T: f.T, pitch: f.pitch, w: f.w, h: f.h, X: cols * f.T / 2, Z: tracks * f.pitch / 2, tracks, cols, wide, thick: 2.6 }, data, rows, pad, base, extra };
   }
+  const patch = (...a) => { const g = weave(...a); let r; do r = g.next(); while (!r.done); return r.value; };
 
   // 第 k 圈、第 c 格：是哪個刻痕、屬於哪個符號、代表什麼資料
   function inspect(d, P, k, c) {
@@ -1570,7 +1621,7 @@ const DISCS = (() => {
     let a, b;
     if (off < 27) { out.kind = 'sync'; a = 3; b = 27; }
     else { const slot = (off - 27) / 17 | 0; a = 27 + slot * 17 + 3; b = a + 14; const o = CD.origin(n, slot); out.kind = o.kind; if (o.kind === 'byte') out.from = source(d).describe(o); }
-    const at = n * CD.FRAME_BITS - row.start; out.symX = [(at + a) * P.geom.T - P.geom.X, (at + b) * P.geom.T - P.geom.X];
+    const at = n * CD.FRAME_BITS - row.start; out.at = n * CD.FRAME_BITS + a; out.symX = [(at + a) * P.geom.T - P.geom.X, (at + b) * P.geom.T - P.geom.X];
     // 這個符號的刻痕波形（含前後各 2 格）
     const s0 = at + a + P.pad; if (s0 - 2 >= 0 && s0 + (b - a) + 2 <= row.lv.length) out.wave = Array.from(row.lv.subarray(s0 - 2, s0 + (b - a) + 2));
     if (out.wave) out.bits = out.wave.slice(2, -2).map((v, j) => v ^ out.wave[j + 1]).join('');
@@ -1581,14 +1632,14 @@ const DISCS = (() => {
   const tick = () => new Promise(r => setTimeout(r));
   async function readBack(d, onStep) {
     if (d.read) return d.read;
-    const src = source(d), isData = src.isData, total = isData ? CD.SECTION * Math.min(64, Math.ceil(src.bytes.length / 2048)) : src.frames, chunk = isData ? 98 * 4 : 4900, f1 = new Uint8Array(total * 24); let errors = 0;
+    const src = source(d), isData = src.isData, total = isData ? CD.SECTION * Math.min(64, Math.ceil(src.bytes.length / 2048)) : src.frames, chunk = isData ? 98 * 4 : 1470, f1 = new Uint8Array(total * 24); let errors = 0;
     for (let m = 0; m < total; m += chunk) { const n = Math.min(chunk, total - m), r = CD.decode(CD.pits(src, m, n + 112)); f1.set(r.f1.subarray(0, n * 24), m * 24); errors += r.errors; onStep && onStep((m + n) / total); await tick(); }
     if (!isData) { const a = CD.toAudio(f1); return d.read = { kind: 'audio', ...a, errors }; }
     const u = CD.toUserData(f1), bytes = new Uint8Array(Math.min(src.bytes.length, u.sectors.length * 2048)); u.sectors.forEach((s, i) => bytes.set(s.subarray(0, Math.max(0, Math.min(2048, bytes.length - i * 2048))), i * 2048));
     return d.read = { kind: 'data', bytes, errors: errors + u.bad };
   }
 
-  return { list, get, source, KINDS, levels, psd, patch, inspect, readBack, trackStart, PIX, FS };
+  return { list, get, source, KINDS, levels, psd, patch, weave, inspect, readBack, trackStart, PIX, FS };
 })();
 
 /* =====================================================================
@@ -1655,27 +1706,44 @@ const TEXT = (() => {
   // 光的顏色名稱
   const hue = l => l < 380 ? '紫外線' : l < 430 ? '紫光' : l < 482 ? '藍光' : l < 500 ? '青光' : l < 566 ? '綠光' : l < 590 ? '黃光' : l < 622 ? '橙光' : l <= 750 ? '紅光' : '紅外線';
 
-  function scope({ st, disc, seen }) {
+  /* ---------- 光碟轉動時 ----------
+     spin：on = 在轉，read = 正在讀出什麼（音樂、文字…），sound = 是不是聲音，rate = 正常轉速的幾倍，nom = 正常轉速 */
+  const even = x => 2 * Math.round(x / 2), LASER = n => `紅點是讀取雷射，刻痕一個一個從它下面通過，就變回${n}。`;
+  const tempos = ({ sound, nom }) => sound ? [['轉快 1.5 倍，聽聲音怎麼變', { rpm: even(nom * 1.5), read: 1 }], ['轉慢一半', { rpm: even(nom / 2), read: 1 }]] : [];
+  function tempo({ on, read, sound, rate, nom }) {       // 讀到一半停下來，或轉速和正常不同
+    if (read && !on) return { h: sound ? '光碟停住，聲音也停了' : '光碟停住，就讀不到新的資料', p: ['雷射底下沒有新的刻痕通過，就沒有新的資料。按「轉動光碟」，會從停下來的地方接著讀。'], tries: [] };
+    if (!sound || Math.abs(rate - 1) < .04) return null; const up = rate > 1;
+    return { h: up ? '轉得快，聲音變快也變高' : '轉得慢，聲音變慢也變低', p: [`轉速決定刻痕通過雷射的快慢。現在比正常${up ? '快，同一段聲音提早讀完，聲波被壓縮，音就變高' : '慢，同一段聲音要更久才讀完，聲波被拉長，音就變低'}。`, '真正的播放器會先把資料存起來，再照固定的節奏放出聲音，所以聽不出轉速的變化。'], tries: [['調回正常轉速', { rpm: nom, read: 1 }], up ? ['改成慢一半', { rpm: even(nom / 2), read: 1 }] : ['改成快 1.5 倍', { rpm: even(nom * 1.5), read: 1 }]] };
+  }
+  const whirl = {
+    scope: ({ st, spin }) => ({ h: '光碟轉動，彩虹不動', p: ['每一圈軌道都是繞著圓心的圓。轉到哪裡，光照到的軌道間隔和方向都一樣，所以彩虹停在原地。紅色膠帶跟著光碟轉，從觀察孔也看得到它掃過去。', spin.read ? LASER(spin.read) : '想讓彩虹移動，要改變的是傾斜角度。'],
+      tries: [...tempos(spin), Math.abs(st.tilt - ALIGN[st.fmt]) > 1.5 ? ['把傾斜角度調回來', { tilt: ALIGN[st.fmt] }] : ['改變傾斜角度，看彩虹怎麼動', { tilt: ALIGN[st.fmt] - 4 }]] }),
+    dome: ({ st, disc, spin, reg }) => ({ h: st.fmt === 'bd' ? '光碟轉動，亮的地方不變' : '光碟轉動，彩虹和霧光都不動', p: [`轉到哪裡，光照到的軌道都朝同一個方向，間隔也一樣，所以${st.fmt === 'bd' ? '光射出去的方向' : '彩虹的位置'}不變。`, disc.kind === 'blank' ? '空白片的溝到處都一樣，連亮度也不會變。' : disc.kind === 'test' || ['mute', 'beep'].includes(disc.id) || reg > .25 ? '這片的花紋到處都是同樣的規律，所以兩側的亮線也停在原地。' : '光照到的刻痕一直換成新的，但長短的比例差不多，所以霧光看起來也一樣。', ...(spin.read ? [LASER(spin.read)] : [])], tries: tempos(spin) }),
+    pits: ({ disc, spin }) => ({ h: spin.read ? `刻痕排隊通過雷射，變回${spin.read}` : disc.kind === 'blank' ? '溝一直通過，亮度卻都不變' : '光碟一轉，刻痕就排隊通過雷射', p: [disc.kind === 'blank' ? '空白片只有連續的溝，雷射照到的地方亮度都一樣，所以讀不出資料。' : '雷射停在原地，光碟把刻痕一個一個送過來。照到平面，反射光強；照到刻痕，反射光弱。亮暗交換的那一格是 1，沒有交換的是 0。', disc.kind === 'test' ? '這片的亮暗固定交換，裡面沒有資料。' : `正常轉速下，每秒有 432 萬格通過，所以這裡放慢 4 萬倍給你看。${spin.sound ? '聽到的聲音沒有放慢。' : ''}`],
+      tries: spin.sound ? tempos(spin) : spin.read ? [] : spin.rate < .5 ? [['加快到正常轉速', { rpm: spin.nom }]] : [['慢慢轉，看清楚每一組', { rpm: 20 }]] }),
+  };
+
+  function scope({ st, disc, seen, spin }) {
     const L = LAMP[st.light], out = { p: [], tries: [] }, cont = ['sun', 'bulb', 'led'].includes(st.light);
     if (st.fmt === 'bd') {
       out.h = '藍光光碟：觀察孔裡沒有彩虹';
-      out.p = ['藍光光碟的軌道間隔只有 0.32 微米，比可見光的波長還短。從觀察孔這個方向看，沒有任何一種可見光能互相加強，所以轉到哪個角度都是暗的。', '盒底有一小片藍紫光，那是波長最短的光勉強從斜角射出來。'];
+      out.p = ['藍光光碟的軌道間隔只有 0.32 微米，比可見光的波長還短。從觀察孔這個方向看，沒有任何一種可見光能互相加強，所以不管怎麼傾斜都是暗的。', '盒底有一小片藍紫光，那是波長最短的光勉強從斜角射出來。'];
       out.tries = [['換成 DVD，彩虹會回來', { fmt: 'dvd' }], ['換回 CD', { fmt: 'cd' }]]; return out;
     }
     if (!seen) {
-      out.h = '彩虹跑到觀察孔外面了'; out.p = ['光碟一轉，每種顏色射出的方向也跟著轉。滑桿上有顏色的那一段，就是彩虹會對準觀察孔的角度。'];
-      out.tries = [['把光碟轉回對準的角度', { tilt: ALIGN[st.fmt] }]]; return out;
+      out.h = '彩虹跑到觀察孔外面了'; out.p = ['光碟傾斜的角度一變，每種顏色射出的方向也跟著變。滑桿上有顏色的那一段，就是彩虹會對準觀察孔的角度。'];
+      out.tries = [['把光碟傾斜回對準的角度', { tilt: ALIGN[st.fmt] }]]; return out;
     }
     if (st.sample) {
       out.h = '葉綠素拿走了藍紫光和紅光';
       out.p = [cont ? '光先穿過葉綠素萃取液。430 和 663 奈米附近變暗，那是葉綠素 a 吸收最多的顏色。剩下的綠光穿過去，葉子看起來就是綠的。' : '這種燈本來就缺了很多顏色，看不出葉綠素吸收了哪些。換成太陽光或白熾燈泡最清楚。'];
     } else { out.h = L.h; out.p = [L.p]; out.w = L.w; }
-    if (st.fmt === 'dvd') out.p.push('DVD 的軌道比 CD 密，彩虹張開兩倍多。光碟要轉到 78° 才對得準，而且一次只看得到一部分顏色。');
+    if (st.fmt === 'dvd') out.p.push('DVD 的軌道比 CD 密，彩虹張開兩倍多。光碟要傾斜到 78° 才對得準，而且一次只看得到一部分顏色。');
     else if (disc.kind === 'blank') out.p.push('現在用的是空白片。連續的溝沒被刻痕打斷，分到彩虹的光大約是一般光碟的 4 倍，所以特別亮。');
     else out.p.push('換成別片光碟，彩虹的位置不會動，因為位置只看軌道間隔。資料造成的差別在彩虹外面，按「繞射」就看得到。');
     if (st.sample) out.tries.push(['拿掉葉綠素，比較一下', { sample: false }]); else if (cont) out.tries.push(['放進葉綠素萃取液，看少了哪些顏色', { sample: true }]);
     if (!cont) out.tries.push(st.slit < 1 ? ['把狹縫開到 2 公釐，看細線怎麼變粗', { slit: 2 }] : ['把狹縫調回 0.3 公釐', { slit: .3 }]);
-    out.tries.push(st.fmt === 'dvd' ? ['換成藍光光碟，找找看彩虹在哪', { fmt: 'bd' }] : ['換成 DVD，看彩虹張開多少', { fmt: 'dvd' }]);
+    out.tries.push(st.fmt === 'dvd' ? ['換成藍光光碟，找找看彩虹在哪', { fmt: 'bd' }] : ['換成 DVD，看彩虹張開多少', { fmt: 'dvd' }], ['轉動光碟，看彩虹會不會跟著動', { rpm: 20 }]);
     return out;
   }
 
@@ -1698,6 +1766,7 @@ const TEXT = (() => {
     else out.p.push('換成藍光光碟的尺寸，同樣的面積放得下大約 28 倍的刻痕，已經小到要用藍紫色雷射才讀得清楚。');
     if (disc.id === 'mute') out.tries.push(['換成「全部填 0」，比一比', { disc: 'zero' }]); else if (disc.id === 'zero') out.tries.push(['換成「無聲」，比一比', { disc: 'mute' }]); else out.tries.push(['換成「無聲」，找找看重複的花紋', { disc: 'mute' }]);
     if (st.fmt === 'bd') out.tries.push(['換回 CD 的尺寸', { fmt: 'cd' }]); else out.tries.push(['換成藍光光碟，看刻痕縮小多少', { fmt: 'bd' }]);
+    out.tries.push(['轉動光碟，看刻痕怎麼被讀出來', { rpm: 20 }]);
     return out;
   }
 
@@ -1718,11 +1787,11 @@ const TEXT = (() => {
     if (disc.run && st.fmt !== 'cd') out.p = ['刻痕一樣長、一樣遠，沿著軌道又排出一道光柵，方向和第一道垂直。'];
     if (st.fmt === 'dvd') { out.h = 'DVD：軌道更密，彩虹離中心更遠'; out.p.unshift('軌道間隔從 1.6 微米縮到 0.74 微米，彩虹的位置就往外移。光正對著照時，左右各只剩一組。'); }
     if (st.fmt === 'bd') { out.h = st.inc < 15 ? '藍光光碟：正對著照，沒有彩虹' : '藍光光碟：斜著照，邊緣才有一點顏色'; out.p = ['軌道間隔 0.32 微米比可見光的波長還短，光正對著照時，沒有方向能讓光互相加強。', '入射角調大以後，光源那一側貼近桌面的地方會冒出藍紫光，角度越斜，出現的顏色越多。']; }
-    if (st.fmt === 'bd') out.tries.push(st.inc < 15 ? ['把入射角轉到 50°', { inc: 50 }] : ['轉回正對著照', { inc: 0 }], ['換回 CD', { fmt: 'cd' }]);
+    if (st.fmt === 'bd') out.tries.push(st.inc < 15 ? ['把入射角調到 50°', { inc: 50 }] : ['調回正對著照', { inc: 0 }], ['換回 CD', { fmt: 'cd' }]);
     else {
       if (disc.id !== 'mute' || st.light !== 'green') out.tries.push(['用綠色雷射照「無聲」', { light: 'green', disc: 'mute' }]); else out.tries.push(['同樣的雷射，改照「小星星」', { disc: 'star' }]);
       if (disc.id !== 'blank') out.tries.push(['換成空白片，看霧光消失', { disc: 'blank' }]); else out.tries.push(['換成「全是短刻痕」，多一組彩虹', { disc: 'short' }]);
-      out.tries.push(st.fmt === 'cd' ? ['換成 DVD，看彩虹往外移', { fmt: 'dvd' }] : ['換成藍光光碟', { fmt: 'bd' }]);
+      out.tries.push(st.fmt === 'cd' ? ['換成 DVD，看彩虹往外移', { fmt: 'dvd' }] : ['換成藍光光碟', { fmt: 'bd' }], ['轉動光碟，看彩虹會不會跟著轉', { rpm: 20 }]);
     }
     return out;
   }
@@ -1739,7 +1808,9 @@ const TEXT = (() => {
     ['image', '大片藍天的數字都一樣，攪亂之後也變成霧光。'],
     ['zero', '檔案裡只有 0，但一樣先攪亂再刻，所以不像無聲片那樣有細線。'],
   ];
-  return { LAMP, LEAF, ALIGN, FMT, hue, say: { scope, pits, dome }, COMPARE };
+  // 觀察孔裡沒有彩虹時，先說明為什麼沒有，不談轉動
+  const say = {}; for (const [k, f] of Object.entries({ scope, pits, dome })) say[k] = a => tempo(a.spin) || ((a.spin.on || a.spin.read) && (k !== 'scope' || a.seen && a.st.fmt !== 'bd') ? whirl[k](a) : f(a));
+  return { LAMP, LEAF, ALIGN, FMT, hue, say, COMPARE };
 })();
 
 /* =====================================================================
@@ -1761,12 +1832,13 @@ const UI = (() => {
   }
 
   /* ---------- 狀態 ---------- */
-  const st = { view: 'scope', disc: 'star', rev: 0, fmt: 'cd', light: 'sun', sample: false, tilt: TEXT.ALIGN.cd, slit: .3, inc: 0, expo: 1, bug: true, color: false, big: false };
+  const st = { view: 'scope', disc: 'star', rev: 0, fmt: 'cd', light: 'sun', sample: false, tilt: TEXT.ALIGN.cd, slit: .3, inc: 0, expo: 1, bug: true, color: false, big: false, rpm: 0 };
   let stage = null; try { stage = STAGE.create($('#gl')); } catch (e) { console.warn(e); }
-  let disc = DISCS.get(st.disc), M = null, P = null, sel = null, last = {}, raf = 0, goal = st.view, probe = null, side = null;
-  const need = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  let disc = DISCS.get(st.disc), M = null, P = null, sel = null, last = {}, raf = 0, goal = st.view, probe = null, side = null, stale = true;
+  // loop：只要下一格畫面（光碟在轉）；need：狀態或視角變了，連標籤和說明一起更新
+  const loop = () => { if (!raf) raf = requestAnimationFrame(tick); }, need = () => { stale = true; loop(); };
   function set(p) {
-    p = { ...p }; if (p.fmt && p.fmt !== st.fmt && p.tilt == null) p.tilt = TEXT.ALIGN[p.fmt];
+    p = { ...p }; if (p.fmt && p.fmt !== st.fmt && p.tilt == null) p.tilt = TEXT.ALIGN[p.fmt]; if (play && p.rpm === 0) play.back = 0;   // 自己停下光碟的話，讀完也不再轉
     const v = p.view; delete p.view; Object.assign(st, p); if (v) travel(v); need();
   }
 
@@ -1800,7 +1872,7 @@ const UI = (() => {
   let warp = null, fade = 1, trip = 0;
   const cam = () => rest[st.view];
   function turn(dx, dy) { const c = cam(), L = LIM[st.view]; c.yaw = clamp(c.yaw - dx * .007, ...L.yaw); c.pitch = clamp(c.pitch + dy * .006, ...L.pitch); $('#hint').style.opacity = 0; need(); }
-  function zoom(k) { const c = cam(); c.dist = clamp(c.dist * k, ...LIM[st.view].dist); if (st.view === 'pits' && sel && k < 1) c.target = mix(c.target, [(sel.runX[0] + sel.runX[1]) / 2, 0, zOf(sel.k)], .35); need(); }
+  function zoom(k) { const c = cam(); c.dist = clamp(c.dist * k, ...LIM[st.view].dist); if (st.view === 'pits' && sel && k < 1) c.target = mix(c.target, spin.w ? [aim.x, 0, zOf(aim.k)] : [(sel.runX[0] + sel.runX[1]) / 2 - off() * P.geom.T, 0, zOf(sel.k)], .35); need(); }
   function pan(dx, dy) { const c = cam(), g = P.geom, u = c.dist * .5 / box.clientHeight, a = Math.cos(c.yaw), b = Math.sin(c.yaw), x = -dx * u, z = -dy * u / Math.max(.35, Math.sin(c.pitch)); c.target = [clamp(c.target[0] + x * a + z * b, -g.X, g.X), 0, clamp(c.target[2] - x * b + z * a, -g.Z, g.Z)]; need(); }
   const fit = () => { Object.assign(cam(), structuredClone(HOME[st.view])); need(); };
   const tween = (ms, f) => new Promise(done => { const t0 = performance.now(); (function go() { const k = Math.min(1, (performance.now() - t0) / ms); f(k); need(); k < 1 ? requestAnimationFrame(go) : done(); })(); });
@@ -1824,16 +1896,16 @@ const UI = (() => {
   if (stage) {
     cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey }); run = 0; gap = 0; });
     cv.addEventListener('pointermove', e => {
-      const p = pts.get(e.pointerId); if (!p) { if (e.pointerType === 'mouse' && st.view === 'pits') pick(e); return; }
+      const p = pts.get(e.pointerId); if (!p) { if (e.pointerType === 'mouse' && st.view === 'pits' && !spin.w) pick(e); return; }
       const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; run += Math.abs(dx) + Math.abs(dy);
       if (pts.size > 1) { const [a, b] = [...pts.values()], g = Math.hypot(a.x - b.x, a.y - b.y); if (gap) zoom(gap / g); gap = g; if (st.view === 'pits') pan(dx / 2, dy / 2); } else if (run > 4) { cv.classList.add('grab'); p.pan && st.view === 'pits' ? pan(dx, dy) : turn(dx, dy); }
     });
-    const up = e => { const had = pts.delete(e.pointerId); gap = 0; cv.classList.remove('grab'); if (had && e.type === 'pointerup' && run <= 4 && st.view === 'pits') pick(e); };
+    const up = e => { const had = pts.delete(e.pointerId); gap = 0; cv.classList.remove('grab'); if (had && e.type === 'pointerup' && run <= 4 && st.view === 'pits') pick(e, true); };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('contextmenu', e => e.preventDefault());
     cv.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); zoom(Math.exp(e.deltaY * .006)); }, { passive: false });
     cv.addEventListener('keydown', e => { const k = { ArrowLeft: [-22, 0], ArrowRight: [22, 0], ArrowUp: [0, 18], ArrowDown: [0, -18] }[e.key]; if (k) turn(...k); else if (e.key === '+' || e.key === '=') zoom(.85); else if (e.key === '-') zoom(1.18); else if (e.key === '0') fit(); else return; e.preventDefault(); });
   }
-  $('#zin').onclick = () => zoom(.8); $('#zout').onclick = () => zoom(1.25); $('#zfit').onclick = fit; $('#inset').onclick = () => set({ big: !st.big });
+  $('#zin').onclick = () => zoom(.8); $('#zout').onclick = () => zoom(1.25); $('#zfit').onclick = fit; $('#inset').onclick = () => { if (!st.big && tight()) $('#reader').hidden = true; set({ big: !st.big }); };
 
   /* ---------- 分光鏡的幾何：觀察孔裡看得到哪一段波長 ---------- */
   function throughHole(tilt = st.tilt, d = OPT.FORMATS[st.fmt].pitch * 1000) {
@@ -1858,6 +1930,7 @@ const UI = (() => {
         { id: 'disc', t: '光碟片', p: [D.C[0] + D.r[0] * 4.6, D.C[1] + D.r[1] * 4.6, 3], dx: 78, dy: 6, line: 1 },
         !tight && { id: 'zero', t: '第 0 級：直接反射的光', p: at(Z, 5.4), dx: -150, dy: -clamp(box.clientHeight * .15, 50, 120), line: 1 },
         !tight && w.any && { id: 'first', t: '第 1 級：分開成彩虹', p: [3.95, 14.6, 0], dx: 62, dy: -22, line: 1 },
+        play && { id: 'head', t: '讀取雷射', p: [D.C[0], D.C[1], 4], dx: 100, dy: -12, line: 1 },
         !tight && st.sample && { id: 'leaf', t: '葉綠素萃取液', p: [-17, 7.3, 0], dx: 6, dy: -40, line: 1 },
       ];
     },
@@ -1865,26 +1938,31 @@ const UI = (() => {
       const i = Math.sin(st.inc * rad), R = stage.R_DOME, on = (x, z = 0) => { const y = 1 - x * x - z * z; return y > .01 ? [R * x, R * Math.sqrt(y), R * z] : null; }, out = [{ id: 'o0', t: tight ? '0' : '第 0 級', p: on(i), dx: 0, dy: -20 }], u1 = 560 / (OPT.FORMATS[st.fmt].pitch * 1000);
       for (const m of [1, -1, 2, -2]) { const p = on(i + m * u1); if (p && Math.abs(i + m * u1) < .985) out.push({ id: 'o' + m, t: tight ? String(Math.abs(m)) : `第 ${Math.abs(m)} 級`, p, dx: m > 0 ? 34 : -34, dy: -16 }); }
       const T = { blank: null, mute: '細線', short: '第二道光柵的彩虹', long: '第二道光柵的彩虹', beep: '細線和霧光' }, t = disc.id in T ? T[disc.id] : '霧光', v = disc.id === 'short' ? .34 : .36; if (t && !tight) out.push({ id: 'fog', t, p: on(clamp(i * .6 - .06, -.6, .6), v), dx: -74, dy: 34, line: 1 });
+      if (play) out.push({ id: 'head', t: '讀取雷射', p: [-4, 0, 4], dx: -60, dy: 26, line: 1 });
       if (!tight) out.push({ id: 'ax', t: '往外圈', p: [R + .8, -.2, 0], dx: 30, dy: 8 }, { id: 'ay', t: '軌道方向', p: [0, -.6, R + 1.2], dx: 0, dy: 16 });
       return out;
     },
     pits(tight) {
       const g = P.geom, k = Math.round(g.tracks * .34), f = TEXT.FMT[st.fmt], out = [{ id: 'pitch', t: `軌道間隔 ${f.pitch}`, p: [-g.X, 0, zOf(k) + g.pitch / 2], dx: -20, dy: 0, al: 'r', dim: [[-g.X, 0, zOf(k)], [-g.X, 0, zOf(k + 1)]] }, { id: 'bar', t: '10 微米', p: [-g.X + 7, -g.thick, g.Z], dx: 0, dy: 22, dim: [[-g.X + 2, -g.thick, g.Z], [-g.X + 12, -g.thick, g.Z]], down: 6 }];
-      if (st.bug) out.push({ id: 'bug', t: tight ? '大腸桿菌' : '大腸桿菌，約 2 微米長', p: [stage.BUG[0], .8, stage.BUG[1]], dx: 30, dy: 44, line: 1 });
-      if (sel && sel.symX && !tight) out.push({ id: 'sel', t: sel.kind === 'sync' ? '選到的記號' : '選到的 14 格', p: [(sel.symX[0] + sel.symX[1]) / 2, 0, zOf(sel.k) - g.pitch * .4], dx: -14, dy: -40, line: 1 });
+      if (spin.w || play) { out.push({ id: 'head', t: tight || !spin.w ? '讀取雷射' : '讀取雷射（畫面放慢 4 萬倍）', p: [aim.x, 0, zOf(aim.k)], dx: 34, dy: 50, line: 1 }); return out; }
+      const o = off() * g.T;
+      if (st.bug && Math.abs(stage.s.bugX) < g.X) out.push({ id: 'bug', t: tight ? '大腸桿菌' : '大腸桿菌，約 2 微米長', p: [stage.s.bugX, .8, stage.BUG[1]], dx: 30, dy: 44, line: 1 });
+      if (sel && sel.symX && !tight) out.push({ id: 'sel', t: sel.kind === 'sync' ? '選到的記號' : '選到的 14 格', p: [(sel.symX[0] + sel.symX[1]) / 2 - o, 0, zOf(sel.k) - g.pitch * .4], dx: -14, dy: -40, line: 1 });
       return out;
     }
   };
   function drawTags(ins) {
-    const W = box.clientWidth, Hh = box.clientHeight, tight = W < 560, list = warp ? [] : TAGS[st.view](tight).filter(Boolean), seen = new Set(), art = [], put = [];
+    const W = box.clientWidth, Hh = box.clientHeight, tight = W < 560, list = warp ? [] : TAGS[st.view](tight).filter(Boolean), seen = new Set(), art = [], solid = [$('#deck'), $('#reader')].filter(e => !e.hidden), L = Math.min(...solid.map(e => e.offsetLeft)), T = Math.min(...solid.map(e => e.offsetTop)), R = Math.max(...solid.map(e => e.offsetLeft + e.offsetWidth)), B = Math.max(...solid.map(e => e.offsetTop + e.offsetHeight)), put = [[(L + R) / 2, (T + B) / 2, (R - L) / 2, (B - T) / 2]];
     const px = p => { const q = stage.project(p); return [q.x * W, q.y * Hh]; };
     for (const t of list) {
       if (!t.p) continue; const A = px(t.p); if (ins && st.big && A[0] > ins.x - 30) continue; seen.add(t.id); let e = tagPool.get(t.id); if (!e) { e = { el: h('span') }; tagPool.set(t.id, e); $('#tags').append(e.el); } if (e.t !== t.t) { e.el.textContent = e.t = t.t; e.w = e.el.offsetWidth; e.h = e.el.offsetHeight; } e.el.hidden = false; if (!e.w) { e.w = e.el.offsetWidth; e.h = e.el.offsetHeight; }
       const [ax, ay] = A, k = tight ? .7 : 1; let cx = ax + t.dx * k, cy = ay + t.dy * k; const half = e.w / 2; if (t.al === 'r') cx -= half; else if (t.dx > 40 && t.line) cx += half * .6; else if (t.dx < -40 && t.line) cx -= half * .6;
       cx = clamp(cx, half + 8, W - half - 8); cy = clamp(cy, 62 + e.h / 2, Hh - e.h / 2 - 8);
       if (ins && cx + half > ins.x - 6 && cy > ins.y - 30 && t.id !== 'fog') { cx = Math.min(cx, ins.x - half - 10); }
-      // 疊到別的標籤就往上或往下讓開
-      for (let n = 0; n < 4; n++) { const o = put.find(b => Math.abs(b[0] - cx) < b[2] + half + 4 && Math.abs(b[1] - cy) < b[3] + e.h / 2 + 2); if (!o) break; const gap = o[3] + e.h / 2 + 4, up = o[1] - gap; cy = cy <= o[1] && up > 62 + e.h / 2 ? up : o[1] + gap; } put.push([cx, cy, half, e.h / 2]);
+      // 疊到按鈕、面板或別的標籤就往上或往下讓開
+      const y0 = cy, hit = b => Math.abs(b[0] - cx) < b[2] + half + 4 && Math.abs(b[1] - cy) < b[3] + e.h / 2 + 2, nx = put[0][0] + put[0][2] + half + 6; if (t.line && hit(put[0]) && nx - cx < 80 && nx + half < W - 8) cx = nx;
+      for (let n = 0; n < 4; n++) { const o = put.find(hit); if (!o) break; const gap = o[3] + e.h / 2 + 4, up = o[1] - gap; cy = (cy <= o[1] || o[1] + gap > Hh - e.h / 2 - 4) && up > 62 + e.h / 2 ? up : o[1] + gap; }
+      if (put.some(hit) || cy + e.h / 2 > Hh - 2 || !t.line && Math.abs(cy - y0) > 40) { e.el.hidden = true; continue; } put.push([cx, cy, half, e.h / 2]);   // 沒地方放，或沒有引線卻離得太遠，就先不顯示
       e.el.style.transform = `translate(${(cx - half).toFixed(1)}px,${(cy - e.h / 2).toFixed(1)}px)`;
       if (t.line) { const vx = ax - cx, vy = ay - cy, q = Math.min(1, Math.min(Math.abs(vx) > 1e-3 ? (half + 5) / Math.abs(vx) : 9, Math.abs(vy) > 1e-3 ? (e.h / 2 + 2) / Math.abs(vy) : 9)); if (Math.hypot(vx, vy) * (1 - q) > 6) art.push(s('line', { x1: cx + vx * q, y1: cy + vy * q, x2: ax, y2: ay }), s('circle', { cx: ax, cy: ay, r: 2, fill: '#fff' })); }
       if (t.dim) { const [a, b] = t.dim.map(px), dx = t.down ? 0 : -9, dy = t.down || 0; art.push(s('path', { d: `M${a[0]} ${a[1]}l${dx} ${dy}L${b[0] + dx} ${b[1] + dy}l${-dx} ${-dy}` })); }
@@ -1959,21 +2037,44 @@ const UI = (() => {
   })();
 
   /* ---------- 刻痕：選取與翻譯 ---------- */
-  function loadPits() { P = DISCS.patch(disc, st.fmt); stage.setPits(P.geom, P.data); Object.assign(stage.s, { sel: null, run: null, acc: DISCS.KINDS[disc.kind].acc }); sel = null; first(); }
+  // roll：光碟轉動後，畫面左緣捲到第幾格；aim：讀取雷射停在哪裡；job：分成好幾格畫面慢慢做的下一段刻痕
+  let roll = 0, aim = null, job = null; const EXTRA = 1024, off = () => roll - P.base;
+  function loadPits(again) {
+    roll = again ? 0 : Math.floor(roll); job = null; P = DISCS.patch(disc, st.fmt, undefined, undefined, roll, st.rpm || spin.w ? EXTRA : 0); stage.setPits(P.geom, P.data); stage.s.acc = DISCS.KINDS[disc.kind].acc; sel = null; first();
+  }
   function first() {
-    const g = P.geom, k0 = Math.round(g.tracks * .56), c0 = Math.round(g.cols * .30);
+    const g = P.geom, k0 = Math.round(g.tracks * .56), c0 = Math.round(g.cols * (box.clientWidth < 560 ? .68 : .47)); aim = { k: k0, x: (c0 + .5) * g.T - g.X };
     if (!disc.make && !disc.src) return chain(null);
     // 從中間往四周找最近的一筆資料（跳過糾錯碼）
     const near = []; for (let k = Math.max(0, k0 - 6); k < Math.min(g.tracks, k0 + 7); k++) for (let c = 6; c < g.cols - 6; c += 8) near.push([Math.hypot((k - k0) * g.pitch * 2, (c - c0) * g.T), k, c]);
-    for (const [, k, c] of near.sort((a, b) => a[0] - b[0])) { const q = DISCS.inspect(disc, P, k, c); if (q.bits && q.from && (q.from.type === 'audio' || q.from.role === 'user')) return select(k, c); }
-    select(k0, c0);
+    for (const [, k, c] of near.sort((a, b) => a[0] - b[0])) { const q = DISCS.inspect(disc, P, k, c); if (q.bits && q.from && (q.from.type === 'audio' || q.from.role === 'user')) return select(k, c, true); }
+    select(k0, c0, true);
   }
-  function select(k, c) {
-    const q = DISCS.inspect(disc, P, k, c); if (sel && sel.k === k && sel.symX && q.symX && Math.abs(sel.symX[0] - q.symX[0]) < 1e-6 && sel.runX[0] === q.runX[0]) return; sel = q; const z = zOf(k);
-    stage.s.sel = q.symX ? [...q.symX, z, 1] : null; stage.s.run = q.pit && q.len < 40 ? [...q.runX, z, 1] : null; chain(q); need();
+  // 選到第 k 圈、貼圖上的第 c 格；hold：讀取雷射也移過來
+  function select(k, c, hold) {
+    const q = DISCS.inspect(disc, P, k, c), g = P.geom, same = sel && sel.k === k && sel.at === q.at; sel = q; if (!same) chain(q);
+    if (hold) aim = { k, x: clamp((q.symX ? (q.symX[0] + q.symX[1]) / 2 : (c + .5) * g.T - g.X) - off() * g.T, 1 - g.X, g.X - 1) };
   }
-  function pick(e) { const b = cv.getBoundingClientRect(), p = stage.pickPlane((e.clientX - b.x) / b.width, (e.clientY - b.y) / b.height), g = P && P.geom; if (!p || !g) return; const k = Math.floor((p[2] + g.Z) / g.pitch), c = Math.floor((p[0] + g.X) / g.T), ok = k >= 0 && k < g.tracks && c >= 0 && c < g.cols; cv.classList.toggle('point', ok); if (ok) select(k, c); }
-  function step(d) { if (!sel || !sel.symX) return; const g = P.geom; let c = Math.round((sel.symX[0] + g.X) / g.T) + 6 + 17 * d, k = sel.k; if (c < 8 || c > g.cols - 8) { k = (k + d + g.tracks) % g.tracks; c = d > 0 ? 10 : g.cols - 10; } select(k, c); }
+  function pick(e, click) {
+    const b = cv.getBoundingClientRect(), p = stage.pickPlane((e.clientX - b.x) / b.width, (e.clientY - b.y) / b.height), g = P && P.geom; if (!p || !g) return;
+    const k = Math.floor((p[2] + g.Z) / g.pitch), ok = k >= 0 && k < g.tracks && Math.abs(p[0]) < g.X; cv.classList.toggle('point', ok); if (ok) { select(k, Math.floor((p[0] + g.X) / g.T + off()), click); need(); }
+  }
+  function step(d) {
+    if (!sel || !sel.symX) return; if (st.rpm || spin.w) { spin.w = 0; set({ rpm: 0 }); }
+    const g = P.geom, o = Math.floor(off()); let c = Math.round((sel.symX[0] + g.X) / g.T) + 6 + 17 * d, k = sel.k; if (c < o + 8 || c > o + g.cols - 8) { k = (k + d + g.tracks) % g.tracks; c = o + (d > 0 ? 10 : g.cols - 10); } select(k, c, true); need();
+  }
+  // 光碟轉過 n 格：刻痕往左捲，雷射照到的那一組跟著換。剩下的刻痕不多時，先把下一段準備好
+  function feed(n) {
+    roll = Math.min(roll + n, P.base + P.extra); if (!job && off() >= P.extra * .4) job = DISCS.weave(disc, st.fmt, undefined, undefined, Math.floor(roll), EXTRA, P);
+    if (job) { const r = job.next(); if (r.done) { job = null; P = r.value; stage.setPits(P.geom, P.data); } }
+    select(aim.k, Math.floor((aim.x + P.geom.X) / P.geom.T + off()));
+  }
+  // 把選到的一組、雷射和細菌放到 3D 畫面上現在的位置
+  function place() {
+    const g = P.geom, o = off() * g.T, S = 2 * g.X + 6, on = spin.w || play, at = ([a, b]) => [a - o, b - o, zOf(sel.k), 1];
+    Object.assign(stage.s, { shift: o, bugX: ((stage.BUG[0] + g.X + 3 - roll * g.T) % S + S) % S - g.X - 3, sel: sel && sel.symX ? at(sel.symX) : null, run: sel && sel.pit && sel.len < 40 ? at(sel.runX) : null, spot: on ? [aim.x, zOf(aim.k), Math.max(.42, g.pitch * .5), 1] : null });
+    const m = $('#chain .beam'); if (m) { const n = sel.bits.length; m.style.opacity = on ? 1 : 0; m.setAttribute('transform', `translate(${(8 + clamp((aim.x + o - sel.symX[0]) / g.T, 0, n) * 284 / n).toFixed(1)} 0)`); }
+  }
   const bin = n => n.toString(2).padStart(8, '0');
   const ROLE = { sync: ['區段記號', '告訴光碟機新的一段資料從這裡開始'], header: ['位址', '記錄這是第幾分、第幾秒的資料'], edc: ['檢查碼', '用來確認資料有沒有讀錯'], zero: ['保留欄位', '規格規定固定填 0'], ecc: ['糾錯碼', '光碟刮傷時，用來把資料補回來'] };
   const KIND = { sync: ['對齊記號', '每一段的開頭都有：兩個最長的 11 格連在一起，光碟機靠它對準位置'], sub: ['子碼', '記錄曲目和時間，播放器顯示的「第幾首、第幾分」就來自這裡'], parity: ['糾錯碼', '光碟刮傷時，用來把資料補回來'] };
@@ -1983,7 +2084,7 @@ const UI = (() => {
     const n = q.bits.length, W = 300, cw = (W - 16) / n, up = 30, dn = 46, X = i => 8 + i * cw; let d = `M0 ${q.wave[1] ? dn : up}`, prev = q.wave[1]; const g = s('svg', { class: 'wave', viewBox: `0 0 ${W} 54`, role: 'img', 'aria-label': `代號 ${q.bits}` });
     for (let i = 0; i < n; i++) { const v = q.wave[i + 2]; if (v !== prev) { d += `H${X(i)}V${v ? dn : up}`; prev = v; } } d += `H${W}`;
     for (let i = 0; i < n; i++) g.append(s('text', { x: X(i) + cw / 2, y: 15, 'text-anchor': 'middle', style: `font:${q.bits[i] === '1' ? 700 : 400} ${n > 14 ? 11 : 15}px Consolas,ui-monospace,monospace;fill:${q.bits[i] === '1' ? '#fff' : '#a2a2a9'}` }, q.bits[i]));
-    g.append(s('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 2 })); return g;
+    g.append(s('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 2 }), s('path', { class: 'beam', d: 'M0 20V54', stroke: css(BEAM[st.fmt][1]), 'stroke-width': 3, style: 'opacity:0' })); return g;
   }
   function chain(q) {
     const host = $('#chain'), li = (t, ...k) => h('li', {}, h('b', {}, t), ...k), items = [], nav = (d, p, t) => h('button', { type: 'button', class: 'step', 'aria-label': t, title: t, onclick: () => step(d) }, s('svg', { viewBox: '0 0 20 20' }, s('path', { d: p })));
@@ -2000,36 +2101,71 @@ const UI = (() => {
       items.push(li('位元組', String(f.raw), h('code', {}, bin(f.raw))), li('攪亂之後', String(f.coded), h('code', {}, bin(f.coded))));
     }
     const w = q.bits ? h('li', { class: 'wide' }, h('b', {}, q.kind === 'sync' ? '記號和刻痕（低的地方是刻痕）' : '14 格代號和刻痕（低的地方是刻痕）'), wave(q)) : li('14 格代號', '有一部分在畫面外面'); items.push(w);
-    host.replaceChildren(nav(-1, 'M12.5 4 6.5 10l6 6', '上一組'), h('ol', {}, items), nav(1, 'M7.5 4l6 6-6 6', '下一組'));
+    const ol = h('ol', {}, items), old = $('ol', host); if (old) old.replaceWith(ol); else host.replaceChildren(nav(-1, 'M12.5 4 6.5 10l6 6', '上一組'), ol, nav(1, 'M7.5 4l6 6-6 6', '下一組'));   // 前後兩個按鈕留著，光碟在轉時才按得到
   }
 
-  /* ---------- 從刻痕讀回資料 ---------- */
-  let readId = 0, sound = null, audio = null, laser = 0;
-  function hush() { readId++; laser = 0; if (sound) { try { sound.stop(); } catch { } sound = null; } }
-  function reader() { hush(); const ok = disc.make || disc.src; $('#reader').className = 'reader idle'; $('#reader').replaceChildren(h('button', { type: 'button', class: 'go', disabled: !ok, onclick: readNow }, ok ? '從刻痕讀回資料' : '這片沒有資料可讀')); }
-  async function readNow() {
-    hush(); const id = readId, host = $('#reader'); host.className = 'reader'; const note = h('p', { role: 'status' }, '讀取中'), stop = h('button', { type: 'button', class: 'go', onclick: () => { reader(); need(); } }, '停止'); host.replaceChildren(stop, note); laser = performance.now(); need();
-    const isAudio = !DISCS.source(disc).isData; if (isAudio) { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); }
-    const r = await DISCS.readBack(disc, k => { if (id === readId) note.textContent = `讀取中 ${Math.round(k * 100)}%`; }); if (id !== readId) return;
-    const src = disc.src, again = t => { laser = 0; stop.textContent = t; stop.onclick = null; const b = h('button', { type: 'button', class: 'go', onclick: readNow }, t); stop.replaceWith(b); };
-    if (r.kind === 'audio') {
-      const n = r.L.length, same = r.L.every((v, i) => v === src.L[i]) && r.R.every((v, i) => v === src.R[i]), c = h('canvas', { width: 280, height: 64 }), g = c.getContext('2d'); host.append(c);
-      note.textContent = `讀回 ${num(n)} 個聲音數值，${same ? '和刻進去的完全相同。' : '有幾個和原本不同。'}${r.L.every(v => !v) ? '每一個都是 0，所以聽不到聲音。' : ''}`;
-      const b = audio.createBuffer(2, n, DISCS.FS), l = b.getChannelData(0), q = b.getChannelData(1); for (let i = 0; i < n; i++) { l[i] = r.L[i] / 32768; q[i] = r.R[i] / 32768; } sound = audio.createBufferSource(); sound.buffer = b; const vol = audio.createGain(); vol.gain.value = disc.id === 'beep' ? .35 : .8; sound.connect(vol).connect(audio.destination); const t0 = audio.currentTime + .05; sound.start(t0); const mine = sound; sound.onended = () => { if (id === readId && sound === mine) { sound = null; again('再聽一次'); } };
-      const env = Array.from({ length: 280 }, (_, x) => { let m = 0; for (let i = Math.floor(x / 280 * n); i < (x + 1) / 280 * n; i += 3) m = Math.max(m, Math.abs(r.L[i])); return m / 32768; }); (function play() { if (id !== readId || !c.isConnected) return; const k = clamp((audio.currentTime - t0) / (n / DISCS.FS), 0, 1); g.clearRect(0, 0, 280, 64); env.forEach((v, x) => { g.fillStyle = x / 280 < k ? '#ffffff' : '#77777f'; const y = Math.max(.75, v * 30); g.fillRect(x, 32 - y, 1, 2 * y); }); if (sound === mine) requestAnimationFrame(play); })();
-    } else {
-      const same = r.bytes.every((v, i) => v === src.bytes[i]), ok = same ? '和刻進去的完全相同' : '有幾個和原本不同';
-      if (disc.image) { const N = DISCS.PIX, c = h('canvas', { width: N, height: N, class: 'pix' }), g = c.getContext('2d'); note.textContent = `讀回 ${num(r.bytes.length)} 個位元組，${ok}。`; host.append(c); for (let y = 0; y < N; y++) { const im = g.createImageData(N, 1); for (let x = 0; x < N; x++) { for (let q = 0; q < 3; q++) im.data[x * 4 + q] = r.bytes[(y * N + x) * 3 + q]; im.data[x * 4 + 3] = 255; } g.putImageData(im, 0, y); if (!calm.matches) await new Promise(f => setTimeout(f, 22)); if (id !== readId) return; } }
-      else if (disc.text) { const t = [...new TextDecoder().decode(r.bytes)].slice(0, 400), p = h('p', { class: 'txt' }); note.textContent = `讀回 ${num(r.bytes.length)} 個位元組，${ok}：`; host.append(p); for (let i = 0; i < t.length; i++) { p.textContent += t[i]; if (!calm.matches && i < 120) await new Promise(f => setTimeout(f, 20)); if (id !== readId) return; } }
-      else { note.textContent = r.bytes.every(v => !v) ? `讀回 ${num(r.bytes.length)} 個位元組，全部是 0。` : `讀回 ${num(r.bytes.length)} 個位元組，${ok}。`; if (disc.mime && disc.mime.startsWith('image/')) { const im = h('img', { alt: '從刻痕讀回的圖片', style: 'max-width:100%;max-height:150px;margin:8px auto 0;display:block' }); im.src = URL.createObjectURL(new Blob([r.bytes], { type: disc.mime })); im.onload = () => URL.revokeObjectURL(im.src); host.append(im); } }
-      again('再讀一次');
+  /* ---------- 轉動光碟，邊轉邊從刻痕讀回資料 ---------- */
+  // 正常轉速：離圓心 4 公分處，每秒要有 432 萬格通過雷射，換算成每分鐘幾圈。刻痕愈密，一圈讀到的愈多，就可以轉得愈慢
+  const nom = k => 2 * Math.round(OPT.FORMATS[k].T * 4.3218e6 / (2 * Math.PI * 40000) * 30), NOM = () => nom(st.fmt), SLOW = 20, LAPSE = 40000;
+  // 讀取雷射在 3D 畫面和文字裡的顏色。CD 真正用紅外線，畫成紅色才看得見
+  const BEAM = { cd: [[1.5, .10, .06], [255, 84, 70]], dvd: [[1.6, .14, .05], [255, 84, 70]], bd: [[.70, .16, 1.7], [176, 120, 255]] };
+  const spin = { w: 0, ang: 1.35, blur: 0, show: 0, t: 0 };   // w：現在的轉速；ang：紅色膠帶轉到的角度；blur：拍一格畫面的時間裡轉過的角度；show：膠帶的濃淡
+  let play = null, audio = null, held = '';
+  const sounds = d => d.src ? !d.src.isData : d.kind === 'audio';
+  const noun = d => !d.make && !d.src ? '' : sounds(d) ? d.id === 'star' ? '音樂' : '聲音' : d.text ? '文字' : d.image || /^image\//.test(d.mime || '') ? '圖片' : '資料';
+  function advance() {
+    const now = performance.now(), was = spin.w, goal = st.rpm, dt = Math.min(was ? .1 : .017, (now - spin.t) / 1000); spin.t = now;
+    spin.w += (goal - was) * (1 - Math.exp(-dt / (goal ? .18 : .4))); if (Math.abs(goal - spin.w) < Math.max(.4, NOM() * .004)) spin.w = goal;
+    const d = spin.w / 60 * 2 * Math.PI * dt; spin.ang = (spin.ang - d) % (2 * Math.PI); spin.blur = d * .4; if (spin.w) spin.show = Math.min(1, spin.show + dt * 4); if (!spin.w !== !was) stale = true;
+    if (play) reel(play, spin.w / NOM(), dt);
+    if (spin.w && st.view === 'pits' && stage) feed(d * 40000 / LAPSE / P.geom.T);
+    return spin.w > 0 || goal > 0;
+  }
+  // 讀取中的每一格畫面。rate：是正常轉速的幾倍，聲音的快慢和文字、圖片出現的快慢都照它
+  function reel(p, rate, dt) {
+    if (!p.on) {
+      if (!p.ready) { const t = Math.abs(rate - st.rpm / NOM()) > .02 ? '光碟加速中' : `讀取中 ${Math.round((p.k || 0) * 10) * 10}%`; if (p.t !== t) $('#reader-n').textContent = p.t = t; return; }
+      const want = st.rpm / NOM(); if (!rate || Math.abs(rate - want) > .02 * want) return; p.on = true; if (p.begin) p.begin();
     }
+    if (p.src) { const t = audio.currentTime; p.at += (t - p.last) * p.rate; p.last = t; p.src.playbackRate.value = rate; p.vol.gain.value = p.loud * Math.min(1, rate / .12); } else p.at += dt * rate;
+    p.rate = rate; p.paint(p.len ? Math.min(1, p.at / p.len) : 1); if (!p.src && p.at >= p.len) end(p);
+  }
+  function end(p) { if (play !== p) return; p.paint(1); p.src = null; held = mood(); quit(true); }
+  function quit(keep) {
+    const p = play; play = null; if (!keep) $('#reader').hidden = true; if (!p) return;
+    if (p.src) { p.src.onended = null; p.vol.gain.setTargetAtTime(0, audio.currentTime, .04); p.src.stop(audio.currentTime + .3); } st.rpm = Math.min(p.back, 2 * NOM()); need();
+  }
+  async function read(rpm = NOM()) {
+    const back = play ? play.back : st.rpm; quit(); const d = disc, p = play = { back, at: 0, rate: 0 }, body = $('#reader-b'), box = $('#reader');
+    if (sounds(d)) { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); }
+    $('#reader-t').textContent = `從刻痕讀回的${noun(d)}`; body.replaceChildren(); $('#reader-n').textContent = ''; box.hidden = false; set({ rpm, big: st.big && !tight() });
+    const r = await DISCS.readBack(d, k => { p.k = k; }); if (play !== p) return;
+    const src = d.src, all = ok => ok ? '和刻進去的完全相同。' : '有幾個和原本不同。', turns = t => { const n = Math.round(t * NOM() / 60); return n ? `要轉 ${num(n)} 圈` : '光碟轉不到一圈'; }; let text;
+    if (r.kind === 'audio') {
+      const n = r.L.length, W = 280, c = h('canvas', { width: W, height: 48 }), g = c.getContext('2d'), env = Array.from({ length: W }, (_, x) => { let m = 0; for (let i = Math.floor(x / W * n); i < (x + 1) / W * n; i += 3) m = Math.max(m, Math.abs(r.L[i])); return m / 32768; });
+      p.len = n / DISCS.FS; body.append(c); p.paint = k => { g.clearRect(0, 0, W, 48); env.forEach((v, x) => { g.fillStyle = x / W < k ? '#ffffff' : '#77777f'; const y = Math.max(.75, v * 23); g.fillRect(x, 24 - y, 1, 2 * y); }); };
+      const b = audio.createBuffer(2, n, DISCS.FS); [r.L, r.R].forEach((v, i) => { const o = b.getChannelData(i); for (let j = 0; j < n; j++) o[j] = v[j] / 32768; }); p.loud = d.id === 'beep' ? .35 : .8;
+      p.begin = () => { p.src = audio.createBufferSource(); p.src.buffer = b; p.vol = audio.createGain(); p.vol.gain.value = 0; p.src.connect(p.vol).connect(audio.destination); p.src.onended = () => end(p); p.src.start(); p.last = audio.currentTime; };
+      text = `讀回 ${num(n)} 個聲音數值，${all(r.L.every((v, i) => v === src.L[i]) && r.R.every((v, i) => v === src.R[i]))}${r.L.every(v => !v) ? '每一個都是 0，所以聽不到聲音。' : `全部讀完${turns(p.len)}。`}`;
+    } else {
+      const n = r.bytes.length, sec = (Math.ceil(n / 2048) * 98 + 111) / 7350; p.len = .8; p.paint = () => { };
+      text = `讀回 ${num(n)} 個位元組，${r.bytes.every(v => !v) ? '全部是 0，和刻進去的相同。' : all(r.bytes.every((v, i) => v === src.bytes[i]))}正常轉速只要 ${sec < .095 ? sec.toFixed(2) : sec.toFixed(1)} 秒，${turns(sec)}。`;
+      if (d.image) { const N = DISCS.PIX, c = h('canvas', { width: N, height: N, class: 'pix' }), g = c.getContext('2d'), im = g.createImageData(N, N); for (let i = 0; i < N * N; i++) { for (let q = 0; q < 3; q++) im.data[i * 4 + q] = r.bytes[i * 3 + q]; im.data[i * 4 + 3] = 255; } body.append(c); p.len = 2.4; p.paint = k => { const y = Math.round(k * N); if (y) g.putImageData(im, 0, 0, 0, 0, N, y); }; }
+      else if (d.text) { const t = [...new TextDecoder().decode(r.bytes)].slice(0, 400), a = h('span'), b = h('span', { style: 'opacity:0' }), e = h('p', { class: 'txt' }, a, b); body.append(e); p.len = clamp(t.length * .04, 1.2, 8); let had = -1; p.paint = k => { const i = Math.round(k * t.length); if (i === had) return; had = i; a.textContent = t.slice(0, i).join(''); b.textContent = t.slice(i).join(''); e.scrollTop = b.offsetTop - e.offsetTop - e.clientHeight + 26; }; }
+      else if (noun(d) === '圖片') { const im = h('img', { alt: '從刻痕讀回的圖片' }); body.append(im); p.paint = k => { if (k < 1 || im.src) return; im.onload = () => URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(new Blob([r.bytes], { type: d.mime })); }; }
+    }
+    $('#reader-n').textContent = text; p.paint(0); p.ready = true; need();
+  }
+  $('#play').onclick = () => play ? quit() : read(); $('#turn').onclick = () => set({ rpm: st.rpm ? 0 : play ? NOM() : SLOW }); $('#shut').onclick = () => { $('#reader').hidden = true; need(); };
+  function deck() {
+    const b = $('#play'), n = noun(disc), t = play ? '停止' : n ? (sounds(disc) ? '播放' : '讀出') + n : '沒有資料', key = t + disc.kind, w = st.rpm ? '停下光碟' : '轉動光碟'; if ($('#turn').textContent !== w) $('#turn').textContent = w; if (b.dataset.k === key) return;
+    const K = DISCS.KINDS[disc.kind]; b.dataset.k = key; b.disabled = !n; b.style.setProperty('--c', K.bg); b.style.setProperty('--i', K.ink); b.replaceChildren(...(n ? [s('svg', { viewBox: '0 0 14 14', 'aria-hidden': 'true' }, s('path', { d: play ? 'M2 2h10v10H2z' : 'M2.5 1 13 7 2.5 13z' }))] : []), t);
   }
 
   /* ---------- 自己的資料 ---------- */
   DISCS.KINDS.mine = { label: '我的', bg: '#ffffff', ink: '#111', acc: [.95, .30, .05] };
   function burn(name, src, extra) {
-    hush(); let d = DISCS.list.find(x => x.id === 'mine'); if (!d) DISCS.list.push(d = { id: 'mine', kind: 'mine' }); Object.assign(d, { name, src, S: null, read: null, chars: null, text: null, mime: null }, extra);
+    let d = DISCS.list.find(x => x.id === 'mine'); if (!d) DISCS.list.push(d = { id: 'mine', kind: 'mine' }); Object.assign(d, { name, src, S: null, read: null, chars: null, text: null, mime: null }, extra);
     st.rev++; buildDiscs(); $('#own').textContent = '換另一份資料'; last.disc = null; set({ disc: 'mine' });
   }
   function burnText(t) { const n = [...t]; burn(n.length > 7 ? n.slice(0, 6).join('') + '…' : t, CD.dataSource(new TextEncoder().encode(t)), { text: t }); }
@@ -2056,6 +2192,7 @@ const UI = (() => {
   function check(key, label) { const inp = h('input', { type: 'checkbox', id: 'c-' + key }); inp.addEventListener('change', () => set({ [key]: inp.checked })); return { el: h('label', { class: 'ck' }, inp, label), sync() { inp.checked = st[key]; } }; }
   // 角度滑桿的底色：那個角度下，觀察孔中央會看到的顏色
   function tiltTrack(a, b) { const c = []; for (let i = 0; i <= 72; i++) { const l = throughHole(a + (b - a) * i / 72).mid; c.push(`${l > 385 && l < 735 ? lamCss(l, 1.8) : 'var(--line)'} ${(i / 72 * 100).toFixed(1)}%`); } return `linear-gradient(90deg,${c.join(',')})`; }
+  const rate = () => slider('rpm', '轉速', 0, 2 * NOM(), 2, v => v ? `每分鐘 ${v} 圈${v === NOM() ? '，正常' : ''}` : '停止', () => 'linear-gradient(90deg,var(--line) calc(50% - 1px),var(--ink2) 0 calc(50% + 1px),var(--line) 0)');   // 中間的刻度是正常轉速
   const ramp = k => { const a = [1, .66, .08], b = [.42, 0, .20], o = [0, 0, 0], c = mix(a, b, k); OPT.tone(c[0] * .85, c[1] * .85, c[2] * .85, o, 0); return css(o); };
   function histogram() {
     const T = OPT.FORMATS[st.fmt].T, tip = h('div', { class: 'tip', hidden: true });
@@ -2074,47 +2211,53 @@ const UI = (() => {
   let ctl = [];
   function buildCtl() {
     const host = $('#ctl');
-    ctl = st.view === 'scope' ? [slider('tilt', '光碟角度', 46, 82, .1, v => `${v.toFixed(1)}°`, tiltTrack), slider('slit', '狹縫寬度', .1, 3, .1, v => `${v.toFixed(1)} 公釐`), check('sample', '光源前放一管葉綠素萃取液')]
-      : st.view === 'dome' ? [slider('inc', '入射角', 0, 70, 1, v => v ? `${v}°` : '正對著照'), slider('expo', '曝光', .2, 5, .1, v => `${v.toFixed(1)} 倍`)]
-        : [{ el: histogram(), sync() { } }, check('color', '在模型上也用顏色標出長度'), check('bug', '放一隻大腸桿菌比大小')];
+    ctl = st.view === 'scope' ? [slider('tilt', '傾斜角度', 46, 82, .1, v => `${v.toFixed(1)}°`, tiltTrack), slider('slit', '狹縫寬度', .1, 3, .1, v => `${v.toFixed(1)} 公釐`), rate(), check('sample', '光源前放一管葉綠素萃取液')]
+      : st.view === 'dome' ? [slider('inc', '入射角', 0, 70, 1, v => v ? `${v}°` : '正對著照'), slider('expo', '曝光', .2, 5, .1, v => `${v.toFixed(1)} 倍`), rate()]
+        : [{ el: histogram(), sync() { } }, rate(), check('color', '在模型上也用顏色標出長度'), check('bug', '放一隻大腸桿菌比大小')];
     host.replaceChildren(...ctl.map(c => c.el));
   }
 
   /* ---------- 說明 ---------- */
-  let sayKey = '';
+  let sayKey = ''; const mood = () => JSON.stringify({ ...st, big: 0, rpm: 0 }), act = ({ read: go, ...p }) => go && !play ? read(p.rpm) : set(p);
   function say() {
-    const t = TEXT.say[st.view]({ st, disc, seen: throughHole().any, reg: disc.id === 'mine' ? (disc.reg ??= OPT.regularity(M.S)) : 0 }), key = JSON.stringify(t); if (key === sayKey) return; sayKey = key; const had = $('#try').contains(document.activeElement);
+    if (held) { if (held === mood() && !st.rpm && !play) return; held = ''; }   // 讀完之後說明先留著，等使用者換別的東西再更新
+    const t = TEXT.say[st.view]({ spin: { on: st.rpm > 0, read: play && noun(disc), sound: play && sounds(disc), rate: st.rpm / NOM(), nom: NOM() }, st, disc, seen: throughHole().any, reg: disc.id === 'mine' ? (disc.reg ??= OPT.regularity(M.S)) : 0 }), key = JSON.stringify(t); if (key === sayKey) return; sayKey = key; const had = $('#try').contains(document.activeElement);
     $('#say').replaceChildren(h('h2', {}, t.h), ...t.p.map(x => h('p', {}, x)), ...(t.w ? [h('p', { class: 'warnline' }, t.w)] : []));
-    $('#try').replaceChildren(h('h3', {}, '試試看'), ...t.tries.map(([x, p]) => h('button', { type: 'button', onclick: () => set(p) }, x))); if (had) $('#try button').focus();
+    $('#try').replaceChildren(h('h3', {}, '試試看'), ...t.tries.map(([x, p]) => h('button', { type: 'button', onclick: () => act(p) }, x))); if (had) $('#try button').focus();
   }
 
   /* ---------- 每一格畫面 ---------- */
   let quality = 1; const speed = {};
+  const tight = () => box.clientWidth - Math.min(box.clientWidth - 24, box.clientHeight - 92) < 254;   // 畫面窄，放大的觀察孔會和讀出的面板疊在一起，只留後開的那一個
   function insetBox(W, Hh) { const m = Math.min(W, Hh), q = Math.round(st.big ? Math.min(W - 24, Hh - 92) : clamp(m * .47, 104, 280)); return { q, x: W - q - 14, y: Hh - q - 14 }; }
-  function draw() {
-    const W = box.clientWidth, Hh = box.clientHeight; if (!W || !Hh || !stage) return; const k = ratio() * quality, ins = st.view === 'pits' ? null : insetBox(W, Hh), R = v => Math.round(v * k);
+  let shown = true; if (stage) new IntersectionObserver(e => { shown = e[e.length - 1].isIntersecting; if (shown) need(); }).observe(box);
+  function draw(fresh) {
+    if (!shown && !fresh) return; const W = box.clientWidth, Hh = box.clientHeight; if (!W || !Hh || !stage) return; const k = ratio() * quality, ins = st.view === 'pits' ? null : insetBox(W, Hh), R = v => Math.round(v * k);
     stage.resize(R(W), R(Hh)); stage.s.cam[st.view] = warp ? warp(rest[st.view]) : rest[st.view]; stage.s.inset = ins && { x: R(ins.x), y: R(Hh - ins.y - ins.q), w: R(ins.q), h: R(ins.q) };
-    if (laser && st.view === 'pits') { const g = P.geom, t = calm.matches ? .5 : (performance.now() - laser) / 2600 % 1; stage.s.spot = [-g.X + 2 * g.X * t, zOf(sel ? sel.k : g.tracks >> 1), Math.max(.42, g.pitch * .5), 1]; if (!calm.matches) need(); } else stage.s.spot = null;
+    Object.assign(stage.s, { spin: [spin.ang, spin.blur, spin.show], head: [0, 4, 0, play ? 1 : 0], beamC: BEAM[st.fmt][0] }); if (st.view === 'pits') place();
     // 太慢的電腦自動降低解析度：每種畫面量幾格，只看最快的一格，啟動時偶發的停頓就不會誤判
     const t = speed[st.view] ??= { n: 0, best: 1e9 };
     if (t.n < 6) { const ms = stage.timed(); if (t.n++) t.best = Math.min(t.best, ms); if ((t.n === 6 || t.n === 3 && t.best > 160) && t.best > 45 && quality > .4) { quality = Math.max(.4, quality * .7); for (const v in speed) delete speed[v]; } need(); } else stage.render();
-    for (const e of [cv, lines, $('#tags')]) e.style.opacity = fade; const b = $('#inset'); b.hidden = !ins; if (ins) { Object.assign(b.style, { left: ins.x + 'px', top: ins.y + 'px', width: ins.q + 'px', height: ins.q + 'px', opacity: fade }); $('#inset-t').textContent = st.view === 'scope' ? '從觀察孔看進去' : '從正上方看'; b.setAttribute('aria-pressed', st.big); b.setAttribute('aria-label', ($('#inset-t').textContent) + (st.big ? '，按一下縮小' : '，按一下放大')); }
+    if (!fresh) return; for (const e of [cv, lines, $('#tags')]) e.style.opacity = fade; const b = $('#inset'); b.hidden = !ins; if (ins) { Object.assign(b.style, { left: ins.x + 'px', top: ins.y + 'px', width: ins.q + 'px', height: ins.q + 'px', opacity: fade }); $('#inset-t').textContent = st.view === 'scope' ? '從觀察孔看進去' : '從正上方看'; b.setAttribute('aria-pressed', st.big); b.setAttribute('aria-label', ($('#inset-t').textContent) + (st.big ? '，按一下縮小' : '，按一下放大')); }
     drawTags(ins);
   }
   function tick() {
-    raf = 0; const old = last, ch = (...k) => k.some(x => st[x] !== old[x]); last = { ...st };
-    if (ch('disc', 'rev')) { disc = DISCS.get(st.disc); }
-    const optics = ch('disc', 'rev', 'fmt', 'light', 'sample', 'slit'); if (optics) { M = MODEL.build({ light: st.light, sample: st.sample, fmt: st.fmt, disc, slit: st.slit }); if (stage) stage.setOptics(M); }
+    raf = 0; const old = last, ch = (...k) => k.some(x => st[x] !== old[x]), swap = ch('disc', 'rev', 'fmt');
+    if (ch('disc', 'rev')) { quit(); disc = DISCS.get(st.disc); }
+    if (ch('fmt') && old.fmt) { const k = NOM() / nom(old.fmt); if (play) { st.rpm = 2 * Math.round(st.rpm * k / 2); spin.w *= k; } st.rpm = Math.min(st.rpm, 2 * NOM()); }   // 換規格時，讀取的快慢不變
+    last = { ...st };
+    const optics = swap || ch('light', 'sample', 'slit'); if (optics) { M = MODEL.build({ light: st.light, sample: st.sample, fmt: st.fmt, disc, slit: st.slit }); if (stage) stage.setOptics(M); }
     if (stage) Object.assign(stage.s, { view: st.view, tilt: st.tilt, incidence: st.inc, expo: st.expo, bug: st.bug, color: st.color ? 1 : 0 });
-    if (ch('view', 'disc', 'rev', 'fmt') && st.view === 'pits' && stage) loadPits();
-    if (ch('view')) { for (const v of ['scope', 'pits', 'dome']) $('#s-' + v).hidden = v !== st.view; $('#lamps').hidden = st.view === 'pits'; $('#reader').hidden = st.view !== 'pits'; probe = side = null; }
-    if (ch('view') || st.view === 'pits' && ch('disc', 'rev', 'fmt')) { buildCtl(); if (st.view === 'pits') reader(); else hush(); }
-    groups.forEach(g => g()); ctl.forEach(c => c.sync()); say();
-    const wide = box.clientWidth !== tick.w; tick.w = box.clientWidth; if (st.view === 'scope' && (optics || wide || ch('view', 'tilt'))) spec.draw(); if (st.view === 'dome' && (optics || wide || ch('view'))) haze.draw();
-    draw();
+    if (st.view === 'pits' && stage && (swap || ch('view'))) loadPits(swap); else if (swap) roll = 0;
+    if (ch('view')) { for (const v of ['scope', 'pits', 'dome']) $('#s-' + v).hidden = v !== st.view; $('#lamps').hidden = st.view === 'pits'; probe = side = null; }
+    if (ch('view', 'fmt') || st.view === 'pits' && swap) buildCtl();
+    const live = advance(), fresh = stale; stale = false;
+    if (fresh) { groups.forEach(g => g()); ctl.forEach(c => c.sync()); deck(); say(); }
+    const wide = box.clientWidth !== tick.w; tick.w = box.clientWidth; if (wide) $('#hint').hidden = tick.w < 540; if (st.view === 'scope' && (optics || wide || ch('view', 'tilt'))) spec.draw(); if (st.view === 'dome' && (optics || wide || ch('view'))) haze.draw();
+    draw(fresh || wide); if (live) loop();
   }
-  if (!stage) { $('#nogl').hidden = false; for (const q of ['#zin', '#zout', '#zfit', '#inset', '#hint', '#views']) $(q).hidden = true; }
-  new ResizeObserver(need).observe(box); document.fonts && document.fonts.ready.then(() => { for (const e of tagPool.values()) e.w = 0; tick.w = 0; need(); });
+  if (!stage) { $('#nogl').hidden = false; for (const q of ['#zin', '#zout', '#zfit', '#inset', '#hint', '#views', '#turn']) $(q).hidden = true; }
+  { const o = new ResizeObserver(need); for (const e of [box, $('#deck'), $('#reader')]) o.observe(e); } document.fonts && document.fonts.ready.then(() => { for (const e of tagPool.values()) e.w = 0; tick.w = 0; need(); });
   setTimeout(() => { $('#hint').style.opacity = 0; }, 9000);
 
   // 從網址的 # 或上次的狀態開始
@@ -2176,7 +2319,7 @@ const LESSON = (() => {
       // 標尺：路程差對到哪個顏色
       const L = 96, X = v => L + v / 1600 * (W - L - 18), RY = GY + 80; art.push(t(14, RY - 8, '路程差對到哪個顏色'));
       for (let q = 1; q <= 3; q++) { const y = RY + 4 + (q - 1) * 24, a0 = X(380 * q), a1 = X(Math.min(1600, 720 * q)), g = s('linearGradient', { id: 'pg' + q, gradientUnits: 'userSpaceOnUse', x1: X(380 * q), x2: X(720 * q) }); for (let i = 0; i <= 17; i++) g.append(s('stop', { offset: i / 17, 'stop-color': lamCss(380 + i * 20) })); art.push(g, t(14, y + 13, `${q} 個波長`, { dim: 1 }), s('rect', { x: L, y, width: W - L - 18, height: 16, fill: '#1c1c20' }), s('rect', { x: a0, y, width: a1 - a0, height: 16, fill: `url(#pg${q})` })); }
-      const end = RY + 4 + 64; if (d < 1600) art.push(s('rect', { x: X(d), y: RY + 2, width: W - 18 - X(d), height: end - RY, fill: '#0c0c0e', opacity: .82 }), t(Math.min(X(d) + 8, W - 128), RY + 43, '轉到底也到不了', { dim: 1 }));
+      const end = RY + 4 + 64; if (d < 1600) art.push(s('rect', { x: X(d), y: RY + 2, width: W - 18 - X(d), height: end - RY, fill: '#0c0c0e', opacity: .82 }), t(Math.min(X(d) + 8, W - 128), RY + 43, '角度再大也到不了', { dim: 1 }));
       art.push(ln(L, end + 4.5, W - 18, end + 4.5, { stroke: '#4a4a52' })); for (const v of W < 480 ? [0, 800, 1600] : [0, 400, 800, 1200, 1600]) art.push(s('text', { x: X(v), y: end + 21, 'font-size': 13, style: 'fill:#b4b4ba', 'text-anchor': v === 1600 ? 'end' : 'middle' }, num(v) + (v === 1600 ? ' 奈米' : '')));
       art.push(ln(X(diff), RY - 1, X(diff), end + 5, { 'stroke-width': 3, stroke: '#0c0c0e' }), ln(X(diff), RY - 2, X(diff), end + 5, { 'stroke-width': 2 }), s('path', { d: `M${X(diff) - 6} ${RY - 8}h12l-6 7z`, fill: '#fff' }));
       svg.setAttribute('viewBox', `0 0 ${W} ${end + 34}`); svg.replaceChildren(...art); sl.out.textContent = `${a}°`;
@@ -2217,6 +2360,29 @@ const LESSON = (() => {
     });
   }
 
+  /* ---------- 圖四：光碟轉動，雷射依序讀出 0 和 1 ---------- */
+  function readFig() {
+    const host = $('#read'), fine = q => !/11|101|0{11}/.test(q), code = c => CD.EFM[c].toString(2).padStart(14, '0'), A = code(67), B = code(68), fit = (list, f) => list.find(q => fine(f(q)));
+    const head = fit(['00100', '01000', '10000', '00000'], q => q + A), link = fit(['000', '001', '010', '100'], q => A + q + B), tail = fit(['001000', '000100', '000010', '000000'], q => B + q), bits = head + A + link + B + tail, N = bits.length, n0 = head.length, words = [[n0, 67, 'C'], [n0 + 17, 68, 'D']], pit = []; { let x = 0; for (const b of bits) pit.push(x ^= +b); }
+    const svg = s('svg', { class: 'night', role: 'img', 'aria-label': '光碟轉動時，刻痕通過固定不動的雷射，反射光時強時弱，亮暗交換的地方讀成 1' }), res = h('p', { class: 'res', role: 'status' }); let W = 600, v = n0 + 10;
+    const sl = row('r-v', '轉動光碟', 0, N, .1, x => { v = x; draw(); }, v); host.append(sl.el, svg, res); svg.style.marginTop = '12px';
+    // 雷射光點有大小，通過邊緣時亮度是慢慢變的
+    const step = z => 1 / (1 + Math.exp(-3.1 * z)), light = u => pit.reduce((y, p, i) => p ? y - .8 * (step(i + 1 - u) - step(i - u)) : y, 1);
+    const t = (x, y, str, o = {}) => s('text', { x, y, 'font-size': o.f || 14, 'text-anchor': o.a || 'start', style: `fill:${o.c || '#fff'};font-weight:${o.w || 400}` + (o.mono ? ';font-family:Consolas,ui-monospace,monospace' : '') }, str), ln = (x1, y1, x2, y2, o = {}) => s('line', { x1, y1, x2, y2, stroke: '#fff', 'stroke-width': 1, ...o }), DIM = '#b4b4ba', RED = '#ff5446';
+    function draw() {
+      const cw = Math.min(26, W * .72 / 18), xL = Math.round(W * .74), X = i => xL + (i - v) * cw, art = [], Y = b => 166 - 46 * b, PY = 70;
+      art.push(s('rect', { x: 0, y: PY - 20, width: W, height: 40, fill: METAL })); for (let i = 0; i < N;) { if (!pit[i]) { i++; continue; } let j = i; while (j < N && pit[j]) j++; art.push(s('rect', { x: X(i), y: PY - 8, width: (j - i) * cw, height: 16, rx: 8, fill: PIT })); i = j; }
+      let d = ''; const from = Math.max(-xL / cw + v, -3); for (let u = from; u <= v + .001; u += .1) d += (d ? 'L' : 'M') + X(u).toFixed(1) + ' ' + Y(light(u)).toFixed(1); if (d) art.push(s('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+      for (let i = 0; i < N && i + .5 <= v; i++) { const x = X(i + .5); if (x < 6) continue; const one = bits[i] === '1'; if (one) art.push(ln(X(i), PY + 24, X(i), 186, { stroke: '#77777f', 'stroke-dasharray': '3 3' })); art.push(t(x, 206, bits[i], { a: 'middle', f: Math.min(17, cw * .9), w: one ? 700 : 400, c: one ? '#fff' : '#8f8f97', mono: 1 })); }
+      for (const [at, num, ch] of words) if (v >= at + 14) { const a = X(at) + 2, b = X(at + 14) - 2; if (b < 30) continue; art.push(s('path', { d: `M${a} 214v6H${b}v-6`, fill: 'none', stroke: '#fff' })); const w = 100; art.push(t(clamp((a + b) / 2, w / 2 + 4, W - w / 2), 240, `${num}，字母 ${ch}`, { a: 'middle', f: 15, w: 700 })); }
+      art.push(t(12, 112, '反射光', { c: DIM, f: 13 }), ln(xL, PY + 20, xL, 178, { stroke: RED, 'stroke-dasharray': '4 3' }), s('path', { d: `M${xL - 7} 26h14L${xL + 3} ${PY}h-6z`, fill: RED, opacity: .55 }), s('circle', { cx: xL, cy: PY, r: 9, fill: RED, opacity: .8 }), s('circle', { cx: xL, cy: PY, r: 3.5, fill: '#fff' }), s('circle', { cx: xL, cy: Y(light(v)), r: 4.5, fill: RED }), t(xL, 19, '讀取雷射', { a: 'middle' }), t(12, 38, '← 光碟轉動的方向', { c: DIM, f: 13 }));
+      svg.setAttribute('viewBox', `0 0 ${W} 256`); svg.replaceChildren(...art); sl.out.textContent = `讀了 ${Math.floor(v)} 格`;
+      const i = Math.floor(v), edge = [i, i + 1].some(k => bits[k] === '1' && Math.abs(v - k) < .7), end = words.find(([at]) => v >= at + 14 && v < at + 17);
+      res.textContent = end ? `讀完 14 格，查表得到 ${end[1]}，就是字母 ${end[2]}。接下來 3 格用來隔開下一個代號。` : edge ? '雷射正跨過刻痕的邊緣，亮暗交換，這一格記成 1。' : pit[i] ? '雷射照在刻痕上。刻痕底部和旁邊平面反射的光互相抵消，反射光變弱。' : '雷射照在平面上，反射光最強。';
+    }
+    onWidth(host, w => { W = w; draw(); });
+  }
+
   /* ---------- 自製分光鏡尺寸圖（公分）---------- */
   function plan() {
     const host = $('#plan'), svg = s('svg', { role: 'img', 'aria-label': '分光鏡側面圖：盒長 24 公分、高 10 公分，狹縫離盒底 4 公分，離光碟 18 公分，光碟和盒底夾 62 度，圓孔離狹縫 17 公分' }); host.append(svg);
@@ -2238,7 +2404,7 @@ const LESSON = (() => {
       svg.setAttribute('viewBox', `0 0 ${W} ${oy + 1.5 * k + 28}`); svg.replaceChildren(...art);
     });
   }
-  return { start() { compare(); path(); mixFig(); nine(); plan(); } };
+  return { start() { compare(); path(); mixFig(); nine(); readFig(); plan(); } };
 })();
 
 /* =====================================================================
